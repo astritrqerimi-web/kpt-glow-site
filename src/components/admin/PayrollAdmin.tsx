@@ -22,7 +22,7 @@ export function PayrollAdmin() {
     const parsed = payrollConfigSchema.safeParse(draft);
     if (!parsed.success) return toast.error(parsed.error.issues[0]?.message ?? "Parametra të pavlefshëm");
     setSaving(true);
-    const { error } = await supabase.from("site_content").upsert({ key: "payroll_calculator", value: parsed.data as unknown as Json });
+    const { error } = await supabase.from("site_content").upsert({ key: "payroll_calculator", value: parsed.data as unknown as NonNullable<Json> });
     setSaving(false);
     if (error) return toast.error("Ruajtja dështoi. Provoni përsëri.");
     await qc.invalidateQueries({ queryKey: ["site_content", "payroll_calculator"] });

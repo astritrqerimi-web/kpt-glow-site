@@ -32,7 +32,7 @@ export function DeadlinesAdmin() {
   const save = async () => {
     if (!countdownGroupSchema.array().safeParse(draft.countdowns).success) return toast.error("Kontrolloni afatet: dita 1–31 dhe muaji 1–12.");
     setSaving(true);
-    const { error } = await supabase.from("site_content").upsert({ key: "filing_deadlines", value: draft as unknown as Json });
+    const { error } = await supabase.from("site_content").upsert({ key: "filing_deadlines", value: draft as unknown as NonNullable<Json> });
     setSaving(false);
     if (error) return toast.error("Ruajtja dështoi. Provoni përsëri.");
     await qc.invalidateQueries({ queryKey: ["site_content", "filing_deadlines"] });
