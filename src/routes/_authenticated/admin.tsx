@@ -380,7 +380,7 @@ function ReplyModal({ message, onClose, onSent }: { message: any; onClose: () =>
     setSending(true);
     try {
       const { data, error } = await supabase.functions.invoke("send-smtp", {
-        body: { mode: "reply", to: message.email, subject, message: body },
+        body: { mode: "reply", message_id: message.id, subject, message: body },
       });
 
       let detail: string | null = (data as any)?.error ?? null;

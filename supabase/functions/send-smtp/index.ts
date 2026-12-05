@@ -24,7 +24,7 @@ const cors = {
 
 interface Payload {
   mode: "contact" | "reply";
-  to?: string;           // reply mode only
+  message_id?: string;   // reply mode: binds the recipient to a saved contact message
   subject: string;
   message: string;       // plain text; will be wrapped in a minimal HTML template
   replyTo?: string;      // optional Reply-To header
@@ -131,22 +131,20 @@ async function handleNotify(body: NotifyPayload, req: Request, smtp: SmtpCfg): P
   }
   const supa = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
+  // Every customer notification is admin-only. Authenticate before reading the
+  // selected record so the endpoint does not reveal whether an appointment exists.
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+  if (!token) return json({ error: "Nuk jeni i autentikuar." }, 401);
+  const { data: u, error: ue } = await supa.auth.getUser(token);
+  if (ue || !u.user) return json({ error: "Token jo i vlefshëm." }, 401);
+  const { data: role } = await supa.from("user_roles").select("role").eq("user_id", u.user.id).eq("role", "admin").maybeSingle();
+  if (!role) return json({ error: "Nuk keni të drejta administratori." }, 403);
+
   const { data: a } = await supa.from("contact_messages").select("*").eq("id", body.message_id).maybeSingle();
   if (!a || !a.appointment_date) return json({ error: "Termini nuk u gjet." }, 404);
-
-  if (body.type === "received") {
-    // Public trigger: only allowed shortly after submission (the key below makes it one-shot).
-    if (Date.now() - new Date(a.created_at).getTime() > 15 * 60 * 1000) return json({ error: "Skaduar." }, 403);
-  } else {
-    const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
-    if (!token) return json({ error: "Nuk jeni i autentikuar." }, 401);
-    const { data: u, error: ue } = await supa.auth.getUser(token);
-    if (ue || !u.user) return json({ error: "Token jo i vlefshëm." }, 401);
-    const { data: role } = await supa.from("user_roles").select("role").eq("user_id", u.user.id).eq("role", "admin").maybeSingle();
-    if (!role) return json({ error: "Nuk keni të drejta administratori." }, 403);
-    if (body.type === "confirmed" && a.status !== "confirmed") return json({ error: "Termini nuk është i konfirmuar." }, 409);
-    if (body.type === "cancelled" && a.status !== "cancelled") return json({ error: "Termini nuk është i anuluar." }, 409);
-  }
+  // The recipient comes only from the saved appointment, never from request data.
+  if (body.type === "confirmed" && a.status !== "confirmed") return json({ error: "Termini nuk është i konfirmuar." }, 409);
+  if (body.type === "cancelled" && a.status !== "cancelled") return json({ error: "Termini nuk është i anuluar." }, 409);
 
   // Recipient always comes from the database record, never from the request.
   const recipient = extractEmail(a.email);
@@ -296,8 +294,12 @@ Deno.serve(async (req) => {
       const { data: roleRow } = await supa.from("user_roles").select("role").eq("user_id", userData.user.id).eq("role", "admin").maybeSingle();
       if (!roleRow) return json({ error: "Nuk keni të drejta administratori." }, 403);
 
-      const recipient = extractEmail(body.to);
-      if (!recipient) return json({ error: `Marrësi nuk është email i vlefshëm: ${body.to ?? "(bosh)"}` }, 400);
+      const messageId = body.message_id ?? "";
+      if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json({ error: "Mesazhi nuk u gjet." }, 404);
+      const { data: contact } = await supa.from("contact_messages").select("email").eq("id", messageId).maybeSingle();
+      if (!contact) return json({ error: "Mesazhi nuk u gjet." }, 404);
+      const recipient = extractEmail(contact.email);
+      if (!recipient) return json({ error: "Marrësi i ruajtur nuk ka email të vlefshëm." }, 400);
       toAddr = recipient;
       htmlBody = `<div style="white-space:pre-wrap">${esc(body.message)}</div>`;
     } else {
