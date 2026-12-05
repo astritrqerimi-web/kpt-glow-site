@@ -22,6 +22,7 @@ export type Database = {
           id: string
           reason: string | null
         }
+        ComputedFields: never
         Insert: {
           block_date: string
           block_time?: string | null
@@ -52,6 +53,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -97,6 +99,7 @@ export type Database = {
           updated_at: string
           working_days: number[]
         }
+        ComputedFields: never
         Insert: {
           close_time?: string
           id?: number
@@ -123,6 +126,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           name_al: string
@@ -141,7 +145,7 @@ export type Database = {
       }
       articles: {
         Row: {
-          attachments: Json
+          attachments: NonNullable<Json>
           author: string
           category_slug: string
           comments_enabled: boolean
@@ -152,7 +156,7 @@ export type Database = {
           created_by: string | null
           excerpt: string
           excerpt_en: string | null
-          gallery: Json
+          gallery: NonNullable<Json>
           id: string
           is_featured: boolean
           is_sticky: boolean
@@ -172,8 +176,9 @@ export type Database = {
           updated_at: string
           views_count: number
         }
+        ComputedFields: never
         Insert: {
-          attachments?: Json
+          attachments?: NonNullable<Json>
           author?: string
           category_slug: string
           comments_enabled?: boolean
@@ -184,7 +189,7 @@ export type Database = {
           created_by?: string | null
           excerpt?: string
           excerpt_en?: string | null
-          gallery?: Json
+          gallery?: NonNullable<Json>
           id?: string
           is_featured?: boolean
           is_sticky?: boolean
@@ -205,7 +210,7 @@ export type Database = {
           views_count?: number
         }
         Update: {
-          attachments?: Json
+          attachments?: NonNullable<Json>
           author?: string
           category_slug?: string
           comments_enabled?: boolean
@@ -216,7 +221,7 @@ export type Database = {
           created_by?: string | null
           excerpt?: string
           excerpt_en?: string | null
-          gallery?: Json
+          gallery?: NonNullable<Json>
           id?: string
           is_featured?: boolean
           is_sticky?: boolean
@@ -262,6 +267,7 @@ export type Database = {
           status: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_date?: string | null
           appointment_time?: string | null
@@ -305,6 +311,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -331,17 +338,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -352,6 +360,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -372,7 +381,10 @@ export type Database = {
     }
     Functions: {
       get_booked_slots: { Args: { _date: string }; Returns: string[] }
-      publish_due_articles: { Args: never; Returns: undefined }
+      publish_due_articles: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "user"
