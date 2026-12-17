@@ -170,6 +170,14 @@
   @media (min-width: 1024px) { padding-inline: 2rem; }
 }
 
+/* Keep off-screen content in the SSR HTML, but skip its initial layout and
+   paint until it approaches the viewport. The remembered intrinsic size keeps
+   the scrollbar and anchor positions stable after the first render. */
+@utility deferred-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
 @utility text-gradient-brand {
   background: var(--gradient-brand);
   -webkit-background-clip: text;

@@ -1,3 +1,3 @@
-- [x] Confirm the homepage is the worst LCP page using real visitor data.
-- [x] Remove above-the-fold paint delays and reduce homepage article data transfer.
-- [x] Verify homepage rendering, LCP timing, responsive behavior and the production build.
+- [x] Measure recent LCP and identify the homepage's remaining delays.
+- [x] Reduce initial rendering work for the below-the-fold news section without affecting anchor navigation.
+- [x] Verify optimized hero loading, section navigation, responsive rendering, tests and the build.

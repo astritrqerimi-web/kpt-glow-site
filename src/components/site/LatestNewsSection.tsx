@@ -25,7 +25,7 @@ export function LatestNewsSection() {
   const titleTail = lastSpace > 0 ? trimmed.slice(lastSpace + 1) : trimmed;
 
   return (
-    <section id="lajme-home" className={`container-page pb-24 scroll-mt-28 md:scroll-mt-32`}>
+    <section id="lajme-home" className="deferred-section container-page pb-24 scroll-mt-28 md:scroll-mt-32">
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div className="max-w-3xl">
           <div className="text-xs uppercase tracking-[0.2em] text-primary">{badge}</div>
