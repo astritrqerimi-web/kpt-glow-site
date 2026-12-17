@@ -43,6 +43,13 @@
       "when": 1796454979693,
       "tag": "0005_secure_appointment_public_access",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797540033480,
+      "tag": "0006_restrict_public_appointment_inserts",
+      "breakpoints": true
     }
   ]
 }
