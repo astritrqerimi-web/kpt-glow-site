@@ -81,26 +81,22 @@ export function HeroSection() {
 
         <div className="container-page grid gap-12 pt-14 pb-20 md:pt-20 md:pb-28 lg:grid-cols-[1fr_1.25fr] lg:items-center lg:gap-16">
           <div className="relative">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 backdrop-blur px-4 py-1.5 text-xs font-medium text-primary shadow-soft animate-fade-up">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/70 backdrop-blur px-4 py-1.5 text-xs font-medium text-primary shadow-soft">
               <Sparkles className="h-3.5 w-3.5" />
               <span className="hero-rich uppercase tracking-[0.14em]" dangerouslySetInnerHTML={{ __html: badgeHtml }} />
             </div>
 
-            <h1
-              className="mt-6 font-display text-[2.75rem] leading-[1.02] text-foreground sm:text-6xl md:text-7xl lg:text-[5.25rem] animate-fade-up"
-              style={{ animationDelay: "80ms" }}
-            >
+            <h1 className="mt-6 font-display text-[2.75rem] leading-[1.02] text-foreground sm:text-6xl md:text-7xl lg:text-[5.25rem]">
               <span className="hero-rich" dangerouslySetInnerHTML={{ __html: titleHtml }} />
             </h1>
 
             <div
-              className="hero-rich mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg animate-fade-up"
-              style={{ animationDelay: "160ms" }}
+              className="hero-rich mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg"
               dangerouslySetInnerHTML={{ __html: subtitleHtml }}
             />
 
 
-            <div className="mt-10 flex flex-wrap gap-3 animate-fade-up" style={{ animationDelay: "240ms" }}>
+            <div className="mt-10 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => scrollToSection("kontakt")}
@@ -128,10 +124,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div
-            className="relative animate-fade-up lg:-mr-8 xl:-mr-16"
-            style={{ animationDelay: "200ms" }}
-          >
+          <div className="relative lg:-mr-8 xl:-mr-16">
             <Hero3DVisual imageUrl={hero.image} />
           </div>
         </div>

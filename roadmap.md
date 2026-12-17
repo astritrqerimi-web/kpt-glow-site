@@ -1,8 +1,3 @@
-- [x] Add editable bilingual filing countdown groups and Kosovo-time recurrence rules.
-- [x] Test countdown boundaries, administrative saving and desktop/mobile display.
-- [x] Verify current Kosovo monthly payroll rules against official sources.
-- [x] Add bilingual salary calculator page and navigation link using existing KPT styling.
-- [x] Add protected salary settings editor for bilingual copy, contributions and tax brackets.
-- [x] Test calculation rules, admin parameter updates, languages and screen sizes.
-- [x] Match the reference calculator hierarchy, add contribution controls and editable bank-account wording, and verify both languages and screen sizes.
-- [x] Remove salary AI integration and paid per-use calls; add and verify branded AL/EN PDF downloads generated locally.
+- [x] Confirm the homepage is the worst LCP page using real visitor data.
+- [x] Remove above-the-fold paint delays and reduce homepage article data transfer.
+- [x] Verify homepage rendering, LCP timing, responsive behavior and the production build.

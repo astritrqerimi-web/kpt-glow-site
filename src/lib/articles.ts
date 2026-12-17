@@ -57,6 +57,26 @@ export interface Article {
 const ARTICLE_COLUMNS =
   "id, slug, category_slug, title, title_en, excerpt, excerpt_en, content_html, content_html_en, cover_image_url, og_image_url, gallery, attachments, tags, author, reading_minutes, status, published_at, scheduled_at, is_featured, is_sticky, seo_title, seo_title_en, seo_description, seo_description_en, comments_enabled, views_count, created_by, created_at, updated_at";
 
+export type ArticleCardData = Pick<
+  Article,
+  | "id"
+  | "slug"
+  | "category_slug"
+  | "title"
+  | "title_en"
+  | "excerpt"
+  | "excerpt_en"
+  | "cover_image_url"
+  | "reading_minutes"
+  | "published_at"
+>;
+
+// Homepage cards never render the body, gallery, SEO fields or admin metadata.
+// Keeping those columns out of the SSR query reduces database transfer and the
+// dehydrated HTML payload on the site's most visited page.
+const ARTICLE_CARD_COLUMNS =
+  "id, slug, category_slug, title, title_en, excerpt, excerpt_en, cover_image_url, reading_minutes, published_at";
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const from = async () => ((await getSupabase()) as any).from("articles");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -100,12 +120,12 @@ export const categoriesQuery = () =>
 export const latestArticlesQuery = (limit = 4) =>
   queryOptions({
     queryKey: ["articles", "latest", limit],
-    queryFn: async (): Promise<Article[]> => {
-      const { data, error } = await publishedOnly((await from()).select(ARTICLE_COLUMNS))
+    queryFn: async (): Promise<ArticleCardData[]> => {
+      const { data, error } = await publishedOnly((await from()).select(ARTICLE_CARD_COLUMNS))
         .order("published_at", { ascending: false })
         .limit(limit);
       if (error) throw error;
-      return (data ?? []) as Article[];
+      return (data ?? []) as ArticleCardData[];
     },
     staleTime: 60_000,
   });

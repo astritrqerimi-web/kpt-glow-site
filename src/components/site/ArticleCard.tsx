@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Calendar } from "lucide-react";
-import type { Article, ArticleCategory } from "@/lib/articles";
+import type { ArticleCardData, ArticleCategory } from "@/lib/articles";
 import {
   articleUrlSlug,
   articleTitle,
@@ -12,7 +12,7 @@ import { useI18n } from "@/lib/i18n";
 import { cachedImageUrl } from "@/lib/image-url";
 
 interface Props {
-  article: Article;
+  article: ArticleCardData;
   categories: ArticleCategory[];
 }
 
