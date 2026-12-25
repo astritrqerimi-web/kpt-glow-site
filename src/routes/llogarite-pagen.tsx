@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Calculator, Copy, RotateCcw, Check, ExternalLink } from "lucide-react";
 import { payrollQuery } from "@/lib/payroll-content";
 import { calculatePayroll, type EmployerType, type PayrollMode } from "@/lib/payroll";
-import { type PayrollCopyKey } from "@/lib/payroll-copy";
+import { PAYROLL_COPY, type PayrollCopyKey } from "@/lib/payroll-copy";
 import { useI18n } from "@/lib/i18n";
 import { pick } from "@/lib/site-content";
 import { PayrollButton } from "@/components/payroll/PayrollButton";
@@ -14,10 +14,10 @@ import { PayrollPdfButton } from "@/components/payroll/PayrollPdfButton";
 export const Route = createFileRoute("/llogarite-pagen")({
   loader: ({ context }) => context.queryClient.ensureQueryData(payrollQuery()),
   head: ({ loaderData }) => ({ meta: [
-    { title: `${loaderData?.texts.title.al ?? "Llogarite Pagën"} — KPT Consulting` },
-    { name: "description", content: loaderData?.texts.description.al ?? "Kalkulatori i pagës bruto dhe neto në Kosovë nga KPT Consulting." },
-    { property: "og:title", content: "Llogarite Pagën — KPT Consulting" },
-    { property: "og:description", content: "Përllogarit pagën, tatimin dhe kontributet pensionale në Kosovë." },
+    { title: `${loaderData?.texts.seoTitle.al ?? PAYROLL_COPY.seoTitle.al} — KPT Consulting` },
+    { name: "description", content: loaderData?.texts.seoDescription.al ?? PAYROLL_COPY.seoDescription.al },
+    { property: "og:title", content: `${loaderData?.texts.seoTitle.al ?? PAYROLL_COPY.seoTitle.al} — KPT Consulting` },
+    { property: "og:description", content: loaderData?.texts.seoDescription.al ?? PAYROLL_COPY.seoDescription.al },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ], links: [{ rel: "canonical", href: "https://www.kptconsulting.al/llogarite-pagen" }] }),
@@ -73,7 +73,7 @@ function SalaryCalculator() {
     <div className="mx-auto max-w-[1000px]">
       <div className="mb-8">
         <span className="inline-flex items-center gap-2 text-xs font-semibold text-primary"><Calculator className="h-4 w-4" />{text("eyebrow")}</span>
-        <h1 className="mt-4 text-4xl leading-tight md:text-5xl tracking-normal">{text("title")}</h1>
+        <h1 className="mt-4 text-4xl leading-tight md:text-5xl tracking-normal">{text("pageTitle")}</h1>
         <p className="mt-4 max-w-2xl text-base text-muted-foreground">{text("description")}</p>
       </div>
       <div className="grid gap-4 rounded-lg border border-border bg-card p-5 shadow-soft md:p-6 lg:grid-cols-[minmax(0,1fr)_auto]">
@@ -125,6 +125,19 @@ function SalaryCalculator() {
         <p>{text("help")}</p><p>{text("floorHelp")}</p><p>{text("disclaimer")}</p>
         <a href={ATK_AL_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary underline underline-offset-4">{text("source")}<ExternalLink className="h-3 w-3" /></a>
       </div>
+      <section aria-labelledby="payroll-questions" className="mt-10 border-t border-border pt-8">
+        <h2 id="payroll-questions" className="text-2xl tracking-normal">{text("questionsTitle")}</h2>
+        <div className="mt-6 space-y-6">{([
+          ["grossNetQuestion", "grossNetAnswer"],
+          ["conversionQuestion", "conversionAnswer"],
+          ["employerQuestion", "employerAnswer"],
+          ["costQuestion", "costAnswer"],
+        ] as const).map(([question, answer]) => <div key={question}>
+          <h3 className="text-base font-semibold tracking-normal">{text(question)}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text(answer)}</p>
+        </div>)}</div>
+        <a href="https://www.atk-ks.org/njoftim-per-tatimpagues-perzgjedhja-e-punedhenesit-primar-apo-sekondar-eshte-obligim-ligjor/" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm text-primary underline underline-offset-4">{text("employerSource")}<ExternalLink className="h-3 w-3" /></a>
+      </section>
     </div>
   </section>;
 }

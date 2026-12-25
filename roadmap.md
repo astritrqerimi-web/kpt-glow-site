@@ -1,3 +1,6 @@
 - [x] Measure recent LCP and identify the homepage's remaining delays.
 - [x] Reduce initial rendering work for the below-the-fold news section without affecting anchor navigation.
 - [x] Verify optimized hero loading, section navigation, responsive rendering, tests and the build.
+- [x] Verify salary explanations against official Kosovo tax sources without changing calculations.
+- [x] Clarify Kosovo in calculator search metadata and add bilingual, administrator-editable answers.
+- [x] Verify server-rendered metadata, bilingual answers, calculator behaviour and build checks.
