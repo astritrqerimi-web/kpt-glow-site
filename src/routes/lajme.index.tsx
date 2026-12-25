@@ -186,6 +186,7 @@ function LajmePage() {
             <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="search"
+              aria-label={t("news.searchLabel")}
               value={qInput}
               onChange={(e) => setQInput(e.target.value)}
               placeholder={t("news.searchPlaceholder")}
