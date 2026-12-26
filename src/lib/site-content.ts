@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { getSupabase } from "@/lib/supabase-lazy";
 import type { Lang } from "@/lib/i18n";
+import { HERO_TRUST_ADMIN_KEY, HERO_TRUST_PUBLIC_KEY } from "@/lib/hero-trust";
 
 export type Bilingual = string | { al?: string; en?: string } | null | undefined;
 
@@ -331,6 +332,27 @@ export const heroTrustQuery = () =>
     queryKey: ["site_content", "hero_trust"],
     queryFn: () => fetchContent<HeroTrustContent>("hero_trust", DEFAULTS.hero_trust),
     staleTime: 60_000,
+  });
+
+/**
+ * Administrators edit the full trust list, hidden items included. It lives in a
+ * record the public cannot read; until that record exists the public one is used.
+ */
+export const heroTrustAdminQuery = () =>
+  queryOptions({
+    queryKey: ["site_content", HERO_TRUST_ADMIN_KEY],
+    queryFn: async (): Promise<HeroTrustContent> => {
+      const supabase = await getSupabase();
+      const { data, error } = await supabase
+        .from("site_content")
+        .select("key,value")
+        .in("key", [HERO_TRUST_ADMIN_KEY, HERO_TRUST_PUBLIC_KEY]);
+      if (error) throw error;
+      const rows = (data ?? []) as { key: string; value: unknown }[];
+      const pickRow = (key: string) => rows.find((r) => r.key === key)?.value as HeroTrustContent | undefined;
+      return pickRow(HERO_TRUST_ADMIN_KEY) ?? pickRow(HERO_TRUST_PUBLIC_KEY) ?? DEFAULTS.hero_trust;
+    },
+    staleTime: 0,
   });
 
 export const newsHomeQuery = () =>

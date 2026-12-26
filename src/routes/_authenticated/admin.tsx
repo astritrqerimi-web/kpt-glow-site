@@ -2,7 +2,8 @@ import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-ro
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { resetSiteContentCache, servicesQuery, companyQuery, heroQuery, aboutQuery, seoQuery, trustQuery, heroTrustQuery, newsHomeQuery, servicesSectionQuery, contactSectionQuery, footerQuery, type Bilingual, type TrustItem, type HeroTrustItem, type HeroTrustContent } from "@/lib/site-content";
+import { resetSiteContentCache, servicesQuery, companyQuery, heroQuery, aboutQuery, seoQuery, trustQuery, heroTrustAdminQuery, newsHomeQuery, servicesSectionQuery, contactSectionQuery, footerQuery, type Bilingual, type TrustItem, type HeroTrustItem, type HeroTrustContent } from "@/lib/site-content";
+import { HERO_TRUST_ADMIN_KEY, HERO_TRUST_PUBLIC_KEY, publicHeroTrust } from "@/lib/hero-trust";
 import { ServiceIcon, ICON_NAMES } from "@/components/site/ServiceIcon";
 import { sanitizeHtml, toRichHtml } from "@/lib/sanitize";
 import { HERO_TRUST_ICONS, HERO_TRUST_ICON_NAMES } from "@/components/site/hero-trust-icons";
@@ -584,7 +585,7 @@ function ContentAdmin() {
   const { data: hero } = useQuery(heroQuery());
   const { data: about } = useQuery(aboutQuery());
   const { data: trust } = useQuery(trustQuery());
-  const { data: heroTrust } = useQuery(heroTrustQuery());
+  const { data: heroTrust } = useQuery(heroTrustAdminQuery());
   const { data: newsHome } = useQuery(newsHomeQuery());
   const { data: servicesSec } = useQuery(servicesSectionQuery());
   const { data: contactSec } = useQuery(contactSectionQuery());
@@ -612,6 +613,14 @@ function ContentAdmin() {
     toast.success("U ruajt");
     resetSiteContentCache();
     qc.invalidateQueries({ queryKey: ["site_content"] });
+  };
+
+  // The full trust list (hidden items included) goes to the admin-only record;
+  // the publicly readable record receives only the items shown on the site.
+  const saveHeroTrust = async (value: HeroTrustContent) => {
+    const { error: adminError } = await supabase.from("site_content").upsert({ key: HERO_TRUST_ADMIN_KEY, value: value as any });
+    if (adminError) return toast.error(adminError.message);
+    await save(HERO_TRUST_PUBLIC_KEY, publicHeroTrust(value));
   };
 
   if (!heroDraft || !aboutDraft || !trustDraft || !heroTrustDraft || !newsHomeDraft || !servicesSecDraft || !contactSecDraft || !footerDraft) return <Loader2 className="h-5 w-5 animate-spin text-primary" />;
@@ -807,7 +816,7 @@ function ContentAdmin() {
             <div className="text-sm text-muted-foreground text-center py-6">Asnjë bllok. Klikoni "Shto Bllok" për të shtuar.</div>
           )}
         </div>
-        <button onClick={() => save("hero_trust", heroTrustDraft)} className="mt-4 inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm text-white" style={{ background: "var(--gradient-brand)" }}>
+        <button onClick={() => saveHeroTrust(heroTrustDraft)} className="mt-4 inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-sm text-white" style={{ background: "var(--gradient-brand)" }}>
           <Save className="h-4 w-4" /> Ruaj Hero Trust Strip
         </button>
       </section>
