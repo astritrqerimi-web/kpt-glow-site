@@ -75,8 +75,8 @@ export const Route = createFileRoute("/")({
       ? "Accounting services, tax consulting, payroll, VAT, business registration and financial consulting in Kosovo."
       : "Shërbime kontabiliteti, konsulencë tatimore, paga, TVSH, regjistrim biznesi dhe konsulencë financiare në Kosovë.";
     const serviceNames = en
-      ? ["Accounting services", "Tax consulting", "Payroll preparation and administration", "Business registration", "VAT services", "Financial consulting", "Professional training"]
-      : ["Shërbime kontabiliteti", "Konsulencë tatimore", "Përgatitje dhe administrim i pagave", "Regjistrim biznesi", "Shërbime TVSH", "Konsulencë financiare", "Trajnime profesionale"];
+      ? ["Accounting services", "Tax consulting", "Payroll preparation and administration", "Business registration", "VAT services", "Financial consulting"]
+      : ["Shërbime kontabiliteti", "Konsulencë tatimore", "Përgatitje dhe administrim i pagave", "Regjistrim biznesi", "Shërbime TVSH", "Konsulencë financiare"];
     return {
     meta: [
       { title },
