@@ -4,11 +4,13 @@
 export type ServicePagePath =
   | "/sherbime/kontabilitet"
   | "/sherbime/deklarime-tatimore-tvsh"
-  | "/sherbime/menaxhimi-i-pagave";
+  | "/sherbime/menaxhimi-i-pagave"
+  | "/sherbime/regjistrim-biznesi";
 
 /** Homepage service cards (by service id) that have a dedicated page. */
 export const SERVICE_PAGE_BY_ID: Readonly<Record<string, ServicePagePath>> = {
   "5c718b1a-ca30-4546-8d31-d2b8f478c09c": "/sherbime/kontabilitet",
   "cdcca70a-8347-4379-8791-eb2b8ac9c1f4": "/sherbime/deklarime-tatimore-tvsh",
   "94151bbc-5441-4545-88f3-11cea2f5b04a": "/sherbime/menaxhimi-i-pagave",
+  "23a43269-f122-4574-bc4a-ac43c563fe07": "/sherbime/regjistrim-biznesi",
 };

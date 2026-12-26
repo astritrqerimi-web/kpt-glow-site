@@ -26,3 +26,6 @@
 
 - [x] Add the Payroll Management service page in Albanian and English from the owner-confirmed services.
 - [x] Verify both addresses, official payroll sources, internal links, sitemap, homepage card link, tests and build.
+
+- [x] Add the Business Registration service page in Albanian and English from the owner-confirmed services.
+- [x] Verify both addresses, official ARBK and ATK sources, internal links, sitemap, homepage card link, tests and build.

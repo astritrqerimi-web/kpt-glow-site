@@ -129,8 +129,12 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
     {
       title: { al: "Regjistrimi i biznesit", en: "Business registration" },
       text: {
-        al: "Ndihmë në themelimin dhe regjistrimin e biznesit sipas legjislacionit në fuqi.",
-        en: "Help with founding and registering a business under the legislation in force.",
+        al: "Përgatitje e dokumenteve dhe ndihmë me regjistrimin në ARBK për biznese të reja.",
+        en: "Document preparation and assistance with ARBK registration for new businesses.",
+      },
+      link: {
+        to: "/sherbime/regjistrim-biznesi",
+        label: { al: "Shiko shërbimin e regjistrimit të biznesit", en: "See the business registration service" },
       },
     },
   ],
@@ -709,9 +713,243 @@ export const PAYROLL_PAGE: ServicePageContent = {
   },
 };
 
+const ARBK_NEW_BUSINESS = "https://arbk.rks-gov.net/Page/33";
+const ARBK_REGISTRATION_INSTRUCTION =
+  "https://arbk.rks-gov.net/desk/inc/media/DF57BA8E-5E07-4D71-9C50-DDD3E076D92E.pdf";
+const ARBK_BUSINESS_TYPES = "https://arbk.rks-gov.net/Page/32";
+const ATK_BUSINESS_REG =
+  "https://crmm.atk-ks.org/sq/Public/InteractiveTaxGuide?ParentId=dc947c5e-572b-49bc-2bbc-08dbf7d6e537&StartingQuestionId=ccdcdbeb-40ed-4b6a-bf28-08dbea708546";
+const ATK_BUSINESS_REG_EN =
+  "https://crmm.atk-ks.org/en/Public/InteractiveTaxGuide?ParentId=dc947c5e-572b-49bc-2bbc-08dbf7d6e537&StartingQuestionId=ccdcdbeb-40ed-4b6a-bf28-08dbea708546";
+
+/**
+ * Business-registration services confirmed by the owner on 2026-12-26.
+ * Procedures and document requirements were checked against ARBK and ATK on
+ * the same date. No processing time, approval or fixed-fee promise is made.
+ */
+export const BUSINESS_REGISTRATION_PAGE: ServicePageContent = {
+  path: "/sherbime/regjistrim-biznesi",
+  seoTitle: {
+    al: "Regjistrim Biznesi në Prishtinë dhe Kosovë — KPT Consulting",
+    en: "Business Registration in Pristina, Kosovo — KPT Consulting",
+  },
+  seoDescription: {
+    al: "Ndihmë me regjistrimin në ARBK, biznes individual, Sh.P.K., themelues të huaj dhe dokumentet e themelimit në Prishtinë, Fushë Kosovë dhe Kosovë.",
+    en: "Assistance with ARBK registration, individual businesses, LLCs, foreign founders and incorporation documents in Pristina, Fushë Kosovë and Kosovo.",
+  },
+  breadcrumb: { al: "Regjistrimi i biznesit", en: "Business registration" },
+  serviceType: { al: "Regjistrim biznesi dhe krijim kompanie", en: "Business registration and company formation" },
+  eyebrow: { al: "Shërbimet · Regjistrim biznesi", en: "Services · Business registration" },
+  h1: {
+    al: "Regjistrim biznesi dhe krijim kompanie në Kosovë",
+    en: "Business registration and company formation in Kosovo",
+  },
+  intro: [
+    {
+      al: "KPT Consulting L.L.C. ndihmon me regjistrimin e biznesit në ARBK, përgatitjen e dokumenteve të themelimit dhe aplikimeve për biznes individual dhe Sh.P.K. Ndihmojmë gjithashtu themeluesit e huaj që krijojnë kompani në Kosovë.",
+      en: "KPT Consulting L.L.C. assists with ARBK business registration, incorporation documents and registration applications for individual businesses and LLCs. We also assist foreign founders establishing companies in Kosovo.",
+    },
+    {
+      al: "Zyra jonë është në Fushë Kosovë dhe shërbejmë kryesisht klientë në Prishtinë e Fushë Kosovë; klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti. Pas regjistrimit, ofrojmë ndihmë tatimore, përfshirë regjistrimin për TVSH kur aplikohet. Konsulta e parë është falas.",
+      en: "Our office is in Fushë Kosovë, and we primarily serve clients in Pristina and Fushë Kosovë; clients elsewhere in Kosovo are served on a case-by-case basis. After registration, we provide tax assistance, including VAT registration where applicable. The first consultation is free.",
+    },
+  ],
+  cta: ACCOUNTING_PAGE.cta,
+  includedTitle: { al: "Çfarë përfshin regjistrimi i biznesit", en: "What business registration assistance includes" },
+  included: [
+    {
+      title: { al: "Ndihmë me regjistrimin në ARBK", en: "Assistance with ARBK registration" },
+      text: {
+        al: "Udhëzim dhe ndihmë praktike për përgatitjen dhe paraqitjen e aplikimit për regjistrim të biznesit të ri.",
+        en: "Guidance and practical assistance with preparing and submitting an application to register a new business.",
+      },
+    },
+    {
+      title: { al: "Biznes individual dhe Sh.P.K.", en: "Individual business and LLC registration" },
+      text: {
+        al: "Ndihmë me regjistrimin e bizneseve individuale dhe shoqërive me përgjegjësi të kufizuar (Sh.P.K.).",
+        en: "Assistance with registering individual businesses and limited liability companies (Sh.P.K.).",
+      },
+    },
+    {
+      title: { al: "Themelues të huaj", en: "Foreign founders" },
+      text: {
+        al: "Ndihmë për themeluesit e huaj që krijojnë kompani në Kosovë, përfshirë shqyrtimin e dokumenteve përkatëse.",
+        en: "Assistance for foreign founders establishing companies in Kosovo, including review of the applicable documents.",
+      },
+    },
+    {
+      title: { al: "Dokumentet e themelimit", en: "Incorporation documents" },
+      text: {
+        al: "Përgatitje e dokumenteve të themelimit dhe aplikimeve për regjistrim sipas formës së zgjedhur të biznesit.",
+        en: "Preparation of incorporation documents and registration applications for the chosen form of business.",
+      },
+    },
+    {
+      title: { al: "Ndihmë tatimore pas regjistrimit", en: "Post-registration tax assistance" },
+      text: {
+        al: "Vazhdim me hapat tatimorë pas regjistrimit, përfshirë regjistrimin për TVSH kur aplikohet.",
+        en: "Continuation with post-registration tax steps, including VAT registration where applicable.",
+      },
+    },
+  ],
+  relatedTitle: { al: "Shërbime pas krijimit të biznesit", en: "Services after your business is established" },
+  relatedIntro: {
+    al: "Pas regjistrimit, KPT Consulting mund të vazhdojë me kontabilitetin dhe detyrimet tatimore të biznesit tuaj:",
+    en: "After registration, KPT Consulting can continue with your business’s accounting and tax obligations:",
+  },
+  related: [
+    {
+      title: { al: "Kontabiliteti dhe evidenca", en: "Accounting and bookkeeping" },
+      text: {
+        al: "Vazhdoni me evidencën e rregullt financiarë dhe raportimin mujor pas krijimit të biznesit.",
+        en: "Continue with organised financial records and monthly reporting after the business is established.",
+      },
+      link: {
+        to: "/sherbime/kontabilitet",
+        label: { al: "Shiko shërbimin e kontabilitetit", en: "See the accounting service" },
+      },
+    },
+    {
+      title: { al: "Deklarimet tatimore dhe TVSH", en: "Tax filings and VAT" },
+      text: {
+        al: "Ndihmë me regjistrimin për TVSH, deklarimet dhe detyrimet tatimore pas krijimit të biznesit.",
+        en: "Assistance with VAT registration, tax filings and obligations after the business is established.",
+      },
+      link: {
+        to: "/sherbime/deklarime-tatimore-tvsh",
+        label: { al: "Shiko shërbimin e deklarimeve tatimore dhe TVSH-së", en: "See the tax filing and VAT service" },
+      },
+    },
+  ],
+  audienceTitle: ACCOUNTING_PAGE.audienceTitle,
+  audience: [
+    {
+      al: "Persona që planifikojnë të hapin biznes individual në Kosovë.",
+      en: "People planning to start an individual business in Kosovo.",
+    },
+    {
+      al: "Themelues që po krijojnë shoqëri me përgjegjësi të kufizuar (Sh.P.K.).",
+      en: "Founders establishing a limited liability company (Sh.P.K.).",
+    },
+    {
+      al: "Pronarë të huaj që duan të krijojnë kompani në Kosovë.",
+      en: "Foreign owners who want to establish a company in Kosovo.",
+    },
+    {
+      al: "Biznese të reja që kanë nevojë për ndihmë me hapat tatimorë pas regjistrimit.",
+      en: "New businesses that need assistance with post-registration tax steps.",
+    },
+  ],
+  processTitle: ACCOUNTING_PAGE.processTitle,
+  process: [
+    ...ACCOUNTING_PAGE.process.slice(0, 2),
+    {
+      title: { al: "Aplikimi dhe hapat pas regjistrimit", en: "Application and post-registration steps" },
+      text: {
+        al: "Përgatisim dokumentet dhe aplikimin për regjistrim; pas regjistrimit, vazhdojmë me ndihmën tatimore të marrëveshur.",
+        en: "We prepare the incorporation documents and registration application, then continue with the agreed post-registration tax assistance.",
+      },
+    },
+  ],
+  faqTitle: {
+    al: "Pyetje të shpeshta për regjistrimin e biznesit në Kosovë",
+    en: "Frequently asked questions about business registration in Kosovo",
+  },
+  faq: [
+    {
+      title: { al: "Si hapet një biznes në Kosovë?", en: "How do you start a business in Kosovo?" },
+      text: {
+        al: "Së pari përcaktohet forma e biznesit dhe përgatiten formulari dhe dokumentet përkatëse. Aplikimi për regjistrim bëhet në ARBK, në një qendër komunale ose përmes kanaleve elektronike që ofron ARBK. Pas regjistrimit biznesi merr numrin unik identifikues (NUI); sipas udhëzimit të ATK-së, në atë moment biznesi regjistrohet edhe në ATK. Më pas shqyrtohen detyrimet tatimore dhe regjistrimi për TVSH, kur aplikohet.",
+        en: "First, determine the business form and prepare the applicable form and documents. The registration application is made to ARBK at a municipal centre or through ARBK’s electronic channels. Once registered, the business receives its unique identification number (NUI); according to ATK guidance, the business is also registered with ATK at that point. Its tax obligations and VAT registration, where applicable, are then reviewed.",
+      },
+    },
+    {
+      title: { al: "Çfarë dokumentesh nevojiten për regjistrim?", en: "What documents are needed for registration?" },
+      text: {
+        al: "Për biznesin individual, ARBK liston formularin B dhe dokumentin e identifikimit. Për Sh.P.K., dokumentet kryesore përfshijnë formularin A0, marrëveshjen e inkorporimit ose aktin e themelimit kur ka një themelues, statutin dhe kopjet e dokumenteve të identifikimit të themeluesve dhe përfaqësuesve të autorizuar. Dokumentet shtesë varen nga forma ligjore dhe rrethanat; listën e saktë e shqyrtojmë para aplikimit.",
+        en: "For an individual business, ARBK lists Form B and an identification document. For an LLC, the main documents include Form A0, the incorporation agreement or founding act where there is one founder, the statute, and copies of the founders’ and authorised representatives’ identification documents. Additional documents depend on the legal form and circumstances; we review the exact list before applying.",
+      },
+    },
+    {
+      title: { al: "A ndihmoni me aplikimin dhe dokumentet për ARBK?", en: "Do you help with the ARBK application and documents?" },
+      text: {
+        al: "Po. Ndihmojmë me përgatitjen e dokumenteve të themelimit, plotësimin e aplikimit dhe hapat praktikë të regjistrimit për biznesin individual dhe Sh.P.K. Ne ndihmojmë me procesin, por vendimi për regjistrim i takon ARBK-së.",
+        en: "Yes. We assist with incorporation documents, completing the application and the practical registration steps for individual businesses and LLCs. We assist with the process, but the registration decision rests with ARBK.",
+      },
+    },
+    {
+      title: { al: "Cila është ndryshimi mes biznesit individual dhe Sh.P.K.?", en: "What is the difference between an individual business and an LLC?" },
+      text: {
+        al: "Sipas ARBK-së, pronari i biznesit individual ka përgjegjësi të pakufizuar për borxhet e biznesit. Sh.P.K. themelohet nga një ose disa themelues dhe ka dokumente formale themelimi, përfshirë marrëveshjen ose aktin e themelimit dhe statutin. Zgjedhja e formës duhet të bazohet në rrethanat, përgjegjësitë dhe mënyrën e planifikuar të menaxhimit të biznesit.",
+        en: "According to ARBK, an individual business owner has unlimited liability for the business’s debts. An LLC is established by one or more founders and has formal incorporation documents, including the incorporation agreement or founding act and the statute. The appropriate form depends on the circumstances, responsibilities and planned management of the business.",
+      },
+    },
+    {
+      title: { al: "A mund të themelojnë kompani pronarët e huaj në Kosovë?", en: "Can foreign owners establish a company in Kosovo?" },
+      text: {
+        al: "Po, KPT Consulting ndihmon themeluesit e huaj që krijojnë kompani në Kosovë. Sipas udhëzimit të ARBK-së, për aksionar shtetas i huaj kërkohet kopje e pasaportës; kur themeluesi është shoqëri e huaj tregtare, kërkohen certifikata e regjistrimit dhe informatat e biznesit jo më të vjetra se tre muaj. Kërkesat shtesë dhe forma e dokumenteve shqyrtohen sipas rastit.",
+        en: "Yes, KPT Consulting assists foreign founders establishing companies in Kosovo. Under ARBK’s instruction, a foreign-citizen shareholder must provide a passport copy; where the founder is a foreign business organisation, its registration certificate and business information no more than three months old are required. Additional requirements and document formats are reviewed case by case.",
+      },
+    },
+    {
+      title: { al: "Çfarë ndodh me tatimet pas regjistrimit të biznesit?", en: "What happens with taxes after the business is registered?" },
+      text: {
+        al: "ATK sqaron se me lëshimin e NUI-t nga ARBK biznesi regjistrohet edhe në ATK. Pastaj shqyrtojmë detyrimet për mbajtjen e dokumentacionit, deklarimet dhe pagesat. Regjistrimi për TVSH nuk duhet ngatërruar me regjistrimin në ARBK: ai bëhet kur kërkohet ose kur aplikohet vullnetarisht, sipas rrethanave. KPT ndihmon me regjistrimin për TVSH dhe deklarimet vazhdimëse kur aplikohen.",
+        en: "ATK explains that the business is also registered with ATK when ARBK issues its NUI. We then review record-keeping, filing and payment obligations. VAT registration should not be confused with ARBK registration: it is completed when required or through voluntary registration, depending on the circumstances. KPT assists with VAT registration and ongoing filings where applicable.",
+      },
+      link: {
+        to: "/sherbime/deklarime-tatimore-tvsh",
+        label: { al: "Mëso për deklarimet dhe TVSH-në", en: "Learn about tax filings and VAT" },
+      },
+    },
+    {
+      title: { al: "A është konsultimi fillestar falas?", en: "Is the initial consultation free?" },
+      text: {
+        al: "Po, konsulta e parë është falas. Mund të diskutojmë formën e biznesit, dokumentet dhe hapat e regjistrimit pa asnjë detyrim nga ana juaj.",
+        en: "Yes, the first consultation is free. We can discuss the business form, documents and registration steps with no obligation on your part.",
+      },
+    },
+  ],
+  sourceNote: {
+    text: {
+      al: "Procedurat dhe dokumentet u kontrolluan kundrejt burimeve zyrtare të ARBK-së dhe ATK-së më 26 dhjetor 2026. Kërkesat e veçanta të dokumenteve dhe zgjedhja e formës ligjore kërkojnë shqyrtim profesional sipas rastit; kjo faqe nuk zëvendëson këshillën profesionale.",
+      en: "Procedures and documents were checked against official ARBK and ATK sources on 26 December 2026. Case-specific document requirements and the choice of legal form require professional review; this page does not replace professional advice.",
+    },
+    label: { al: "Burimet zyrtare: ", en: "Official sources: " },
+    links: [
+      {
+        label: { al: "ARBK — Regjistrimi i biznesit të ri", en: "ARBK — New business registration" },
+        href: ARBK_NEW_BUSINESS,
+      },
+      {
+        label: { al: "ARBK — Udhëzimi Administrativ Nr. 01/2021", en: "ARBK — Administrative Instruction No. 01/2021" },
+        href: ARBK_REGISTRATION_INSTRUCTION,
+      },
+      {
+        label: { al: "ARBK — Llojet e bizneseve", en: "ARBK — Types of businesses" },
+        href: ARBK_BUSINESS_TYPES,
+      },
+      {
+        label: { al: "ATK — Regjistrimi i biznesit dhe tatimi", en: "ATK — Business and tax registration" },
+        href: ATK_BUSINESS_REG,
+      },
+    ],
+  },
+  aboutTitle: ACCOUNTING_PAGE.aboutTitle,
+  about: ACCOUNTING_PAGE.about,
+  contactTitle: ACCOUNTING_PAGE.contactTitle,
+  closingTitle: { al: "Planifikoni hapjen e biznesit në Kosovë?", en: "Planning to start a business in Kosovo?" },
+  closingText: {
+    al: "Na tregoni për biznesin që planifikoni dhe caktoni një konsultë falas me ekipin e KPT Consulting në Fushë Kosovë.",
+    en: "Tell us about your planned business and book a free consultation with the KPT Consulting team in Fushë Kosovë.",
+  },
+};
+
 /** English visitors get the English versions of the official sources. */
 export const SOURCE_HREF_EN: Readonly<Record<string, string>> = {
   [ATK_GENERAL]: ATK_GENERAL_EN,
   [ATK_PAYROLL_NOTICE]: ATK_PAYROLL_NOTICE_EN,
+  [ATK_BUSINESS_REG]: ATK_BUSINESS_REG_EN,
   [VAT_LAW]: VAT_LAW_EN,
 };
