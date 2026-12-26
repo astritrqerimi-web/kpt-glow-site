@@ -256,10 +256,12 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
 
 const ATK_GENERAL = "https://www.atk-ks.org/portfolio/informata-te-pergjithshme-per-tatimet-ne-kosove/";
 const ATK_GENERAL_EN = "https://www.atk-ks.org/en/portfolio/informata-te-pergjithshme-per-tatimet-ne-kosove/";
+const VAT_LAW = "https://gzk.rks-gov.net/ActDocumentDetail.aspx?ActID=11015";
+const VAT_LAW_EN = "https://gzk.rks-gov.net/ActDocumentDetail.aspx?ActID=11015&langid=2";
 
 /**
- * Services confirmed by the owner on 2026-12-26. The VAT threshold, rates and
- * filing period were checked against the ATK page above on the same date.
+ * Services confirmed by the owner on 2026-12-26. VAT Law Articles 4, 6–8, 26
+ * and 53–54, amendment 08/L-276, and the ATK guidance were reviewed that date.
  */
 export const TAX_VAT_PAGE: ServicePageContent = {
   path: "/sherbime/deklarime-tatimore-tvsh",
@@ -419,8 +421,8 @@ export const TAX_VAT_PAGE: ServicePageContent = {
         en: "When must a business register for VAT, and when is VAT declared?",
       },
       text: {
-        al: "Sipas informatave të ATK-së, regjistrimi për TVSH kërkohet kur biznesi brenda vitit kalendarik tejkalon qarkullimin prej 30,000 eurosh. TVSH-ja ka normën standarde 18% dhe normën e reduktuar 8%. Formulari i deklarimit dhe pagesës së TVSH-së (TV) dorëzohet nga data 1 deri më 20 të muajit vijues për muajin paraprak; në të njëjtën periudhë deklaruesit e TVSH-së dorëzojnë edhe librin e blerjes dhe librin e shitjes. Detyrimet tuaja varen nga statusi tatimor i biznesit.",
-        en: "According to ATK's information, VAT registration is required when a business exceeds a turnover of €30,000 within the calendar year. VAT has a standard rate of 18% and a reduced rate of 8%. The VAT declaration and payment form (TV) is filed from the 1st to the 20th of the following month for the previous month; VAT filers submit the purchase and sales books in the same period. Your obligations depend on your business's tax status.",
+        al: "Sipas nenit 6 të Ligjit Nr. 05/L-037, personi i tatueshëm që zhvillon në mënyrë të pavarur aktivitet ekonomik duhet të regjistrohet për TVSH kur qarkullimi brenda vitit kalendarik tejkalon 30,000 euro. Qarkullimi përfshin furnizimet e tatueshme dhe të liruara; vetëm pjesa e furnizimit që shkakton tejkalimin merret parasysh për TVSH. Neni 7 kërkon njoftimin e ATK-së brenda 15 ditëve kalendarike nga lindja e detyrimit, ndërsa regjistrimi hyn në fuqi në datën e tejkalimit. Personat që nuk janë të vendosur në Kosovë regjistrohen nga fillimi i aktivitetit ekonomik në Kosovë, përveç kur kryejnë vetëm furnizime ndaj pranuesit që është i obliguar të paguajë TVSH-në sipas nenit 52, nënparagrafët 1.2 dhe 1.3. Neni 8 lejon regjistrimin vullnetar për personin që plotëson kushtet e nenit 4, por jo kërkesat e regjistrimit të nenit 6; regjistrimi vlen nga data e pranimit të kërkesës. Sipas nenit 26, norma standarde është 18%, ndërsa norma e reduktuar 8% vlen vetëm për furnizimet dhe importet e përcaktuara aty. Në përgjithësi, periudha tatimore është muaji kalendarik (neni 53), ndërsa deklarata dhe pagesa bëhen më së voni më 20 të muajit vijues (neni 54). ATK parasheh formularin TV, librin e blerjes (LB) dhe librin e shitjes (LSH) për deklaruesit e TVSH-së nga data 1 deri më 20 të muajit vijues. Detyrimet konkrete varen nga rrethanat e biznesit.",
+        en: "Under Article 6 of Law No. 05/L-037, a taxable person independently carrying on an economic activity must register for VAT when turnover exceeds €30,000 within the calendar year. Turnover includes taxable and exempt supplies; only the part of the supply that causes the threshold to be exceeded is taken into account for VAT. Article 7 requires notification to ATK within 15 calendar days of the obligation arising, while registration takes effect on the date the threshold is exceeded. Persons not established in Kosovo register from the start of their economic activity in Kosovo, except where they only make supplies to a recipient liable to pay VAT under Article 52, sub-paragraphs 1.2 and 1.3. Article 8 allows voluntary registration for a person who meets the conditions of Article 4 but not the registration requirements of Article 6; registration takes effect when ATK receives the request. Under Article 26, the standard rate is 18%, while the reduced 8% rate applies only to the supplies and imports listed there. The tax period is generally the calendar month (Article 53), and the return and payment are due by the 20th of the following month (Article 54). ATK lists the VAT return form (TV), purchase book (LB) and sales book (LSH) for VAT declarants from the 1st to the 20th of the following month. Specific obligations depend on the business's circumstances.",
       },
       link: { to: "/afatet-e-deklarimit", label: { al: "Shiko të gjitha afatet e deklarimit", en: "See all filing deadlines" } },
     },
@@ -430,8 +432,8 @@ export const TAX_VAT_PAGE: ServicePageContent = {
         en: "What documents are needed to prepare the declarations?",
       },
       text: {
-        al: "Dokumentet e nevojshme varen nga biznesi juaj dhe nga deklaratat që vlejnë për të; i përcaktojmë së bashku në konsultën e parë. Dokumentet mund t’i dorëzoni me email, personalisht ose përmes programit kontabël.",
-        en: "The documents needed depend on your business and on the declarations that apply to it; we go through them together at the first consultation. You can submit documents by email, in person or through accounting software.",
+        al: "Sipas biznesit dhe detyrimeve tatimore të klientit, KPT Consulting zakonisht merr: faturat e shitjes, faturat e blerjes, ekstraktet bankare, kuponët fiskalë, dokumentet e importit dhe eksportit, si dhe evidencat e pagave. Dokumentet e sakta të nevojshme varen nga rrethanat tuaja dhe nga deklaratat që vlejnë për biznesin; i përcaktojmë së bashku në konsultën e parë. Dokumentet mund t’i dorëzoni me email, personalisht ose përmes programit kontabël.",
+        en: "Depending on the client's business and tax obligations, KPT Consulting typically receives sales invoices, purchase invoices, bank statements, fiscal receipts, import and export documents, and payroll records. The exact documents required depend on your circumstances and the declarations that apply to your business; we go through them together at the first consultation. You can submit documents by email, in person or through accounting software.",
       },
     },
     {
@@ -467,11 +469,15 @@ export const TAX_VAT_PAGE: ServicePageContent = {
   ],
   sourceNote: {
     text: {
-      al: "Pragu i TVSH-së, normat dhe afati i deklarimit u kontrolluan kundrejt burimeve zyrtare të ATK-së më 26 dhjetor 2026. Kjo faqe është udhëzuese dhe nuk zëvendëson këshillën profesionale për rastin tuaj.",
-      en: "The VAT threshold, rates and filing period were checked against official ATK sources on 26 December 2026. This page is a guide and does not replace professional advice for your case.",
+      al: "Pragu, regjistrimi, normat dhe afatet e TVSH-së u kontrolluan kundrejt Ligjit Nr. 05/L-037 dhe udhëzimeve zyrtare të ATK-së më 26 dhjetor 2026. Kjo faqe është udhëzuese dhe nuk zëvendëson këshillën profesionale për rastin tuaj.",
+      en: "The VAT threshold, registration rules, rates and filing deadlines were checked against Law No. 05/L-037 and official ATK guidance on 26 December 2026. This page is a guide and does not replace professional advice for your case.",
     },
-    label: { al: "Burimi zyrtar: ", en: "Official source: " },
+    label: { al: "Burimet zyrtare: ", en: "Official sources: " },
     links: [
+      {
+        label: { al: "Ligji Nr. 05/L-037 për TVSH — Gazeta Zyrtare", en: "Law No. 05/L-037 on VAT — Official Gazette" },
+        href: VAT_LAW,
+      },
       {
         label: { al: "ATK — Informata të përgjithshme për tatimet në Kosovë", en: "ATK — General information on taxes in Kosovo" },
         href: ATK_GENERAL,
@@ -488,5 +494,8 @@ export const TAX_VAT_PAGE: ServicePageContent = {
   },
 };
 
-/** English visitors get ATK's English version of the same page. */
-export const SOURCE_HREF_EN: Readonly<Record<string, string>> = { [ATK_GENERAL]: ATK_GENERAL_EN };
+/** English visitors get the English versions of the official sources. */
+export const SOURCE_HREF_EN: Readonly<Record<string, string>> = {
+  [ATK_GENERAL]: ATK_GENERAL_EN,
+  [VAT_LAW]: VAT_LAW_EN,
+};

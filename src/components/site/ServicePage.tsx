@@ -128,7 +128,7 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
                   {content.sourceNote.links.map((source) => (
                     <a
                       key={source.href}
-                      className="font-medium text-primary underline underline-offset-4"
+                      className="mr-4 inline-block font-medium text-primary underline underline-offset-4"
                       href={lang === "en" ? (SOURCE_HREF_EN[source.href] ?? source.href) : source.href}
                     >
                       {tx(source.label)}
