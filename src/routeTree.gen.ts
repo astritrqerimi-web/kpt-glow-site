@@ -18,6 +18,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as LajmeIndexRouteImport } from './routes/lajme.index'
 import { Route as LajmeSlugRouteImport } from './routes/lajme.$slug'
+import { Route as SherbimeDeklarimeTatimoreTvshRouteImport } from './routes/sherbime.deklarime-tatimore-tvsh'
 import { Route as SherbimeKontabilitetRouteImport } from './routes/sherbime.kontabilitet'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -68,6 +69,12 @@ const LajmeSlugRoute = LajmeSlugRouteImport.update({
   path: '/lajme/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SherbimeDeklarimeTatimoreTvshRoute =
+  SherbimeDeklarimeTatimoreTvshRouteImport.update({
+    id: '/sherbime/deklarime-tatimore-tvsh',
+    path: '/sherbime/deklarime-tatimore-tvsh',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SherbimeKontabilitetRoute = SherbimeKontabilitetRouteImport.update({
   id: '/sherbime/kontabilitet',
   path: '/sherbime/kontabilitet',
@@ -103,6 +110,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
+  '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/lajme/': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -118,6 +126,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
+  '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/lajme': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -135,6 +144,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
+  '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/lajme/': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/admin'
     | '/lajme/$slug'
+    | '/sherbime/deklarime-tatimore-tvsh'
     | '/sherbime/kontabilitet'
     | '/lajme/'
     | '/api/public/img/$'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/admin'
     | '/lajme/$slug'
+    | '/sherbime/deklarime-tatimore-tvsh'
     | '/sherbime/kontabilitet'
     | '/lajme'
     | '/api/public/img/$'
@@ -183,6 +195,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/lajme/$slug'
+    | '/sherbime/deklarime-tatimore-tvsh'
     | '/sherbime/kontabilitet'
     | '/lajme/'
     | '/api/public/img/$'
@@ -199,6 +212,7 @@ export interface RootRouteChildren {
   LlogaritePagenRoute: typeof LlogaritePagenRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   LajmeSlugRoute: typeof LajmeSlugRoute
+  SherbimeDeklarimeTatimoreTvshRoute: typeof SherbimeDeklarimeTatimoreTvshRoute
   SherbimeKontabilitetRoute: typeof SherbimeKontabilitetRoute
   LajmeIndexRoute: typeof LajmeIndexRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
@@ -272,6 +286,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LajmeSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sherbime/deklarime-tatimore-tvsh': {
+      id: '/sherbime/deklarime-tatimore-tvsh'
+      path: '/sherbime/deklarime-tatimore-tvsh'
+      fullPath: '/sherbime/deklarime-tatimore-tvsh'
+      preLoaderRoute: typeof SherbimeDeklarimeTatimoreTvshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sherbime/kontabilitet': {
       id: '/sherbime/kontabilitet'
       path: '/sherbime/kontabilitet'
@@ -329,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlogaritePagenRoute: LlogaritePagenRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   LajmeSlugRoute: LajmeSlugRoute,
+  SherbimeDeklarimeTatimoreTvshRoute: SherbimeDeklarimeTatimoreTvshRoute,
   SherbimeKontabilitetRoute: SherbimeKontabilitetRoute,
   LajmeIndexRoute: LajmeIndexRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,

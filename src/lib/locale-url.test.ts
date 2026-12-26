@@ -56,3 +56,15 @@ test("the accounting service page has a translated English address", () => {
     { rel: "alternate", hrefLang: "x-default", href: "https://www.kptconsulting.al/sherbime/kontabilitet" },
   ]);
 });
+
+test("the tax filings and VAT page has a translated English address", () => {
+  const path = "/sherbime/deklarime-tatimore-tvsh";
+  strictEqual(localizePath(path, "en"), "/en/services/tax-filings-vat");
+  strictEqual(localizePath(path, "sq"), path);
+  deepStrictEqual(splitLocalePath("/en/services/tax-filings-vat"), { lang: "en", path });
+  const sq = localeHead("sq", path);
+  const en = localeHead("en", path);
+  strictEqual(sq.canonical, "https://www.kptconsulting.al/sherbime/deklarime-tatimore-tvsh");
+  strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/tax-filings-vat");
+  deepStrictEqual(en.links.slice(1), sq.links.slice(1));
+});

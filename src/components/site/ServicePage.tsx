@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { localizePath } from "@/lib/locale-url";
 import { scrollToSection } from "@/lib/scroll-to-section";
 import { companyQuery, pick } from "@/lib/site-content";
-import type { ServicePageContent } from "@/lib/service-pages";
+import { SOURCE_HREF_EN, type ServicePageContent } from "@/lib/service-pages";
 import { BUSINESS_HOURS, COMPANY_LEGAL_NAME } from "@/lib/business-info";
 
 const linkClass = "inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4";
@@ -120,6 +120,23 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
                 )}
               </div>
             ))}
+            {content.sourceNote && (
+              <div className="border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+                <p>{tx(content.sourceNote.text)}</p>
+                <p className="mt-2">
+                  {tx(content.sourceNote.label)}
+                  {content.sourceNote.links.map((source) => (
+                    <a
+                      key={source.href}
+                      className="font-medium text-primary underline underline-offset-4"
+                      href={lang === "en" ? (SOURCE_HREF_EN[source.href] ?? source.href) : source.href}
+                    >
+                      {tx(source.label)}
+                    </a>
+                  ))}
+                </p>
+              </div>
+            )}
           </div>
         </section>
 

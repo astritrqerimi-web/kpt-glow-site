@@ -3,12 +3,14 @@ import type { ServicePagePath } from "@/lib/service-page-links";
 
 /**
  * Copy for the dedicated service pages. Every statement here restates what the
- * site already says about KPT Consulting (service descriptions, the About
- * section, the hero) — nothing about prices, guarantees or client numbers.
+ * site already says about KPT Consulting or what the owner confirmed — nothing
+ * about prices, guarantees or client numbers. Statements about tax law carry
+ * their official source and review date in `sourceNote`.
  */
 
-type InternalLink = { to: "/afatet-e-deklarimit" | "/llogarite-pagen"; label: Bilingual };
+type InternalLink = { to: "/afatet-e-deklarimit" | "/llogarite-pagen" | ServicePagePath; label: Bilingual };
 type Item = { title: Bilingual; text: Bilingual; link?: InternalLink };
+type SourceNote = { text: Bilingual; label: Bilingual; links: { label: Bilingual; href: string }[] };
 
 export interface ServicePageContent {
   path: ServicePagePath;
@@ -31,6 +33,8 @@ export interface ServicePageContent {
   process: Item[];
   faqTitle: Bilingual;
   faq: Item[];
+  /** Official sources and review date for any tax-law statement on the page. */
+  sourceNote?: SourceNote;
   aboutTitle: Bilingual;
   about: Bilingual[];
   contactTitle: Bilingual;
@@ -102,7 +106,10 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
         al: "Përgatitje dhe dorëzim i deklarimeve tatimore, TVSH-së dhe raporteve për Administratën Tatimore të Kosovës (ATK).",
         en: "Preparation and submission of tax filings, VAT returns and reports to the Tax Administration of Kosovo (ATK).",
       },
-      link: { to: "/afatet-e-deklarimit", label: { al: "Shiko afatet e deklarimit", en: "See the filing deadlines" } },
+      link: {
+        to: "/sherbime/deklarime-tatimore-tvsh",
+        label: { al: "Shiko shërbimin e deklarimeve tatimore dhe TVSH-së", en: "See the tax filing and VAT service" },
+      },
     },
     {
       title: { al: "Menaxhimi i pagave", en: "Payroll" },
@@ -246,3 +253,240 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
     en: "Tell us about your business and book a free consultation with the KPT Consulting team.",
   },
 };
+
+const ATK_GENERAL = "https://www.atk-ks.org/portfolio/informata-te-pergjithshme-per-tatimet-ne-kosove/";
+const ATK_GENERAL_EN = "https://www.atk-ks.org/en/portfolio/informata-te-pergjithshme-per-tatimet-ne-kosove/";
+
+/**
+ * Services confirmed by the owner on 2026-12-26. The VAT threshold, rates and
+ * filing period were checked against the ATK page above on the same date.
+ */
+export const TAX_VAT_PAGE: ServicePageContent = {
+  path: "/sherbime/deklarime-tatimore-tvsh",
+  seoTitle: {
+    al: "Deklarime tatimore dhe TVSH në Prishtinë — KPT Consulting",
+    en: "Tax Filing & VAT Services in Pristina — KPT Consulting",
+  },
+  seoDescription: {
+    al: "Përgatitje dhe dorëzim i deklaratave tatimore në ATK, regjistrim dhe deklarim i TVSH-së, korrigjim i deklaratave dhe këshillim tatimor në Prishtinë dhe Fushë Kosovë. Konsulta e parë është falas.",
+    en: "Preparation and submission of tax declarations to ATK, VAT registration and VAT returns, corrections and tax advisory in Pristina and Fushë Kosovë. The first consultation is free.",
+  },
+  breadcrumb: { al: "Deklarime tatimore dhe TVSH", en: "Tax filings and VAT" },
+  serviceType: { al: "Deklarime tatimore dhe TVSH", en: "Tax filing and VAT services" },
+  eyebrow: { al: "Shërbimet · Tatime dhe TVSH", en: "Services · Tax and VAT" },
+  h1: {
+    al: "Deklarime tatimore dhe TVSH për biznese në Kosovë",
+    en: "Tax filing and VAT services for businesses in Kosovo",
+  },
+  intro: [
+    {
+      al: "KPT Consulting L.L.C. përgatit dhe dorëzon në Administratën Tatimore të Kosovës (ATK) deklaratat tatimore që vlejnë për biznesin tuaj — mujore, tremujore dhe vjetore. Ofrojmë edhe regjistrimin për TVSH, deklarimin e TVSH-së, korrigjimin e deklaratave dhe këshillim tatimor.",
+      en: "KPT Consulting L.L.C. prepares and submits to the Tax Administration of Kosovo (ATK) the tax declarations that apply to your business — monthly, quarterly and annual. We also handle VAT registration, VAT returns, corrections to declarations and tax advisory.",
+    },
+    {
+      al: "Zyra jonë është në Fushë Kosovë dhe shërbejmë kryesisht klientë në Prishtinë dhe Fushë Kosovë. Klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti. Konsulta e parë është falas.",
+      en: "Our office is in Fushë Kosovë and we primarily serve clients in Pristina and Fushë Kosovë. Clients elsewhere in Kosovo are served on a case-by-case basis. The first consultation is free.",
+    },
+  ],
+  cta: ACCOUNTING_PAGE.cta,
+  includedTitle: { al: "Çfarë përfshijnë shërbimet tatimore", en: "What the tax services include" },
+  included: [
+    {
+      title: { al: "Përgatitja dhe dorëzimi i deklaratave në ATK", en: "Preparing and submitting declarations to ATK" },
+      text: {
+        al: "Përgatisim dhe dorëzojmë në ATK të gjitha deklaratat tatimore që vlejnë për biznesin tuaj.",
+        en: "We prepare and submit to ATK all the tax declarations that apply to your business.",
+      },
+    },
+    {
+      title: { al: "Deklarata mujore, tremujore dhe vjetore", en: "Monthly, quarterly and annual declarations" },
+      text: {
+        al: "Përgatisim deklaratat mujore, tremujore dhe vjetore, sipas detyrimeve që vlejnë për secilin biznes.",
+        en: "We prepare monthly, quarterly and annual declarations, as applicable to each business.",
+      },
+    },
+    {
+      title: { al: "Regjistrimi për TVSH dhe deklarimi i TVSH-së", en: "VAT registration and VAT returns" },
+      text: {
+        al: "Bëjmë regjistrimin e biznesit për TVSH dhe përgatisim e dorëzojmë deklaratat e TVSH-së.",
+        en: "We register your business for VAT and prepare and submit its VAT returns.",
+      },
+    },
+    {
+      title: { al: "Korrigjimi i deklaratave dhe çështjet me ATK-në", en: "Corrections and issues with ATK" },
+      text: {
+        al: "Ju ndihmojmë në korrigjimin e deklaratave tatimore dhe në zgjidhjen e çështjeve tatimore me ATK-në.",
+        en: "We assist with correcting tax declarations and resolving tax-related issues with ATK.",
+      },
+    },
+    {
+      title: { al: "Planifikim dhe këshillim tatimor", en: "Tax planning and advisory" },
+      text: {
+        al: "Ofrojmë planifikim tatimor dhe këshillim për çështjet tatimore të biznesit tuaj.",
+        en: "We provide tax planning and advice on your business's tax matters.",
+      },
+    },
+    {
+      title: { al: "Raportet tatimore", en: "Tax reports" },
+      text: {
+        al: "Përgatisim raportet tatimore përkatëse për biznesin tuaj.",
+        en: "We prepare the relevant tax reports for your business.",
+      },
+    },
+  ],
+  relatedTitle: { al: "Shërbime dhe mjete që lidhen me tatimet", en: "Services and tools related to tax" },
+  relatedIntro: {
+    al: "Deklarimet tatimore mbështeten në kontabilitet të rregullt dhe shpesh shkojnë bashkë me shërbime të tjera të KPT Consulting:",
+    en: "Tax filings rely on orderly accounting and often go together with other KPT Consulting services:",
+  },
+  related: [
+    {
+      title: { al: "Kontabilitet dhe mbajtje e librave", en: "Accounting and bookkeeping" },
+      text: {
+        al: "Mbajtje e librave kontabël dhe evidencave financiare, me raporte mujore për të hyrat, shpenzimet, fitimin dhe detyrimet tatimore.",
+        en: "Bookkeeping and financial records, with monthly reports covering revenue, expenses, profit and tax liabilities.",
+      },
+      link: {
+        to: "/sherbime/kontabilitet",
+        label: { al: "Shiko shërbimin e kontabilitetit", en: "See the accounting service" },
+      },
+    },
+    {
+      title: { al: "Afatet e deklarimit në ATK", en: "ATK filing deadlines" },
+      text: {
+        al: "Tabela e afateve të deklarimit dhe e normave tatimore në Kosovë, me numërues për afatet e radhës.",
+        en: "The table of filing deadlines and tax rates in Kosovo, with countdowns to the next deadlines.",
+      },
+      link: { to: "/afatet-e-deklarimit", label: { al: "Shiko afatet e deklarimit", en: "See the filing deadlines" } },
+    },
+    {
+      title: { al: "Menaxhimi i pagave", en: "Payroll" },
+      text: {
+        al: "Administrim i pagave, kontributeve dhe detyrimeve që lidhen me punonjësit tuaj.",
+        en: "Administration of salaries, contributions and the obligations related to your employees.",
+      },
+      link: { to: "/llogarite-pagen", label: { al: "Hap kalkulatorin e pagës", en: "Open the salary calculator" } },
+    },
+    {
+      title: { al: "Pasqyrat financiare vjetore", en: "Annual financial statements" },
+      text: {
+        al: "Hartimi i pasqyrave financiare vjetore në përputhje me standardet ndërkombëtare të raportimit financiar.",
+        en: "Preparation of annual financial statements in accordance with international financial reporting standards.",
+      },
+    },
+  ],
+  audienceTitle: ACCOUNTING_PAGE.audienceTitle,
+  audience: ACCOUNTING_PAGE.audience,
+  processTitle: ACCOUNTING_PAGE.processTitle,
+  process: [
+    ...ACCOUNTING_PAGE.process.slice(0, 2),
+    {
+      title: { al: "Mbledhja e dokumenteve dhe fillimi i bashkëpunimit", en: "Document collection and start of collaboration" },
+      text: {
+        al: "Mbledhim dokumentet e nevojshme dhe fillojmë bashkëpunimin. Dokumentet mund t’i dorëzoni me email, personalisht ose përmes programit kontabël.",
+        en: "We collect the necessary documents and start working together. You can submit documents by email, in person or through accounting software.",
+      },
+    },
+  ],
+  faqTitle: {
+    al: "Pyetje të shpeshta për deklarimet tatimore dhe TVSH-në në Kosovë",
+    en: "Frequently asked questions about tax filings and VAT in Kosovo",
+  },
+  faq: [
+    {
+      title: {
+        al: "Çfarë përfshihet në shërbimin e deklarimeve tatimore?",
+        en: "What is included in the tax filing service?",
+      },
+      text: {
+        al: "Shërbimi përfshin përgatitjen dhe dorëzimin në ATK të të gjitha deklaratave tatimore që vlejnë për biznesin tuaj — mujore, tremujore dhe vjetore — si dhe përgatitjen e raporteve tatimore përkatëse. Ofrojmë edhe regjistrimin për TVSH, korrigjimin e deklaratave, ndihmë për çështjet tatimore me ATK-në dhe planifikim e këshillim tatimor.",
+        en: "The service covers preparing and submitting to ATK all the tax declarations that apply to your business — monthly, quarterly and annual — and preparing the relevant tax reports. We also offer VAT registration, corrections to declarations, help with tax-related issues with ATK, and tax planning and advisory.",
+      },
+    },
+    {
+      title: {
+        al: "Si mund të më ndihmojë KPT Consulting me deklarimin e TVSH-së?",
+        en: "How can KPT Consulting help me with VAT returns?",
+      },
+      text: {
+        al: "Bëjmë regjistrimin e biznesit tuaj për TVSH dhe përgatisim e dorëzojmë deklaratat e TVSH-së në ATK. Nëse një deklaratë e dorëzuar duhet korrigjuar, ju ndihmojmë edhe me korrigjimin.",
+        en: "We register your business for VAT and prepare and submit its VAT returns to ATK. If a submitted return needs correcting, we help with the correction as well.",
+      },
+    },
+    {
+      title: {
+        al: "Kur duhet të regjistrohet biznesi për TVSH dhe kur deklarohet TVSH-ja?",
+        en: "When must a business register for VAT, and when is VAT declared?",
+      },
+      text: {
+        al: "Sipas informatave të ATK-së, regjistrimi për TVSH kërkohet kur biznesi brenda vitit kalendarik tejkalon qarkullimin prej 30,000 eurosh. TVSH-ja ka normën standarde 18% dhe normën e reduktuar 8%. Formulari i deklarimit dhe pagesës së TVSH-së (TV) dorëzohet nga data 1 deri më 20 të muajit vijues për muajin paraprak; në të njëjtën periudhë deklaruesit e TVSH-së dorëzojnë edhe librin e blerjes dhe librin e shitjes. Detyrimet tuaja varen nga statusi tatimor i biznesit.",
+        en: "According to ATK's information, VAT registration is required when a business exceeds a turnover of €30,000 within the calendar year. VAT has a standard rate of 18% and a reduced rate of 8%. The VAT declaration and payment form (TV) is filed from the 1st to the 20th of the following month for the previous month; VAT filers submit the purchase and sales books in the same period. Your obligations depend on your business's tax status.",
+      },
+      link: { to: "/afatet-e-deklarimit", label: { al: "Shiko të gjitha afatet e deklarimit", en: "See all filing deadlines" } },
+    },
+    {
+      title: {
+        al: "Çfarë dokumentesh duhen për përgatitjen e deklaratave?",
+        en: "What documents are needed to prepare the declarations?",
+      },
+      text: {
+        al: "Dokumentet e nevojshme varen nga biznesi juaj dhe nga deklaratat që vlejnë për të; i përcaktojmë së bashku në konsultën e parë. Dokumentet mund t’i dorëzoni me email, personalisht ose përmes programit kontabël.",
+        en: "The documents needed depend on your business and on the declarations that apply to it; we go through them together at the first consultation. You can submit documents by email, in person or through accounting software.",
+      },
+    },
+    {
+      title: {
+        al: "A mund të më ndihmoni me deklarimet në ATK?",
+        en: "Can you help me with declarations to ATK?",
+      },
+      text: {
+        al: "Po. Përgatisim dhe dorëzojmë deklaratat tatimore në ATK, ju ndihmojmë të korrigjoni deklaratat e dorëzuara dhe të zgjidhni çështjet tatimore me ATK-në.",
+        en: "Yes. We prepare and submit tax declarations to ATK, help you correct submitted declarations and help resolve tax-related issues with ATK.",
+      },
+    },
+    {
+      title: {
+        al: "A ofroni shërbime për biznese individuale dhe Sh.P.K.?",
+        en: "Do you serve individual businesses and limited liability companies?",
+      },
+      text: {
+        al: "Po. Punojmë me biznese individuale, shoqëri me përgjegjësi të kufizuar (Sh.P.K.), organizata joqeveritare (OJQ) dhe kompani me pronësi të huaj.",
+        en: "Yes. We work with individual businesses, limited liability companies (Sh.P.K.), non-governmental organisations (NGOs) and foreign-owned companies.",
+      },
+    },
+    {
+      title: {
+        al: "Si mund ta rezervoj konsultimin e parë?",
+        en: "How can I book the first consultation?",
+      },
+      text: {
+        al: "Konsulta e parë është falas. Caktoni një termin përmes formularit të kontaktit, na telefononi ose na shkruani në WhatsApp.",
+        en: "The first consultation is free. Book an appointment through the contact form, call us or message us on WhatsApp.",
+      },
+    },
+  ],
+  sourceNote: {
+    text: {
+      al: "Pragu i TVSH-së, normat dhe afati i deklarimit u kontrolluan kundrejt burimeve zyrtare të ATK-së më 26 dhjetor 2026. Kjo faqe është udhëzuese dhe nuk zëvendëson këshillën profesionale për rastin tuaj.",
+      en: "The VAT threshold, rates and filing period were checked against official ATK sources on 26 December 2026. This page is a guide and does not replace professional advice for your case.",
+    },
+    label: { al: "Burimi zyrtar: ", en: "Official source: " },
+    links: [
+      {
+        label: { al: "ATK — Informata të përgjithshme për tatimet në Kosovë", en: "ATK — General information on taxes in Kosovo" },
+        href: ATK_GENERAL,
+      },
+    ],
+  },
+  aboutTitle: ACCOUNTING_PAGE.aboutTitle,
+  about: ACCOUNTING_PAGE.about,
+  contactTitle: ACCOUNTING_PAGE.contactTitle,
+  closingTitle: { al: "Flisni me një këshilltar tatimor në Fushë Kosovë", en: "Talk to a tax advisor in Fushë Kosovë" },
+  closingText: {
+    al: "Na tregoni për biznesin tuaj dhe caktoni një konsultë falas me ekipin e KPT Consulting.",
+    en: "Tell us about your business and book a free consultation with the KPT Consulting team.",
+  },
+};
+
+/** English visitors get ATK's English version of the same page. */
+export const SOURCE_HREF_EN: Readonly<Record<string, string>> = { [ATK_GENERAL]: ATK_GENERAL_EN };

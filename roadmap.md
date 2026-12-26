@@ -20,3 +20,6 @@
 - [x] Apply confirmed legal identity and consistent bilingual opening hours.
 - [x] Finalize accounting copy from the owner-confirmed business brief.
 - [x] Verify public pages, search information, tests and build.
+
+- [x] Add the Tax Filings and VAT service page in Albanian and English from the owner-confirmed services.
+- [x] Verify both addresses, search information, sitemap, homepage card link, tests and build.
