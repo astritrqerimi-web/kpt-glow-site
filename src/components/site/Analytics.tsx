@@ -4,8 +4,8 @@ import { loadGtag, trackPageView } from "@/lib/analytics";
 
 /** Sends a GA4 page_view on every SPA route change (initial view included, exactly once). */
 export function Analytics() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const search = useRouterState({ select: (s) => s.location.searchStr });
+  // The public address, so English pages (`/en/...`) are reported as such.
+  const publicPath = useRouterState({ select: (s) => (s.location.publicHref.split("#")[0] ?? "/") });
   const lastPath = useRef<string | null>(null);
 
   // Load the GA script once the browser is idle so it never blocks first paint.
@@ -20,11 +20,11 @@ export function Analytics() {
   }, []);
 
   useEffect(() => {
-    const full = `${pathname}${search ? `?${search.replace(/^\?/, "")}` : ""}`;
+    const full = publicPath || "/";
     if (lastPath.current === full) return;
     lastPath.current = full;
     trackPageView(full);
-  }, [pathname, search]);
+  }, [publicPath]);
 
   return null;
 }

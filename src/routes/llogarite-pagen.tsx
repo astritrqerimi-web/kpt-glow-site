@@ -1,3 +1,4 @@
+import { breadcrumbJsonLd, localeHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -14,14 +15,33 @@ import { PayrollPdfButton } from "@/components/payroll/PayrollPdfButton";
 export const Route = createFileRoute("/llogarite-pagen")({
   staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(payrollQuery()),
-  head: ({ loaderData }) => ({ meta: [
-    { title: `${loaderData?.texts.seoTitle.al ?? PAYROLL_COPY.seoTitle.al} — KPT Consulting` },
-    { name: "description", content: loaderData?.texts.seoDescription.al ?? PAYROLL_COPY.seoDescription.al },
-    { property: "og:title", content: `${loaderData?.texts.seoTitle.al ?? PAYROLL_COPY.seoTitle.al} — KPT Consulting` },
-    { property: "og:description", content: loaderData?.texts.seoDescription.al ?? PAYROLL_COPY.seoDescription.al },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ], links: [{ rel: "canonical", href: "https://www.kptconsulting.al/llogarite-pagen" }] }),
+  head: ({ loaderData, match }) => {
+    const lang = match.context.lang;
+    const key = lang === "en" ? "en" : "al";
+    const locale = localeHead(lang, "/llogarite-pagen");
+    const title = `${loaderData?.texts.seoTitle[key] ?? PAYROLL_COPY.seoTitle[key]} — KPT Consulting`;
+    const description = loaderData?.texts.seoDescription[key] ?? PAYROLL_COPY.seoDescription[key];
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...locale.meta,
+      ],
+      links: locale.links,
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify(
+          lang === "en"
+            ? breadcrumbJsonLd([["Home", "/en"], ["Salary calculator", "/en/llogarite-pagen"]])
+            : breadcrumbJsonLd([["Ballina", "/"], ["Kalkulatori i pagës", "/llogarite-pagen"]]),
+        ),
+      }],
+    };
+  },
   component: SalaryCalculator,
 });
 

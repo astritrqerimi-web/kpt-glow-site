@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { TrendingUp, ShieldCheck } from "lucide-react";
-import {
-  DEFAULT_HERO_URL,
-  HERO_AVIF_SRCSET,
-  HERO_WEBP_SRCSET,
-  HERO_SIZES,
-  isDefaultHero,
-} from "@/lib/hero-image";
+import { HERO_SIZES, heroSources } from "@/lib/hero-image";
 
 import { useI18n } from "@/lib/i18n";
 
@@ -65,8 +59,7 @@ export function Hero3DVisual({ imageUrl, alt }: Props) {
     };
   }, []);
 
-  const src = imageUrl || DEFAULT_HERO_URL;
-  const optimized = isDefaultHero(imageUrl);
+  const sources = heroSources(imageUrl);
 
 
   return (
@@ -103,10 +96,10 @@ export function Hero3DVisual({ imageUrl, alt }: Props) {
           style={{ transformStyle: "preserve-3d", background: "transparent" }}
         >
           <picture>
-            {optimized && <source type="image/avif" srcSet={HERO_AVIF_SRCSET} sizes={HERO_SIZES} />}
-            {optimized && <source type="image/webp" srcSet={HERO_WEBP_SRCSET} sizes={HERO_SIZES} />}
+            {sources.avifSrcSet && <source type="image/avif" srcSet={sources.avifSrcSet} sizes={HERO_SIZES} />}
+            {sources.webpSrcSet && <source type="image/webp" srcSet={sources.webpSrcSet} sizes={HERO_SIZES} />}
             <img
-              src={src}
+              src={sources.src}
               alt={alt || "Vizualizim premium 3D — kontabilitet dhe konsulencë biznesi"}
               width={1536}
               height={1024}

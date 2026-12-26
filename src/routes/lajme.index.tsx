@@ -1,3 +1,4 @@
+import { breadcrumbJsonLd, localeHead } from "@/lib/seo";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Search, Newspaper, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
@@ -41,25 +42,6 @@ export const Route = createFileRoute("/lajme/")({
   staticData: { sitemap: true },
   validateSearch: validateListSearch,
 
-  head: () => ({
-    meta: [
-      { title: "Lajme & Njoftime — KPT Consulting" },
-      {
-        name: "description",
-        content:
-          "Lajmet dhe njoftimet më të fundit nga KPT Consulting — përditësime tatimore, ligjore, ATK, TVSH, subvencione dhe zhvillime profesionale për biznese në Kosovë.",
-      },
-      { property: "og:title", content: "Lajme & Njoftime — KPT Consulting" },
-      {
-        property: "og:description",
-        content:
-          "Përditësime ligjore dhe tatimore për biznese — ATK, TVSH, subvencione, ligje dhe njoftime.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://www.kptconsulting.al/lajme" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.kptconsulting.al/lajme" }],
-  }),
   loaderDeps: ({ search }) => resolve(search),
   loader: async ({ context, deps }) => {
     await Promise.all([
@@ -74,6 +56,43 @@ export const Route = createFileRoute("/lajme/")({
         }),
       ),
     ]);
+  },
+  head: ({ match }) => {
+    const lang = match.context.lang;
+    const en = lang === "en";
+    const locale = localeHead(lang, "/lajme");
+    const title = en ? "News & Announcements — KPT Consulting" : "Lajme & Njoftime — KPT Consulting";
+    return {
+      meta: [
+        { title },
+        {
+          name: "description",
+          content: en
+            ? "The latest news and announcements from KPT Consulting — tax and legal updates, Tax Administration of Kosovo notices, VAT, subsidies and professional developments for businesses in Kosovo."
+            : "Lajmet dhe njoftimet më të fundit nga KPT Consulting — përditësime tatimore, ligjore, ATK, TVSH, subvencione dhe zhvillime profesionale për biznese në Kosovë.",
+        },
+        { property: "og:title", content: title },
+        {
+          property: "og:description",
+          content: en
+            ? "Legal and tax updates for businesses — Tax Administration notices, VAT, subsidies, laws and announcements."
+            : "Përditësime ligjore dhe tatimore për biznese — ATK, TVSH, subvencione, ligje dhe njoftime.",
+        },
+        { property: "og:type", content: "website" },
+        ...locale.meta,
+      ],
+      links: locale.links,
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            en
+              ? breadcrumbJsonLd([["Home", "/en"], ["News & Announcements", "/en/lajme"]])
+              : breadcrumbJsonLd([["Ballina", "/"], ["Lajme & Njoftime", "/lajme"]]),
+          ),
+        },
+      ],
+    };
   },
   component: LajmePage,
 });

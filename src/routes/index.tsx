@@ -20,27 +20,81 @@ import {
 } from "@/components/sections/HomeSections";
 import { latestArticlesQuery, categoriesQuery } from "@/lib/articles";
 import { LatestNewsSection } from "@/components/site/LatestNewsSection";
-import { HERO_PRELOAD_HREF, HERO_AVIF_SRCSET, HERO_SIZES } from "@/lib/hero-image";
+import { HERO_SIZES, heroSources } from "@/lib/hero-image";
+import { localeHead } from "@/lib/seo";
 
+
+function heroPreloadLinks(heroImage?: string | null) {
+  const preload = heroSources(heroImage).preload;
+  if (!preload) return [];
+  return [
+    {
+      rel: "preload",
+      as: "image",
+      href: preload.href,
+      type: preload.type,
+      imageSrcSet: preload.imageSrcSet,
+      imageSizes: HERO_SIZES,
+      fetchPriority: "high" as const,
+    },
+  ];
+}
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
-  head: () => ({
+  loader: async ({ context }) => {
+    // Awaited so the data is dehydrated into the SSR HTML — the first client
+    // render then matches the server exactly (no post-hydration layout shift).
+    const [hero] = await Promise.all([
+      context.queryClient.ensureQueryData(heroQuery()),
+      context.queryClient.ensureQueryData(companyQuery()),
+      context.queryClient.ensureQueryData(trustQuery()),
+      context.queryClient.ensureQueryData(heroTrustQuery()),
+      context.queryClient.ensureQueryData(aboutQuery()),
+      context.queryClient.ensureQueryData(servicesQuery()),
+      context.queryClient.ensureQueryData(servicesSectionQuery()),
+      context.queryClient.ensureQueryData(contactSectionQuery()),
+      context.queryClient.ensureQueryData(newsHomeQuery()),
+      context.queryClient.ensureQueryData(latestArticlesQuery(4)),
+      context.queryClient.ensureQueryData(categoriesQuery()),
+    ]);
+    return { heroImage: hero.image ?? null };
+  },
+  head: ({ loaderData, match }) => {
+    const lang = match.context.lang;
+    const en = lang === "en";
+    const locale = localeHead(lang, "/");
+    const title = en
+      ? "KPT Consulting — Accounting, Tax & Payroll in Kosovo"
+      : "KPT Consulting — Kontabilitet, Tatime & Paga në Kosovë";
+    const description = en
+      ? "Accounting services, tax consulting, payroll, VAT, business registration and financial consulting in Fushë Kosovë and across Kosovo."
+      : "Shërbime kontabiliteti, konsulencë tatimore, paga, TVSH, regjistrim biznesi dhe konsulencë financiare në Fushë Kosovë e mbarë Kosovën.";
+    const ogDescription = en
+      ? "Accounting services, tax consulting, payroll, VAT, business registration and financial consulting in Kosovo."
+      : "Shërbime kontabiliteti, konsulencë tatimore, paga, TVSH, regjistrim biznesi dhe konsulencë financiare në Kosovë.";
+    const serviceNames = en
+      ? ["Accounting services", "Tax consulting", "Payroll preparation and administration", "Business registration", "VAT services", "Financial consulting", "Professional training"]
+      : ["Shërbime kontabiliteti", "Konsulencë tatimore", "Përgatitje dhe administrim i pagave", "Regjistrim biznesi", "Shërbime TVSH", "Konsulencë financiare", "Trajnime profesionale"];
+    return {
     meta: [
-      { title: "KPT Consulting — Kontabilitet, Tatime & Paga në Kosovë" },
+      { title },
+      { name: "description", content: description },
       {
-        name: "description",
-        content:
-          "Shërbime kontabiliteti, konsulencë tatimore, paga, TVSH, regjistrim biznesi dhe konsulencë financiare në Fushë Kosovë e mbarë Kosovën.",
+        name: "keywords",
+        content: en
+          ? "accounting Kosovo, accounting services, tax consulting, payroll, VAT, business registration, financial consulting, Fushe Kosove, Prishtina"
+          : "kontabilitet Kosove, sherbime kontabiliteti, konsulence tatimore, paga, TVSH, regjistrim biznesi, konsulence financiare, Fushe Kosove, Prishtine",
       },
-      { name: "keywords", content: "kontabilitet Kosove, sherbime kontabiliteti, konsulence tatimore, paga, TVSH, regjistrim biznesi, konsulence financiare, Fushe Kosove, Prishtine" },
-      { property: "og:title", content: "KPT Consulting — Kontabilitet, Tatime & Paga në Kosovë" },
-      { property: "og:description", content: "Shërbime kontabiliteti, konsulencë tatimore, paga, TVSH, regjistrim biznesi dhe konsulencë financiare në Kosovë." },
-      { property: "og:url", content: "https://www.kptconsulting.al/" },
+      { property: "og:title", content: title },
+      { property: "og:description", content: ogDescription },
+      ...locale.meta,
     ],
     links: [
-      { rel: "canonical", href: "https://www.kptconsulting.al/" },
-      { rel: "preload", as: "image", href: HERO_PRELOAD_HREF, type: "image/avif", imageSrcSet: HERO_AVIF_SRCSET, imageSizes: HERO_SIZES, fetchPriority: "high" },
+      ...locale.links,
+      // Preloads exactly the candidate set the hero <picture> uses, so the
+      // browser fetches one file — never a second copy.
+      ...heroPreloadLinks(loaderData?.heroImage),
     ],
     scripts: [
       {
@@ -50,9 +104,10 @@ export const Route = createFileRoute("/")({
           "@type": "AccountingService",
           "@id": "https://www.kptconsulting.al/#business",
           name: "KPT Consulting",
-          description:
-            "Zyrë kontabiliteti dhe konsulence në Kosovë: kontabilitet, deklarime tatimore, TVSH, paga, regjistrim biznesi dhe konsulencë financiare.",
-          image: "https://www.kptconsulting.al/kpt-favicon-v3-512.png?v=3",
+          description: en
+            ? "Accounting and consulting office in Kosovo: accounting, tax filings, VAT, payroll, business registration and financial consulting."
+            : "Zyrë kontabiliteti dhe konsulence në Kosovë: kontabilitet, deklarime tatimore, TVSH, paga, regjistrim biznesi dhe konsulencë financiare.",
+          image: "https://www.kptconsulting.al/kpt-favicon-v7-512.png?v=7",
           logo: "https://www.kptconsulting.al/kpt-favicon-v7-512.png?v=7",
           url: "https://www.kptconsulting.al/",
           telephone: "+383 45 555 686",
@@ -90,16 +145,8 @@ export const Route = createFileRoute("/")({
           knowsLanguage: ["sq", "en"],
           hasOfferCatalog: {
             "@type": "OfferCatalog",
-            name: "Shërbimet e KPT Consulting",
-            itemListElement: [
-              "Shërbime kontabiliteti",
-              "Konsulencë tatimore",
-              "Përgatitje dhe administrim i pagave",
-              "Regjistrim biznesi",
-              "Shërbime TVSH",
-              "Konsulencë financiare",
-              "Trajnime profesionale",
-            ].map((name) => ({
+            name: en ? "KPT Consulting services" : "Shërbimet e KPT Consulting",
+            itemListElement: serviceNames.map((name) => ({
               "@type": "Offer",
               itemOffered: { "@type": "Service", name, areaServed: "Kosovo", provider: { "@id": "https://www.kptconsulting.al/#business" } },
             })),
@@ -117,25 +164,9 @@ export const Route = createFileRoute("/")({
         }),
       },
     ],
-  }),
-
-  loader: async ({ context }) => {
-    // Awaited so the data is dehydrated into the SSR HTML — the first client
-    // render then matches the server exactly (no post-hydration layout shift).
-    await Promise.all([
-      context.queryClient.ensureQueryData(heroQuery()),
-      context.queryClient.ensureQueryData(companyQuery()),
-      context.queryClient.ensureQueryData(trustQuery()),
-      context.queryClient.ensureQueryData(heroTrustQuery()),
-      context.queryClient.ensureQueryData(aboutQuery()),
-      context.queryClient.ensureQueryData(servicesQuery()),
-      context.queryClient.ensureQueryData(servicesSectionQuery()),
-      context.queryClient.ensureQueryData(contactSectionQuery()),
-      context.queryClient.ensureQueryData(newsHomeQuery()),
-      context.queryClient.ensureQueryData(latestArticlesQuery(4)),
-      context.queryClient.ensureQueryData(categoriesQuery()),
-    ]);
+    };
   },
+
   component: HomePage,
 });
 

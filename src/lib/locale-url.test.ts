@@ -1,0 +1,41 @@
+import { test } from "node:test";
+import { deepStrictEqual, strictEqual } from "node:assert";
+import { isLocalizablePath, langFromHref, localizePath, splitLocalePath } from "./locale-url";
+import { localeHead } from "./seo";
+
+test("English addresses map to the same page as the Albanian ones", () => {
+  deepStrictEqual(splitLocalePath("/en"), { lang: "en", path: "/" });
+  deepStrictEqual(splitLocalePath("/en/"), { lang: "en", path: "/" });
+  deepStrictEqual(splitLocalePath("/en/llogarite-pagen"), { lang: "en", path: "/llogarite-pagen" });
+  deepStrictEqual(splitLocalePath("/llogarite-pagen"), { lang: "sq", path: "/llogarite-pagen" });
+  // A path that merely starts with "en" is not the English prefix.
+  deepStrictEqual(splitLocalePath("/enterprise"), { lang: "sq", path: "/enterprise" });
+  strictEqual(langFromHref("/en/lajme?q=tvsh#top"), "en");
+  strictEqual(langFromHref("https://www.kptconsulting.al/lajme"), "sq");
+});
+
+test("only public pages get an English address", () => {
+  strictEqual(localizePath("/", "en"), "/en");
+  strictEqual(localizePath("/afatet-e-deklarimit", "en"), "/en/afatet-e-deklarimit");
+  strictEqual(localizePath("/lajme/abc", "en"), "/en/lajme/abc");
+  strictEqual(localizePath("/llogarite-pagen", "sq"), "/llogarite-pagen");
+  for (const path of ["/admin", "/auth", "/sitemap.xml", "/api/public/img/x.webp"]) {
+    strictEqual(isLocalizablePath(path), false);
+    strictEqual(localizePath(path, "en"), path);
+  }
+});
+
+test("each language is its own canonical and names the other as alternate", () => {
+  const en = localeHead("en", "/llogarite-pagen");
+  strictEqual(en.canonical, "https://www.kptconsulting.al/en/llogarite-pagen");
+  const sq = localeHead("sq", "/llogarite-pagen");
+  strictEqual(sq.canonical, "https://www.kptconsulting.al/llogarite-pagen");
+  // Reciprocal: both versions list the identical alternate set.
+  deepStrictEqual(en.links.slice(1), sq.links.slice(1));
+  deepStrictEqual(sq.links.slice(1), [
+    { rel: "alternate", hrefLang: "sq", href: "https://www.kptconsulting.al/llogarite-pagen" },
+    { rel: "alternate", hrefLang: "en", href: "https://www.kptconsulting.al/en/llogarite-pagen" },
+    { rel: "alternate", hrefLang: "x-default", href: "https://www.kptconsulting.al/llogarite-pagen" },
+  ]);
+  strictEqual(localeHead("en", "/").canonical, "https://www.kptconsulting.al/en");
+});

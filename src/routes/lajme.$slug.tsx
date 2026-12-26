@@ -28,6 +28,7 @@ import { ArticleCard } from "@/components/site/ArticleCard";
 import { sanitizeHtml } from "@/lib/sanitize";
 import { useI18n } from "@/lib/i18n";
 import { cachedImageUrl } from "@/lib/image-url";
+import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 export const Route = createFileRoute("/lajme/$slug")({
   staticData: { sitemap: true },
@@ -64,13 +65,15 @@ export const Route = createFileRoute("/lajme/$slug")({
       a.excerpt ||
       `${a.title} — KPT Consulting`;
     const image = a.og_image_url || a.cover_image_url || undefined;
+    // Absolute and identical to the sitemap entry and the share link.
+    const canonical = absoluteUrl(`/lajme/${articleUrlSlug(a)}`);
     const meta: Array<Record<string, string>> = [
       { title: `${title} — KPT Consulting` },
       { name: "description", content: desc },
       { property: "og:title", content: title },
       { property: "og:description", content: desc },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: `/lajme/${a.slug}` },
+      { property: "og:url", content: canonical },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: desc },
@@ -87,7 +90,7 @@ export const Route = createFileRoute("/lajme/$slug")({
 
     return {
       meta,
-      links: [{ rel: "canonical", href: `/lajme/${a.slug}` }],
+      links: [{ rel: "canonical", href: canonical }],
       scripts: [
         {
           type: "application/ld+json",
@@ -99,12 +102,26 @@ export const Route = createFileRoute("/lajme/$slug")({
             image: image ? [image] : undefined,
             datePublished: a.published_at,
             dateModified: a.updated_at,
+            mainEntityOfPage: canonical,
+            inLanguage: "sq",
             author: { "@type": "Organization", name: a.author },
             publisher: {
               "@type": "Organization",
               name: "KPT Consulting",
+              url: absoluteUrl("/"),
+              logo: { "@type": "ImageObject", url: absoluteUrl("/kpt-favicon-v7-512.png?v=7") },
             },
           }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(
+            breadcrumbJsonLd([
+              ["Ballina", "/"],
+              ["Lajme & Njoftime", "/lajme"],
+              [a.title, `/lajme/${articleUrlSlug(a)}`],
+            ]),
+          ),
         },
       ],
     };

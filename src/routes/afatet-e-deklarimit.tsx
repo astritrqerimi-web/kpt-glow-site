@@ -1,3 +1,4 @@
+import { breadcrumbJsonLd, localeHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { CalendarClock, Percent } from "lucide-react";
@@ -8,14 +9,40 @@ import { DeadlineCountdowns } from "@/components/site/DeadlineCountdowns";
 export const Route = createFileRoute("/afatet-e-deklarimit")({
   staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(deadlinesQuery()),
-  head: () => ({ meta: [
-    { title: "Afatet tatimore në Kosovë: TVSH, paga dhe deklarime — KPT Consulting" },
-    { name: "description", content: "Kur deklarohen tatimet në Kosovë? Afatet për TVSH, paga e kontribute pensionale, deklarime tremujore dhe vjetore, me kalendar dhe shpjegime sipas burimeve të ATK-së." },
-    { property: "og:title", content: "Afatet tatimore në Kosovë: TVSH, paga dhe deklarime — KPT Consulting" },
-    { property: "og:description", content: "Afatet për TVSH, paga e kontribute pensionale dhe deklarime tremujore e vjetore në Kosovë, me kalendar dhe shpjegime sipas burimeve të ATK-së." },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-  ], links: [{ rel: "canonical", href: "https://www.kptconsulting.al/afatet-e-deklarimit" }] }),
+  head: ({ match }) => {
+    const lang = match.context.lang;
+    const en = lang === "en";
+    const locale = localeHead(lang, "/afatet-e-deklarimit");
+    const title = en
+      ? "Tax deadlines in Kosovo: VAT, payroll and filings — KPT Consulting"
+      : "Afatet tatimore në Kosovë: TVSH, paga dhe deklarime — KPT Consulting";
+    const description = en
+      ? "When are taxes filed in Kosovo? Deadlines for VAT, payroll and pension contributions, quarterly and annual filings, with a calendar and explanations based on Tax Administration of Kosovo sources."
+      : "Kur deklarohen tatimet në Kosovë? Afatet për TVSH, paga e kontribute pensionale, deklarime tremujore dhe vjetore, me kalendar dhe shpjegime sipas burimeve të ATK-së.";
+    const ogDescription = en
+      ? "Deadlines for VAT, payroll and pension contributions and quarterly and annual filings in Kosovo, with a calendar and explanations based on Tax Administration of Kosovo sources."
+      : "Afatet për TVSH, paga e kontribute pensionale dhe deklarime tremujore e vjetore në Kosovë, me kalendar dhe shpjegime sipas burimeve të ATK-së.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: ogDescription },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...locale.meta,
+      ],
+      links: locale.links,
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify(
+          en
+            ? breadcrumbJsonLd([["Home", "/en"], ["Filing deadlines", "/en/afatet-e-deklarimit"]])
+            : breadcrumbJsonLd([["Ballina", "/"], ["Afatet e deklarimit", "/afatet-e-deklarimit"]]),
+        ),
+      }],
+    };
+  },
   component: FilingDeadlinesPage,
 });
 

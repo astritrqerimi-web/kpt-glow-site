@@ -2,8 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { isSitemapRouteIncluded, sitemapPathForLocation, sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 import { publicArticleEntries } from "@/lib/sitemap-articles";
+import { localizePath } from "@/lib/locale-url";
 
-const BASE_URL = "https://kptconsulting.al";
+// The primary domain: the bare domain permanently redirects here, and every
+// page canonical uses it, so sitemap URLs are the canonical ones.
+const BASE_URL = "https://www.kptconsulting.al";
 const ARTICLE_ROUTE = "/lajme/$slug";
 const NO_CACHE = {
   "Cache-Control": "no-store",
@@ -18,7 +21,10 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         try {
           const router = await getRouterInstance();
-          const entries = sitemapStaticPaths(router).map(path => ({ path }));
+          // Each public page is listed at its Albanian address and its English one.
+          // Articles are published in Albanian, so only their Albanian address is listed.
+          const entries = sitemapStaticPaths(router).flatMap(path =>
+            localizePath(path, "en") === path ? [{ path }] : [{ path }, { path: localizePath(path, "en") }]);
           const now = new Date();
           let articles: AsyncGenerator<SitemapEntry> | undefined;
           if (isSitemapRouteIncluded(router.routesById[ARTICLE_ROUTE])) {

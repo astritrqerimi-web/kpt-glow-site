@@ -687,6 +687,7 @@ function ContentAdmin() {
             label="Imazhi i Hero-s (opsional — zëvendëson vizualin standard)"
             value={heroDraft.image}
             folder="hero"
+            responsive
             hint="PNG/JPG deri 5 MB"
             onChange={(url) => setHeroDraft({ ...heroDraft, image: url })}
           />

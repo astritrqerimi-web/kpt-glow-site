@@ -20,3 +20,5 @@
 - Filing countdown groups share the existing filing_deadlines content record and admin permissions; a tested civil-date engine handles recurrence separately from bilingual display, avoiding DST errors and schema changes.
 - Homepage header links use native router scroll reset for cross-route navigation and prevent same-route navigation before smooth scrolling, avoiding timing races and interrupted animations.
 - Serve /sitemap.xml dynamically from router sitemap decisions and session-free, paginated public article reads, without stale caching or a competing static file, so publication changes appear on the next request and private routes stay excluded.
+- English pages are the same route files served under `/en` via the router's `rewrite` option (`src/lib/locale-url.ts`); language comes from the address, never from storage during rendering, so server HTML, canonical and hreflang always match the URL.
+- Match stored media by its storage key, never by full backend URL, because the published build rewrites the backend host inside the bundle.

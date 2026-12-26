@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Upload, Trash2, Loader2, ImageIcon } from "lucide-react";
 import { toast } from "sonner";
+import { responsiveKey, responsiveWidthsFor } from "@/lib/hero-image";
 
 interface ImageUploadProps {
   label: string;
@@ -9,6 +10,11 @@ interface ImageUploadProps {
   onChange: (url: string) => void;
   folder?: string;
   hint?: string;
+  /**
+   * Also store smaller WebP renditions (768 / 1024 / 1536 px wide) so the public
+   * page can serve the size each screen needs instead of one large original.
+   */
+  responsive?: boolean;
 }
 
 /**
@@ -51,7 +57,56 @@ async function optimizeImage(file: File): Promise<{ blob: Blob; ext: string; typ
   }
 }
 
-export function ImageUpload({ label, value, onChange, folder = "misc", hint }: ImageUploadProps) {
+const UPLOAD_OPTIONS = {
+  // Paths are unique per upload, so they can be cached for a year.
+  cacheControl: "31536000, immutable",
+  upsert: false,
+} as const;
+
+/**
+ * Renders the picture at each responsive width and stores every rendition.
+ * Returns the public URL of the largest one, or null when the browser cannot
+ * re-encode this file (the caller then falls back to a single upload).
+ */
+async function uploadResponsive(file: File, folder: string): Promise<string | null> {
+  if (!/^image\/(png|jpeg|jpg|webp)$/i.test(file.type)) return null;
+  if (typeof createImageBitmap !== "function") return null;
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    return null;
+  }
+  const base = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const widths = responsiveWidthsFor(bitmap.width);
+  const blobs: Array<{ width: number; blob: Blob }> = [];
+  for (const width of widths) {
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.round((bitmap.height * width) / bitmap.width);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/webp", WEBP_QUALITY),
+    );
+    if (!blob || blob.type !== "image/webp") return null;
+    blobs.push({ width, blob });
+  }
+  bitmap.close?.();
+  for (const { width, blob } of blobs) {
+    const { error } = await supabase.storage
+      .from("site-images")
+      .upload(responsiveKey(base, width), blob, { ...UPLOAD_OPTIONS, contentType: "image/webp" });
+    if (error) throw error;
+  }
+  const largest = widths[widths.length - 1];
+  if (largest === undefined) return null;
+  return supabase.storage.from("site-images").getPublicUrl(responsiveKey(base, largest)).data.publicUrl;
+}
+
+export function ImageUpload({ label, value, onChange, folder = "misc", hint, responsive = false }: ImageUploadProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
 
@@ -63,6 +118,14 @@ export function ImageUpload({ label, value, onChange, folder = "misc", hint }: I
     }
     setUploading(true);
     try {
+      if (responsive) {
+        const url = await uploadResponsive(file, folder);
+        if (url) {
+          onChange(url);
+          toast.success("Imazhi u ngarkua");
+          return;
+        }
+      }
       const optimized = await optimizeImage(file);
       const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${optimized.ext}`;
       const { error } = await supabase.storage.from("site-images").upload(path, optimized.blob, {

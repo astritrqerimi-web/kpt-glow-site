@@ -11,3 +11,8 @@
 - [x] Verify sitemap XML, public URL coverage, crawler instructions and build checks.
 - [x] Replace the static sitemap with a fresh public feed that follows article publication and removal.
 - [x] Test inclusion rules, pagination, uncached sitemap delivery and the build.
+- [x] Find why the live homepage still downloads the 1.7 MB hero and fix it; add responsive hero uploads.
+- [x] Use www consistently in sitemap, robots and article canonicals (owner confirmed); add breadcrumb data.
+- [x] Measure the production build (mobile throttled, desktop), verify features and visuals, report.
+- [x] Add /en addresses for the English version (home, calculator, deadlines, news list) with hreflang, English titles and sitemap entries; articles stay Albanian only.
+- [ ] After publishing: re-measure the live site and watch real-visitor LCP over the following two weeks.

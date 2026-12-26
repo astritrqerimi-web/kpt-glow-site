@@ -1,6 +1,7 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Clock } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { localizePath } from "@/lib/locale-url";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { type CompanyInfo, footerQuery, pick } from "@/lib/site-content";
 import { useI18n } from "@/lib/i18n";
@@ -63,7 +64,7 @@ export function Footer({ company }: { company: CompanyInfo }) {
             <li><HomeLink>{t("nav.home")}</HomeLink></li>
             <li><SectionLink section="rreth-nesh">{t("nav.about")}</SectionLink></li>
             <li><SectionLink section="sherbimet">{t("nav.services")}</SectionLink></li>
-            <li><a href="/lajme" className="text-muted-foreground hover:text-primary transition">{t("nav.news")}</a></li>
+            <li><Link to="/lajme" className="text-muted-foreground hover:text-primary transition">{t("nav.news")}</Link></li>
             <li><SectionLink section="kontakt">{t("nav.contact")}</SectionLink></li>
           </ul>
         </div>
@@ -116,6 +117,7 @@ function SocialLink({ href, label, children }: { href: string; label: string; ch
 }
 
 function HomeLink({ children }: { children: React.ReactNode }) {
+  const { lang } = useI18n();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const onClick = async (e: React.MouseEvent) => {
@@ -128,13 +130,14 @@ function HomeLink({ children }: { children: React.ReactNode }) {
     }
   };
   return (
-    <a href="/" onClick={onClick} className="text-muted-foreground hover:text-primary transition">
+    <a href={localizePath("/", lang)} onClick={onClick} className="text-muted-foreground hover:text-primary transition">
       {children}
     </a>
   );
 }
 
 function SectionLink({ section, children }: { section: string; children: React.ReactNode }) {
+  const { lang } = useI18n();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const onClick = async (e: React.MouseEvent) => {
@@ -147,7 +150,7 @@ function SectionLink({ section, children }: { section: string; children: React.R
     }
   };
   return (
-    <a href="/" onClick={onClick} className="text-muted-foreground hover:text-primary transition">
+    <a href={localizePath("/", lang)} onClick={onClick} className="text-muted-foreground hover:text-primary transition">
       {children}
     </a>
   );

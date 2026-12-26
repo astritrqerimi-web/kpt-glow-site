@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useRouter, useRouterState } from "@tanstack/react-router";
+import { isLocalizablePath, langFromHref, setPendingLang } from "@/lib/locale-url";
 
 export type Lang = "sq" | "en";
 
@@ -331,19 +333,57 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 const STORAGE_KEY = "kpt.lang";
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("sq");
+  const router = useRouter();
+  // Public pages take their language from the address (`/en/...` is English),
+  // so the server renders the right language and each one has its own URL.
+  const urlLang = useRouterState({ select: (s) => langFromHref(s.location.publicHref) });
+  const localizable = useRouterState({ select: (s) => isLocalizablePath(s.location.pathname) });
+  // Pages without an English address (sign-in, admin) keep the saved choice.
+  const [savedLang, setSavedLang] = useState<Lang>("sq");
+  const lang = localizable ? urlLang : savedLang;
+
+  const goToLanguage = (l: Lang, replace: boolean) => {
+    // Same page, other language: only the address changes, so the navigation
+    // carries the language in its history state and keeps the scroll position.
+    setPendingLang(l);
+    const options = {
+      to: ".",
+      search: true,
+      hash: true,
+      replace,
+      resetScroll: false,
+      state: (prev: Record<string, unknown>) => ({ ...prev, lang: l }),
+    };
+    void router.navigate(options as never).finally(() => setPendingLang(null));
+  };
 
   useEffect(() => {
+    let saved: Lang | null = null;
     try {
-      const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
-      if (saved === "sq" || saved === "en") setLangState(saved);
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw === "sq" || raw === "en") saved = raw;
     } catch {}
+    const here = langFromHref(window.location.pathname);
+    if (here === "en") {
+      // Arriving on an English address is itself the choice.
+      setSavedLang("en");
+      try { localStorage.setItem(STORAGE_KEY, "en"); } catch {}
+      return;
+    }
+    if (saved) setSavedLang(saved);
+    // A returning visitor who chose English continues in English.
+    if (saved === "en" && isLocalizablePath(router.state.location.pathname)) goToLanguage("en", true);
+    // Runs once on first load only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const setLang = (l: Lang) => {
-    setLangState(l);
+    setSavedLang(l);
     try { localStorage.setItem(STORAGE_KEY, l); } catch {}
     if (typeof document !== "undefined") document.documentElement.lang = l;
+    if (isLocalizablePath(router.state.location.pathname) && l !== langFromHref(window.location.pathname)) {
+      goToLanguage(l, false);
+    }
   };
 
   const t = (key: string) => translations[lang][key] ?? translations.sq[key] ?? key;

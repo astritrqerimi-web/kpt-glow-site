@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -23,7 +24,21 @@ import { companyQuery, footerQuery } from "@/lib/site-content";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { I18nProvider } from "@/lib/i18n";
 import { Analytics } from "@/components/site/Analytics";
+import { langFromHref } from "@/lib/locale-url";
 
+
+/** True when this browser holds a saved sign-in (the auth client's own storage key). */
+function hasStoredSession(): boolean {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith("sb-") && key.endsWith("-auth-token")) return true;
+    }
+  } catch {
+    // Storage blocked: no persisted session can exist.
+  }
+  return false;
+}
 
 function NotFoundComponent() {
   return (
@@ -112,6 +127,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // GA4 is loaded lazily on idle from <Analytics /> so it never blocks first paint.
 
   }),
+  // Language of the requested address, available to every page's head().
+  beforeLoad: ({ location }) => ({ lang: langFromHref(location.publicHref) }),
   loader: async ({ context }) => {
     // Site chrome (header/footer) data — awaited so the footer renders at its
     // final height in the SSR HTML instead of growing after hydration.
@@ -127,8 +144,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const lang = useRouterState({ select: (s) => langFromHref(s.location.publicHref) });
   return (
-    <html lang="sq">
+    <html lang={lang}>
       <head><HeadContent /></head>
       <body>
         {children}
@@ -142,9 +160,14 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
 
+  // Anonymous visitors never need the auth client (≈53 KB compressed), so it is
+  // only fetched on the sign-in/admin pages or when a saved session exists.
+  const onAuthArea = useRouterState({
+    select: (s) => s.location.pathname.startsWith("/auth") || s.location.pathname.startsWith("/admin"),
+  });
+
   useEffect(() => {
-    // The auth client is loaded lazily (after first paint) so it stays out of
-    // the critical bundle for public visitors.
+    if (!onAuthArea && !hasStoredSession()) return;
     let unsubscribe: (() => void) | undefined;
     let cancelled = false;
     void getSupabase().then((supabase) => {
@@ -160,7 +183,7 @@ function RootComponent() {
       cancelled = true;
       unsubscribe?.();
     };
-  }, [router, queryClient]);
+  }, [router, queryClient, onAuthArea]);
 
   return (
     <QueryClientProvider client={queryClient}>
