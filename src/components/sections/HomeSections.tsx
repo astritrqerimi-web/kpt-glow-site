@@ -366,6 +366,7 @@ export function ContactSection() {
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const submittingRef = useRef(false);
+  const savedRef = useRef<string | null>(null);
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submittingRef.current) return;
@@ -383,32 +384,50 @@ export function ContactSection() {
         ? `Tjetër: ${parsed.data.serviceOther}`
         : parsed.data.service;
     const supabase = await getSupabase();
-    const newId = crypto.randomUUID();
-    const { error } = await supabase.from("contact_messages").insert({
-      id: newId,
-      lang: lang === "en" ? "en" : "sq",
-      name: parsed.data.name,
-      email: parsed.data.email,
-      phone: parsed.data.phone,
-      subject: subjectValue,
-      message: parsed.data.message,
-    });
+    // A message already saved by an earlier attempt is not saved twice:
+    // a retry of the same content only repeats the email notification.
+    const snapshot = JSON.stringify([parsed.data, lang]);
+    if (savedRef.current !== snapshot) {
+      const { error } = await supabase.from("contact_messages").insert({
+        id: crypto.randomUUID(),
+        lang: lang === "en" ? "en" : "sq",
+        name: parsed.data.name,
+        email: parsed.data.email,
+        phone: parsed.data.phone,
+        subject: subjectValue,
+        message: parsed.data.message,
+      });
+      if (error) {
+        submittingRef.current = false;
+        setSubmitting(false);
+        toast.error(t("form.error"));
+        return;
+      }
+      savedRef.current = snapshot;
+    }
+    let delivered = false;
+    try {
+      const { data, error: sendError } = await supabase.functions.invoke("send-smtp", {
+        body: {
+          mode: "contact",
+          subject: subjectValue || "Mesazh i ri nga faqja",
+          message: parsed.data.message,
+          from_name: parsed.data.name,
+          from_email: parsed.data.email,
+          phone: parsed.data.phone || "",
+        },
+      });
+      delivered = !sendError && !(data as { error?: unknown } | null)?.error;
+    } catch {
+      delivered = false;
+    }
     submittingRef.current = false;
     setSubmitting(false);
-    if (error) {
-      toast.error(t("form.error"));
+    if (!delivered) {
+      toast.error(t("form.deliveryError"));
       return;
     }
-    supabase.functions.invoke("send-smtp", {
-      body: {
-        mode: "contact",
-        subject: subjectValue || "Mesazh i ri nga faqja",
-        message: parsed.data.message,
-        from_name: parsed.data.name,
-        from_email: parsed.data.email,
-        phone: parsed.data.phone || "",
-      },
-    }).catch(() => { /* ignore */ });
+    savedRef.current = null;
     toast.success(t("form.apptSuccess"));
     setForm({ name: "", email: "", phone: "", service: "", serviceOther: "", message: "" });
   };

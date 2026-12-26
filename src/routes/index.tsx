@@ -87,6 +87,7 @@ export const Route = createFileRoute("/")({
           : "kontabilitet Kosove, sherbime kontabiliteti, konsulence tatimore, paga, TVSH, regjistrim biznesi, konsulence financiare, Fushe Kosove, Prishtine",
       },
       { property: "og:title", content: title },
+      { property: "og:type", content: "website" },
       { property: "og:description", content: ogDescription },
       ...locale.meta,
     ],

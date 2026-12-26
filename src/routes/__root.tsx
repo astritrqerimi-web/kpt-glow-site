@@ -102,7 +102,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "facebook-domain-verification", content: "hd4hl4Ogx2qe07qhlzmk64c3bnluyv" },
       { name: "author", content: "KPT Consulting" },
       { name: "keywords", content: "kontabilitet, tatime, TVSH, konsulence biznesi, Kosove, Fushe Kosove, KPT Consulting" },
-      { property: "og:type", content: "website" },
       { property: "og:locale", content: "sq_AL" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/64ccb311-1b6d-4fb6-bc2e-40aeddb29b2d" },
