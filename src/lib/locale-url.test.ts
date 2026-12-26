@@ -130,3 +130,15 @@ test("the financial software page has a translated English address", () => {
   strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/financial-software-digitalisation");
   deepStrictEqual(en.links.slice(1), sq.links.slice(1));
 });
+
+test("the grant and subsidy page has a translated English address", () => {
+  const path = "/sherbime/grante-subvencione";
+  strictEqual(localizePath(path, "en"), "/en/services/grants-subsidies");
+  strictEqual(localizePath(path, "sq"), path);
+  deepStrictEqual(splitLocalePath("/en/services/grants-subsidies"), { lang: "en", path });
+  const sq = localeHead("sq", path);
+  const en = localeHead("en", path);
+  strictEqual(sq.canonical, "https://www.kptconsulting.al/sherbime/grante-subvencione");
+  strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/grants-subsidies");
+  deepStrictEqual(en.links.slice(1), sq.links.slice(1));
+});

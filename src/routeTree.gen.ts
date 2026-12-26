@@ -19,6 +19,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as LajmeIndexRouteImport } from './routes/lajme.index'
 import { Route as LajmeSlugRouteImport } from './routes/lajme.$slug'
 import { Route as SherbimeDeklarimeTatimoreTvshRouteImport } from './routes/sherbime.deklarime-tatimore-tvsh'
+import { Route as SherbimeGranteSubvencioneRouteImport } from './routes/sherbime.grante-subvencione'
 import { Route as SherbimeKonsulenceTatimoreFinanciareRouteImport } from './routes/sherbime.konsulence-tatimore-financiare'
 import { Route as SherbimeKontabilitetRouteImport } from './routes/sherbime.kontabilitet'
 import { Route as SherbimeMenaxhimiIPagaveRouteImport } from './routes/sherbime.menaxhimi-i-pagave'
@@ -78,6 +79,12 @@ const SherbimeDeklarimeTatimoreTvshRoute =
   SherbimeDeklarimeTatimoreTvshRouteImport.update({
     id: '/sherbime/deklarime-tatimore-tvsh',
     path: '/sherbime/deklarime-tatimore-tvsh',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SherbimeGranteSubvencioneRoute =
+  SherbimeGranteSubvencioneRouteImport.update({
+    id: '/sherbime/grante-subvencione',
+    path: '/sherbime/grante-subvencione',
     getParentRoute: () => rootRouteImport,
   } as any)
 const SherbimeKonsulenceTatimoreFinanciareRoute =
@@ -146,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
+  '/sherbime/grante-subvencione': typeof SherbimeGranteSubvencioneRoute
   '/sherbime/konsulence-tatimore-financiare': typeof SherbimeKonsulenceTatimoreFinanciareRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
@@ -167,6 +175,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
+  '/sherbime/grante-subvencione': typeof SherbimeGranteSubvencioneRoute
   '/sherbime/konsulence-tatimore-financiare': typeof SherbimeKonsulenceTatimoreFinanciareRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
@@ -190,6 +199,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
+  '/sherbime/grante-subvencione': typeof SherbimeGranteSubvencioneRoute
   '/sherbime/konsulence-tatimore-financiare': typeof SherbimeKonsulenceTatimoreFinanciareRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
@@ -213,6 +223,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
+    | '/sherbime/grante-subvencione'
     | '/sherbime/konsulence-tatimore-financiare'
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
+    | '/sherbime/grante-subvencione'
     | '/sherbime/konsulence-tatimore-financiare'
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
@@ -256,6 +268,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
+    | '/sherbime/grante-subvencione'
     | '/sherbime/konsulence-tatimore-financiare'
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
@@ -278,6 +291,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   LajmeSlugRoute: typeof LajmeSlugRoute
   SherbimeDeklarimeTatimoreTvshRoute: typeof SherbimeDeklarimeTatimoreTvshRoute
+  SherbimeGranteSubvencioneRoute: typeof SherbimeGranteSubvencioneRoute
   SherbimeKonsulenceTatimoreFinanciareRoute: typeof SherbimeKonsulenceTatimoreFinanciareRoute
   SherbimeKontabilitetRoute: typeof SherbimeKontabilitetRoute
   SherbimeMenaxhimiIPagaveRoute: typeof SherbimeMenaxhimiIPagaveRoute
@@ -361,6 +375,13 @@ declare module '@tanstack/react-router' {
       path: '/sherbime/deklarime-tatimore-tvsh'
       fullPath: '/sherbime/deklarime-tatimore-tvsh'
       preLoaderRoute: typeof SherbimeDeklarimeTatimoreTvshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sherbime/grante-subvencione': {
+      id: '/sherbime/grante-subvencione'
+      path: '/sherbime/grante-subvencione'
+      fullPath: '/sherbime/grante-subvencione'
+      preLoaderRoute: typeof SherbimeGranteSubvencioneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sherbime/konsulence-tatimore-financiare': {
@@ -456,6 +477,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   LajmeSlugRoute: LajmeSlugRoute,
   SherbimeDeklarimeTatimoreTvshRoute: SherbimeDeklarimeTatimoreTvshRoute,
+  SherbimeGranteSubvencioneRoute: SherbimeGranteSubvencioneRoute,
   SherbimeKonsulenceTatimoreFinanciareRoute:
     SherbimeKonsulenceTatimoreFinanciareRoute,
   SherbimeKontabilitetRoute: SherbimeKontabilitetRoute,

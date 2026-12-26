@@ -1631,6 +1631,226 @@ export const FINANCIAL_SOFTWARE_PAGE: ServicePageContent = {
   },
 };
 
+/**
+ * Grant and subsidy consulting services confirmed by the owner on 2026-12-26.
+ * Four services are explicitly paid; opportunity-search pricing is unspecified.
+ * No funding call, eligibility rule, deadline or approval outcome is asserted.
+ */
+export const GRANTS_SUBSIDIES_PAGE: ServicePageContent = {
+  path: "/sherbime/grante-subvencione",
+  seoTitle: {
+    al: "Grante dhe Subvencione për Biznese në Kosovë — KPT Consulting",
+    en: "Grant & Subsidy Application Consulting in Kosovo — KPT Consulting",
+  },
+  seoDescription: {
+    al: "Ndihmë për gjetjen e granteve dhe subvencioneve në Kosovë. Aplikimet, planet e biznesit, projeksionet, dokumentacioni dhe raportimi janë me pagesë. Konsulta e parë falas.",
+    en: "Assistance finding business grants and subsidies in Kosovo. Applications, business plans, projections, documentation and reporting are paid services. The first consultation is free.",
+  },
+  breadcrumb: { al: "Grante dhe subvencione", en: "Grants and subsidies" },
+  serviceType: { al: "Konsulencë për aplikime për grante dhe subvencione", en: "Grant and subsidy application consulting" },
+  eyebrow: { al: "Shërbimet · Grante dhe subvencione", en: "Services · Grants and subsidies" },
+  h1: {
+    al: "Konsulencë për grante dhe subvencione për biznese në Kosovë",
+    en: "Grant and subsidy application consulting for businesses in Kosovo",
+  },
+  intro: [
+    {
+      al: "KPT Consulting L.L.C. ndihmon bizneset e reja dhe ekzistuese në gjetjen e granteve dhe subvencioneve relevante, përgatitjen e aplikimeve, planet e biznesit dhe projeksionet financiare, dokumentacionin e aplikimit dhe raportimin financiar pas miratimit të grantit.",
+      en: "KPT Consulting L.L.C. assists new and existing businesses with finding relevant grants and subsidies, preparing applications, business plans and financial projections, application documentation, and financial reporting after grant approval.",
+    },
+    {
+      al: "Konsulta e parë është falas. Përgatitja e aplikimit, planet e biznesit dhe projeksionet financiare, dokumentacioni dhe raportimi pas miratimit janë shërbime me pagesë. Çmimi për ndihmën në gjetjen e mundësive të financimit nuk është i specifikuar. Shërbejmë kryesisht në Prishtinë dhe Fushë Kosovë; klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti.",
+      en: "The first consultation is free. Application preparation, business plans and financial projections, documentation and post-approval reporting are paid services. Pricing for assistance with finding funding opportunities has not been specified. We primarily serve Pristina and Fushë Kosovë; clients elsewhere in Kosovo are served on a case-by-case basis.",
+    },
+  ],
+  cta: ACCOUNTING_PAGE.cta,
+  includedTitle: { al: "Shërbimet për grante dhe subvencione", en: "Grant and subsidy consulting services" },
+  included: [
+    {
+      title: { al: "Gjetja e granteve dhe subvencioneve", en: "Finding grants and subsidies" },
+      text: {
+        al: "Ndihmë për identifikimin e mundësive relevante të financimit për biznesin tuaj dhe shqyrtimin e udhëzimeve të thirrjeve të publikuara.",
+        en: "Assistance identifying relevant funding opportunities for your business and reviewing the guidance of published calls.",
+      },
+    },
+    {
+      title: { al: "Përgatitja e aplikimit — shërbim me pagesë", en: "Grant application preparation — paid service" },
+      text: {
+        al: "Përgatitje e aplikimit për grant ose subvencion sipas kërkesave të thirrjes përkatëse. Ky shërbim është me pagesë.",
+        en: "Preparation of a grant or subsidy application according to the requirements of the relevant call. This is a paid service.",
+      },
+    },
+    {
+      title: { al: "Plan biznesi dhe projeksione — shërbim me pagesë", en: "Business plan and projections — paid service" },
+      text: {
+        al: "Përgatitje e planit të biznesit dhe projeksioneve financiare që kërkohen për aplikimin. Ky shërbim është me pagesë.",
+        en: "Preparation of the business plan and financial projections required for the application. This is a paid service.",
+      },
+    },
+    {
+      title: { al: "Dokumentacioni i aplikimit — shërbim me pagesë", en: "Application documentation — paid service" },
+      text: {
+        al: "Përgatitje e dokumentacionit të aplikimit sipas listës dhe udhëzimeve të thirrjes përkatëse. Ky shërbim është me pagesë.",
+        en: "Preparation of application documentation according to the checklist and guidance of the relevant call. This is a paid service.",
+      },
+    },
+    {
+      title: { al: "Raportimi pas miratimit — shërbim me pagesë", en: "Post-approval reporting — paid service" },
+      text: {
+        al: "Ndihmë me raportimin financiar pas miratimit të grantit, sipas kërkesave të financuesit dhe marrëveshjes përkatëse. Ky shërbim është me pagesë.",
+        en: "Assistance with financial reporting after grant approval, according to the funder’s requirements and the relevant agreement. This is a paid service.",
+      },
+    },
+  ],
+  relatedTitle: { al: "Shërbime që lidhen me aplikimet për grante", en: "Services related to grant applications" },
+  relatedIntro: {
+    al: "Planet, projeksionet dhe raportimi mbështeten në të dhënat financiare dhe dokumentet e biznesit:",
+    en: "Plans, projections and reporting draw on the business’s financial data and documents:",
+  },
+  related: [
+    {
+      title: { al: "Konsulenca tatimore dhe financiare", en: "Tax and financial consulting" },
+      text: {
+        al: "Planifikim financiar, buxhetim vjetor, parashikime për investime dhe zgjerim, fluks i parasë dhe analizë financiare.",
+        en: "Financial planning, annual budgeting, forecasts for investment and expansion, cash flow and financial analysis.",
+      },
+      link: {
+        to: "/sherbime/konsulence-tatimore-financiare",
+        label: { al: "Shiko shërbimin e konsulencës financiare", en: "See the financial consulting service" },
+      },
+    },
+    {
+      title: { al: "Regjistrimi i biznesit", en: "Business registration" },
+      text: {
+        al: "Ndihmë me regjistrimin në ARBK, dokumentet e themelimit dhe ndihmën tatimore pas regjistrimit për bizneset e reja.",
+        en: "Assistance with ARBK registration, incorporation documents and post-registration tax assistance for new businesses.",
+      },
+      link: {
+        to: "/sherbime/regjistrim-biznesi",
+        label: { al: "Shiko shërbimin e regjistrimit të biznesit", en: "See the business registration service" },
+      },
+    },
+    {
+      title: { al: "Pasqyrat financiare vjetore", en: "Annual financial statements" },
+      text: {
+        al: "Përgatitje dhe dorëzim i pasqyrave financiare, korrigjime dhe analizë e gjendjes financiare të biznesit.",
+        en: "Preparation and submission of financial statements, corrections and analysis of the business’s financial position.",
+      },
+      link: {
+        to: "/sherbime/pasqyra-financiare",
+        label: { al: "Shiko shërbimin e pasqyrave financiare", en: "See the financial statements service" },
+      },
+    },
+  ],
+  audienceTitle: { al: "Për kë është ky shërbim", en: "Who this service is for" },
+  audience: [
+    {
+      al: "Biznese të reja që eksplorojnë mundësi grantesh dhe subvencionesh.",
+      en: "New businesses exploring grant and subsidy opportunities.",
+    },
+    {
+      al: "Biznese ekzistuese që përgatisin një projekt ose investim për aplikim.",
+      en: "Existing businesses preparing a project or investment for an application.",
+    },
+    {
+      al: "Aplikues që kanë nevojë për plan biznesi, projeksione financiare ose dokumentacion.",
+      en: "Applicants who need a business plan, financial projections or documentation.",
+    },
+    {
+      al: "Përfitues të granteve që kanë nevojë për ndihmë me raportimin financiar pas miratimit.",
+      en: "Grant recipients who need assistance with financial reporting after approval.",
+    },
+  ],
+  processTitle: ACCOUNTING_PAGE.processTitle,
+  process: [
+    ...ACCOUNTING_PAGE.process.slice(0, 2),
+    {
+      title: { al: "Përgatitja dhe mbështetja", en: "Preparation and support" },
+      text: {
+        al: "Përgatisim aplikimin, planin, projeksionet ose dokumentacionin sipas marrëveshjes dhe kërkesave të thirrjes. Pas miratimit, ndihmojmë me raportimin financiar kur kjo përfshihet në shërbimin e dakordësuar.",
+        en: "We prepare the application, plan, projections or documentation as agreed and according to the call requirements. After approval, we assist with financial reporting when included in the agreed service.",
+      },
+    },
+  ],
+  faqTitle: {
+    al: "Pyetje të shpeshta për grante dhe subvencione për biznese",
+    en: "Frequently asked questions about business grants and subsidies",
+  },
+  faq: [
+    {
+      title: { al: "Çfarë ndihme ofron KPT Consulting për grante dhe subvencione?", en: "What grant and subsidy assistance does KPT Consulting provide?" },
+      text: {
+        al: "Ndihmojmë në gjetjen e mundësive relevante, përgatitjen e aplikimeve, planet e biznesit dhe projeksionet financiare, dokumentacionin e aplikimit dhe raportimin financiar pas miratimit të grantit.",
+        en: "We assist with finding relevant opportunities, preparing applications, business plans and financial projections, application documentation, and financial reporting after grant approval.",
+      },
+    },
+    {
+      title: { al: "Si ndihmoni në gjetjen e granteve për biznese në Kosovë?", en: "How do you help find grants for businesses in Kosovo?" },
+      text: {
+        al: "Shqyrtojmë aktivitetin, projektin dhe nevojat e biznesit për të identifikuar mundësi relevante dhe për të lexuar udhëzimet e thirrjeve të publikuara. Kjo faqe nuk paraqet thirrje konkrete dhe nuk garanton që një thirrje e përshtatshme të jetë e hapur në çdo kohë.",
+        en: "We review the business’s activity, project and needs to identify relevant opportunities and read the guidance of published calls. This page does not list specific calls or guarantee that a suitable call is open at any given time.",
+      },
+    },
+    {
+      title: { al: "A ndihmoni bizneset e reja me aplikime për grante?", en: "Do you help new businesses with grant applications?" },
+      text: {
+        al: "Po, bizneset e reja mund të ndihmohen me gjetjen e mundësive dhe përgatitjen e aplikimit, planit të biznesit, projeksioneve dhe dokumentacionit. E drejta për të aplikuar dhe kushtet e pranueshmërisë përcaktohen nga thirrja konkrete, jo nga KPT Consulting.",
+        en: "Yes, new businesses can receive assistance with finding opportunities and preparing the application, business plan, projections and documentation. Eligibility and conditions are determined by the specific call, not by KPT Consulting.",
+      },
+    },
+    {
+      title: { al: "Çfarë përfshin përgatitja e aplikimit për grant?", en: "What does grant application preparation include?" },
+      text: {
+        al: "Përfshin përgatitjen e aplikimit sipas formularëve, pyeteve dhe udhëzimeve të thirrjes përkatëse, në bashkëpunim me të dhënat e biznesit. Përgatitja e aplikimit është shërbim me pagesë dhe nuk është garanci për miratim.",
+        en: "It includes preparing the application according to the relevant call’s forms, questions and guidance, using the business’s information. Application preparation is a paid service and does not guarantee approval.",
+      },
+    },
+    {
+      title: { al: "A përgatisni plane biznesi dhe projeksione financiare për grante?", en: "Do you prepare business plans and financial projections for grants?" },
+      text: {
+        al: "Po. Përgatisim planin e biznesit dhe projeksionet financiare që kërkohen për aplikimin, bazuar në të dhënat e biznesit dhe kërkesat e thirrjes. Ky është shërbim me pagesë; projeksionet janë vlerësime dhe nuk garantojnë rezultate financiare ose miratim.",
+        en: "Yes. We prepare the business plan and financial projections required for the application, based on the business’s information and call requirements. This is a paid service; projections are estimates and do not guarantee financial results or approval.",
+      },
+    },
+    {
+      title: { al: "Cilat dokumente duhen për aplikim?", en: "What documents are needed for an application?" },
+      text: {
+        al: "Dokumentet varen nga thirrja, projekti dhe rrethanat e biznesit. Pas shqyrtimit të udhëzimeve përkatëse, ndihmojmë me përgatitjen e dokumentacionit të kërkuar. Përgatitja e dokumentacionit është shërbim me pagesë.",
+        en: "The documents depend on the call, project and business’s circumstances. After reviewing the relevant guidance, we assist with preparing the required documentation. Documentation preparation is a paid service.",
+      },
+    },
+    {
+      title: { al: "A ofroni ndihmë pas miratimit të grantit?", en: "Do you provide assistance after grant approval?" },
+      text: {
+        al: "Po. Ndihmojmë me raportimin financiar pas miratimit, sipas kërkesave të financuesit dhe marrëveshjes së grantit. Ky është shërbim me pagesë dhe përqendrohet në ndihmën me raportimin, jo në vendimmarrjen e financuesit.",
+        en: "Yes. We assist with financial reporting after approval, according to the funder’s requirements and grant agreement. This is a paid service focused on reporting assistance, not the funder’s decision-making.",
+      },
+    },
+    {
+      title: { al: "A garantohet miratimi i grantit ose subvencionit?", en: "Is grant or subsidy approval guaranteed?" },
+      text: {
+        al: "Jo. Vlerësimin dhe vendimin e miratimit i bën institucioni financues sipas thirrjes dhe kritereve përkatëse. KPT Consulting ofron ndihmë profesionale në përgatitje dhe raportim, por nuk garanton miratim ose financim.",
+        en: "No. The funding institution assesses the application and decides on approval under the relevant call and criteria. KPT Consulting provides professional preparation and reporting assistance but does not guarantee approval or funding.",
+      },
+    },
+    {
+      title: { al: "A është konsulta e parë falas dhe cilat shërbime janë me pagesë?", en: "Is the first consultation free, and which services are paid?" },
+      text: {
+        al: "Konsulta e parë është falas. Përgatitja e aplikimit, plani i biznesit dhe projeksionet financiare, dokumentacioni i aplikimit dhe raportimi financiar pas miratimit janë me pagesë. Çmimi për ndihmën në gjetjen e granteve dhe subvencioneve nuk është i specifikuar dhe shërbimi nuk paraqitet si falas.",
+        en: "The first consultation is free. Application preparation, the business plan and financial projections, application documentation and post-approval financial reporting are paid. Pricing for assistance finding grants and subsidies has not been specified, and the service is not presented as free.",
+      },
+    },
+  ],
+  aboutTitle: ACCOUNTING_PAGE.aboutTitle,
+  about: ACCOUNTING_PAGE.about,
+  contactTitle: ACCOUNTING_PAGE.contactTitle,
+  closingTitle: { al: "Po përgatiteni një aplikim për grant ose subvencion?", en: "Preparing a grant or subsidy application?" },
+  closingText: {
+    al: "Na tregoni për biznesin, projektin dhe fazën e aplikimit dhe caktoni konsultën e parë falas me KPT Consulting në Fushë Kosovë.",
+    en: "Tell us about your business, project and application stage, and book a free initial consultation with KPT Consulting in Fushë Kosovë.",
+  },
+};
+
 /** English visitors get the English versions of the official sources. */
 export const SOURCE_HREF_EN: Readonly<Record<string, string>> = {
   [ATK_GENERAL]: ATK_GENERAL_EN,

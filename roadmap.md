@@ -39,5 +39,7 @@
 - [x] Add the Financial Software and Digitalisation service page in Albanian and English from the five owner-confirmed services.
 - [x] Verify both addresses, internal links, homepage card, consultation buttons, sitemap, mobile layouts, tests and build.
 
-- [ ] Keep Professional Training as an undiscovered draft and correct current public training claims.
-- [ ] Verify planned homepage labels, preserved software training, sitemap and Service-data exclusion, routes, tests and build.
+- [x] Keep Professional Training as an undiscovered draft and correct current public training claims.
+- [x] Verify planned homepage labels, preserved software training, sitemap and Service-data exclusion, routes, tests and build.
+- [x] Add the Grant and Subsidy Application Consulting page in Albanian and English from the five owner-confirmed services and payment distinctions.
+- [x] Verify both addresses, homepage card, internal links, paid-service wording, sitemap, structured data, mobile layouts, tests and build.

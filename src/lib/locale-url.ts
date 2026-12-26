@@ -19,6 +19,7 @@ const EN_PATHS: Readonly<Record<string, string>> = {
   "/sherbime/pasqyra-financiare": "/services/financial-statements",
   "/sherbime/konsulence-tatimore-financiare": "/services/tax-financial-consulting",
   "/sherbime/program-financiar-digjitalizim": "/services/financial-software-digitalisation",
+  "/sherbime/grante-subvencione": "/services/grants-subsidies",
 };
 const SQ_PATHS: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(EN_PATHS).map(([sq, en]) => [en, sq]),
