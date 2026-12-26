@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { getSupabase } from "@/lib/supabase-lazy";
 import type { Lang } from "@/lib/i18n";
 import { HERO_TRUST_ADMIN_KEY, HERO_TRUST_PUBLIC_KEY } from "@/lib/hero-trust";
+import { BUSINESS_HOURS, BUSINESS_HOURS_DAILY, COMPANY_LEGAL_NAME } from "@/lib/business-info";
 
 export type Bilingual = string | { al?: string; en?: string } | null | undefined;
 
@@ -15,6 +16,7 @@ export function pick(value: Bilingual, lang: Lang, fallback = ""): string {
 
 export interface CompanyInfo {
   name: string;
+  legalName?: string;
   phone: string;
   whatsapp: string;
   email: string;
@@ -134,12 +136,13 @@ export interface Service {
 const DEFAULTS = {
   company: {
     name: "KPT Consulting",
+    legalName: COMPANY_LEGAL_NAME,
     phone: "+383 (0) 45 555 686",
     whatsapp: "38345555686",
     email: "info@kptconsulting.al",
     address: "Rr. e Llapit, L/1, Kati Përdhesë, Objekti A, Nr. 1 – Fushë Kosovë",
     mapsQuery: "KPT Consulting L.L.C., Rruga e Llapit, Fushë-Kosovë 12000",
-    workingHours: { al: "Hën – Pre: 09:00 – 17:00", en: "Mon – Fri: 09:00 – 17:00" },
+    workingHours: BUSINESS_HOURS,
     facebook: "",
     instagram: "",
     linkedin: "",
@@ -228,10 +231,7 @@ const DEFAULTS = {
     menuTitle: { al: "Menuja", en: "Menu" },
     contactTitle: { al: "Kontakti", en: "Contact" },
     hoursTitle: { al: "Orari i Punës", en: "Working Hours" },
-    hours: {
-      al: "E hënë: 09:00 - 17:00\nE martë: 09:00 - 17:00\nE mërkurë: 09:00 - 17:00\nE enjte: 09:00 - 17:00\nE premte: 09:00 - 17:00\nE shtunë: 09:00 - 17:00\nE diel: Pushim",
-      en: "Monday: 09:00 - 17:00\nTuesday: 09:00 - 17:00\nWednesday: 09:00 - 17:00\nThursday: 09:00 - 17:00\nFriday: 09:00 - 17:00\nSaturday: 09:00 - 17:00\nSunday: Closed",
-    },
+    hours: BUSINESS_HOURS_DAILY,
     rights: { al: "Të gjitha të drejtat e rezervuara.", en: "All rights reserved." },
     copyrightName: "KPT Consulting",
     privacyLabel: { al: "Politika e Privatësisë", en: "Privacy Policy" },

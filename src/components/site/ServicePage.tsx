@@ -1,12 +1,13 @@
 import type { MouseEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, BookOpen, Check, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { localizePath } from "@/lib/locale-url";
 import { scrollToSection } from "@/lib/scroll-to-section";
 import { companyQuery, pick } from "@/lib/site-content";
 import type { ServicePageContent } from "@/lib/service-pages";
+import { BUSINESS_HOURS, COMPANY_LEGAL_NAME } from "@/lib/business-info";
 
 const linkClass = "inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4";
 const h2Class = "text-2xl tracking-normal";
@@ -133,7 +134,7 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
             <div className="min-w-0 rounded-lg border border-border bg-card p-5 shadow-soft">
               <h3 className="text-base font-semibold tracking-normal">{tx(content.contactTitle)}</h3>
               <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-                <li className="font-medium text-foreground">{company.name}</li>
+                <li className="font-medium text-foreground">{company.legalName || COMPANY_LEGAL_NAME}</li>
                 <li className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span>{company.address}</span>
@@ -145,6 +146,10 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
                 <li className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <a href={`mailto:${company.email}`} className="break-words transition hover:text-primary">{company.email}</a>
+                </li>
+                <li className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
+                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <span>{tx(company.workingHours || BUSINESS_HOURS)}</span>
                 </li>
               </ul>
             </div>

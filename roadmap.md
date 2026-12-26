@@ -16,3 +16,7 @@
 - [x] Measure the production build (mobile throttled, desktop), verify features and visuals, report.
 - [x] Add /en addresses for the English version (home, calculator, deadlines, news list) with hreflang, English titles and sitemap entries; articles stay Albanian only.
 - [ ] After publishing: re-measure the live site and watch real-visitor LCP over the following two weeks.
+
+- [x] Apply confirmed legal identity and consistent bilingual opening hours.
+- [x] Finalize accounting copy from the owner-confirmed business brief.
+- [x] Verify public pages, search information, tests and build.

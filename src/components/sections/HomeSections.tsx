@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SERVICE_PAGE_BY_ID, type ServicePagePath } from "@/lib/service-page-links";
+import { BUSINESS_HOURS, COMPANY_LEGAL_NAME } from "@/lib/business-info";
 
 import { scrollToSection } from "@/lib/scroll-to-section";
 import {
@@ -481,6 +482,10 @@ export function ContactSection() {
             href={`mailto:${company.email}`}
           />
           <ContactCard icon={<MapPin className="h-5 w-5" />} title={t("contact.address")} value={company.address} />
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {company.legalName || COMPANY_LEGAL_NAME}<br />
+            {pick(company.workingHours, lang, pick(BUSINESS_HOURS, lang))}
+          </p>
 
           <div className="min-h-[88px] rounded-2xl border border-border/60 bg-background/95 px-5 py-4 shadow-soft">
             <div className="text-xs uppercase tracking-[0.18em] text-primary mb-3">{pick(sec.followLabel, lang, t("contact.follow"))}</div>

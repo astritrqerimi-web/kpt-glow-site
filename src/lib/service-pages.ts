@@ -41,12 +41,12 @@ export interface ServicePageContent {
 export const ACCOUNTING_PAGE: ServicePageContent = {
   path: "/sherbime/kontabilitet",
   seoTitle: {
-    al: "Shërbime kontabiliteti në Kosovë — KPT Consulting",
-    en: "Accounting & Bookkeeping Services in Kosovo — KPT Consulting",
+    al: "Kontabilitet në Prishtinë dhe Fushë Kosovë — KPT Consulting",
+    en: "Accounting & Bookkeeping in Pristina, Kosovo — KPT Consulting",
   },
   seoDescription: {
-    al: "Kontabilitet për biznese në Kosovë: mbajtje e librave kontabël, evidenca financiare dhe raportime mujore nga KPT Consulting në Fushë Kosovë. Kërkoni konsultë falas.",
-    en: "Accounting for businesses in Kosovo: bookkeeping, financial records and monthly reporting by KPT Consulting in Fushë Kosovë. Request a free consultation.",
+    al: "Shërbime kontabiliteti në Prishtinë dhe Fushë Kosovë: libra kontabël, evidenca financiare dhe raporte mujore për të hyrat, shpenzimet, fitimin dhe detyrimet tatimore. Konsulta e parë është falas.",
+    en: "Accounting services in Pristina and Fushë Kosovë: bookkeeping, financial records and monthly reports covering revenue, expenses, profit and tax liabilities. The first consultation is free.",
   },
   breadcrumb: { al: "Kontabilitet dhe mbajtje e librave", en: "Accounting and bookkeeping" },
   serviceType: { al: "Kontabilitet dhe mbajtje e librave kontabël", en: "Accounting and bookkeeping" },
@@ -57,12 +57,12 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
   },
   intro: [
     {
-      al: "KPT Consulting është kompani e specializuar në kontabilitet, shërbime tatimore dhe konsulencë për biznese, me zyrë në Fushë Kosovë. Ne mbajmë librat kontabël, evidencat financiare dhe raportimet mujore të biznesit tuaj.",
-      en: "KPT Consulting is a company specialised in accounting, tax services and business consulting, with its office in Fushë Kosovë. We keep your company's books and financial records and prepare its monthly reporting.",
+      al: "KPT Consulting L.L.C. ofron shërbime kontabiliteti dhe mbajtje të librave kontabël, me zyrë në Fushë Kosovë. Ne mbajmë evidencat financiare dhe përgatisim raportet mujore për të hyrat, shpenzimet, fitimin dhe detyrimet tatimore.",
+      en: "KPT Consulting L.L.C. provides accounting and bookkeeping services, with its office in Fushë Kosovë. We keep financial records and prepare monthly reports covering revenue, expenses, profit and tax liabilities.",
     },
     {
-      al: "Qëllimi ynë është t'i ndihmojmë bizneset t'i menaxhojnë financat me saktësi, transparencë dhe efikasitet, në përputhje me legjislacionin në fuqi në Kosovë.",
-      en: "Our aim is to help businesses manage their finances with accuracy, transparency and efficiency, in line with the legislation in force in Kosovo.",
+      al: "Shërbejmë kryesisht klientë në Prishtinë dhe Fushë Kosovë. Klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti. Konsulta e parë është falas.",
+      en: "We primarily serve clients in Pristina and Fushë Kosovë. Clients elsewhere in Kosovo are served on a case-by-case basis. The first consultation is free.",
     },
   ],
   cta: { al: "Kërko konsultë falas", en: "Request a free consultation" },
@@ -85,8 +85,8 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
     {
       title: { al: "Raportime mujore", en: "Monthly reporting" },
       text: {
-        al: "Raportime mujore që ju japin pasqyrë të qartë të gjendjes financiare të biznesit.",
-        en: "Monthly reports that give you a clear view of your company's financial position.",
+        al: "Raportet mujore përfshijnë të hyrat, shpenzimet, fitimin dhe detyrimet tatimore.",
+        en: "Monthly reports include revenue, expenses, profit and tax liabilities.",
       },
     },
   ],
@@ -130,43 +130,43 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
   audienceTitle: { al: "Për kë është i përshtatshëm ky shërbim", en: "Who this service is suitable for" },
   audience: [
     {
-      al: "Biznese që operojnë në Kosovë dhe duan që librat kontabël t'u mbahen nga profesionistë.",
-      en: "Businesses operating in Kosovo that want their books kept by professionals.",
+      al: "Biznese individuale.",
+      en: "Individual businesses.",
     },
     {
-      al: "Biznese të reja, të cilave u ndihmojmë edhe me regjistrimin dhe hapat e parë.",
-      en: "New businesses, which we also help with registration and their first steps.",
+      al: "Shoqëri me përgjegjësi të kufizuar (Sh.P.K.).",
+      en: "Limited liability companies (Sh.P.K.).",
     },
     {
-      al: "Biznese me punonjës, që kanë nevojë edhe për administrimin e pagave dhe kontributeve.",
-      en: "Businesses with employees that also need payroll and contributions administered.",
+      al: "Organizata joqeveritare (OJQ).",
+      en: "Non-governmental organisations (NGOs).",
     },
     {
-      al: "Biznese që duan kontabilitetin, deklarimet tatimore dhe TVSH-në në një vend.",
-      en: "Businesses that want accounting, tax filings and VAT handled in one place.",
+      al: "Kompani me pronësi të huaj.",
+      en: "Foreign-owned companies.",
     },
   ],
   processTitle: { al: "Si funksionon bashkëpunimi", en: "How working with us starts" },
   process: [
     {
-      title: { al: "Kërkoni një konsultë falas", en: "Request a free consultation" },
+      title: { al: "Konsulta e parë falas", en: "Initial free consultation" },
       text: {
         al: "Caktoni një termin përmes formularit të kontaktit, na telefononi ose na shkruani në WhatsApp.",
         en: "Book an appointment through the contact form, call us or message us on WhatsApp.",
       },
     },
     {
-      title: { al: "Flasim për biznesin tuaj", en: "We talk about your business" },
+      title: { al: "Marrëveshja për shërbimet", en: "Agreement on services" },
       text: {
-        al: "Në konsultë diskutojmë nevojat e biznesit tuaj dhe cilat shërbime ju duhen: vetëm kontabilitet, apo edhe deklarime tatimore, paga dhe pasqyra financiare.",
-        en: "In the consultation we discuss what your business needs and which services fit: accounting only, or also tax filings, payroll and financial statements.",
+        al: "Pas konsultës, biem dakord për shërbimet që do të ofrojmë për biznesin tuaj.",
+        en: "After the consultation, we agree on the services we will provide for your business.",
       },
     },
     {
-      title: { al: "Mbajmë kontabilitetin tuaj", en: "We keep your accounts" },
+      title: { al: "Mbledhja e dokumenteve dhe fillimi i bashkëpunimit", en: "Document collection and start of collaboration" },
       text: {
-        al: "Mbajmë librat kontabël dhe evidencat financiare të biznesit tuaj dhe përgatisim raportimet mujore.",
-        en: "We keep your company's books and financial records and prepare the monthly reporting.",
+        al: "Mbledhim dokumentet kontabël dhe fillojmë bashkëpunimin. Dokumentet mund t’i dorëzoni me email, personalisht ose përmes programit kontabël.",
+        en: "We collect the accounting documents and start working together. You can submit documents by email, in person or through accounting software.",
       },
     },
   ],
@@ -181,34 +181,32 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
         en: "What does KPT Consulting's accounting service include?",
       },
       text: {
-        al: "Shërbimi përfshin mbajtjen profesionale të librave kontabël, të evidencave financiare dhe raportimet mujore për biznesin tuaj.",
-        en: "The service covers professional bookkeeping, keeping your financial records and monthly reporting for your business.",
+        al: "Shërbimi përfshin mbajtjen e librave kontabël dhe evidencave financiare. Raportet mujore përfshijnë të hyrat, shpenzimet, fitimin dhe detyrimet tatimore.",
+        en: "The service covers bookkeeping and financial records. Monthly reports include revenue, expenses, profit and tax liabilities.",
       },
     },
     {
       title: {
-        al: "A i përgatitni edhe deklarimet tatimore dhe TVSH-në?",
-        en: "Do you also prepare tax filings and VAT returns?",
+        al: "Si mund t’i dorëzoj dokumentet kontabël?",
+        en: "How can I submit accounting documents?",
       },
       text: {
-        al: "Po. KPT Consulting përgatit dhe dorëzon deklarimet tatimore, TVSH-në dhe raportet për ATK-në. Afatet kryesore i gjeni në faqen tonë të afateve të deklarimit.",
-        en: "Yes. KPT Consulting prepares and submits tax filings, VAT returns and reports to the Tax Administration of Kosovo. The main deadlines are on our filing deadlines page.",
+        al: "Dokumentet mund t’i dorëzoni me email, personalisht ose përmes programit kontabël.",
+        en: "You can submit documents by email, in person or through accounting software.",
       },
-      link: { to: "/afatet-e-deklarimit", label: { al: "Afatet e deklarimit në Kosovë", en: "Filing deadlines in Kosovo" } },
     },
     {
-      title: { al: "A merreni edhe me pagat e punonjësve?", en: "Do you also handle employee payroll?" },
+      title: { al: "Çfarë programesh kontabël përdorni?", en: "What accounting software do you use?" },
       text: {
-        al: "Po. Administrojmë pagat, kontributet dhe detyrimet që lidhen me punonjësit. Për një llogaritje të shpejtë bruto–neto mund ta përdorni kalkulatorin tonë të pagës.",
-        en: "Yes. We administer salaries, contributions and the obligations related to employees. For a quick gross-to-net calculation you can use our salary calculator.",
+        al: "KPT Consulting përdor programe të ndryshme kontabël të ofruara nga partnerët e saj.",
+        en: "KPT Consulting uses various accounting programs provided by its partners.",
       },
-      link: { to: "/llogarite-pagen", label: { al: "Kalkulatori i pagës në Kosovë", en: "Kosovo salary calculator" } },
     },
     {
-      title: { al: "A përgatitni pasqyra financiare vjetore?", en: "Do you prepare annual financial statements?" },
+      title: { al: "Në cilat zona ofroni shërbime kontabiliteti?", en: "Where do you provide accounting services?" },
       text: {
-        al: "Po. Hartojmë pasqyrat financiare vjetore në përputhje me standardet ndërkombëtare të raportimit financiar.",
-        en: "Yes. We prepare annual financial statements in accordance with international financial reporting standards.",
+        al: "Zonat kryesore të shërbimit janë Prishtina dhe Fushë Kosova. Klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti.",
+        en: "Our primary service areas are Pristina and Fushë Kosovë. Clients elsewhere in Kosovo are served on a case-by-case basis.",
       },
     },
     {
@@ -221,8 +219,8 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
     {
       title: { al: "Si mund të filloj bashkëpunimin?", en: "How do I get started?" },
       text: {
-        al: "Kërkoni një konsultë falas: caktoni një termin përmes formularit të kontaktit, na telefononi ose na shkruani në WhatsApp.",
-        en: "Request a free consultation: book an appointment through the contact form, call us or message us on WhatsApp.",
+        al: "Fillojmë me një konsultë të parë falas, pastaj biem dakord për shërbimet dhe mbledhim dokumentet kontabël për të nisur bashkëpunimin. Për konsultë, përdorni formularin e kontaktit, na telefononi ose na shkruani në WhatsApp.",
+        en: "We start with a free initial consultation, then agree on services and collect the accounting documents to begin working together. To arrange the consultation, use the contact form, call us or message us on WhatsApp.",
       },
     },
   ],
@@ -235,6 +233,10 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
     {
       al: "Së bashku me MSc. oec. Diana Aliu-Qerimi, e diplomuar në Fakultetin e Ekonomisë, me përvojë në kontabilitet, financa dhe këshillim tatimor, ekipi punon me fokus në saktësi, integritet dhe profesionalizëm.",
       en: "Together with MSc. oec. Diana Aliu-Qerimi, a graduate of the Faculty of Economics with experience in accounting, finance and tax advisory, the team works with a focus on accuracy, integrity and professionalism.",
+    },
+    {
+      al: "Kompania konfirmon certifikime nga SCAAK dhe IKAF.",
+      en: "The company confirms certifications from SCAAK and IKAF.",
     },
   ],
   contactTitle: { al: "Të dhënat e kompanisë", en: "Company details" },

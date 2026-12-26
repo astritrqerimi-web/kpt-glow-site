@@ -22,6 +22,7 @@ import { latestArticlesQuery, categoriesQuery } from "@/lib/articles";
 import { LatestNewsSection } from "@/components/site/LatestNewsSection";
 import { HERO_SIZES, heroSources } from "@/lib/hero-image";
 import { localeHead } from "@/lib/seo";
+import { BUSINESS_OPENING_HOURS, COMPANY_LEGAL_NAME } from "@/lib/business-info";
 
 
 function heroPreloadLinks(heroImage?: string | null) {
@@ -105,6 +106,7 @@ export const Route = createFileRoute("/")({
           "@type": "AccountingService",
           "@id": "https://www.kptconsulting.al/#business",
           name: "KPT Consulting",
+          legalName: COMPANY_LEGAL_NAME,
           description: en
             ? "Accounting and consulting office in Kosovo: accounting, tax filings, VAT, payroll, business registration and financial consulting."
             : "Zyrë kontabiliteti dhe konsulence në Kosovë: kontabilitet, deklarime tatimore, TVSH, paga, regjistrim biznesi dhe konsulencë financiare.",
@@ -124,14 +126,7 @@ export const Route = createFileRoute("/")({
             addressCountry: "XK",
           },
           geo: { "@type": "GeoCoordinates", latitude: 42.6383, longitude: 21.0967 },
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-              opens: "09:00",
-              closes: "17:00",
-            },
-          ],
+          openingHoursSpecification: BUSINESS_OPENING_HOURS,
           areaServed: [
             { "@type": "Country", name: "Kosovo" },
             { "@type": "City", name: "Prishtinë" },

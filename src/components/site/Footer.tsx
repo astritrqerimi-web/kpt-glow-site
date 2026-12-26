@@ -6,6 +6,7 @@ import { BrandLogo } from "@/components/site/BrandLogo";
 import { type CompanyInfo, footerQuery, pick } from "@/lib/site-content";
 import { useI18n } from "@/lib/i18n";
 import { scrollToSection, scrollToTop } from "@/lib/scroll-to-section";
+import { BUSINESS_HOURS, BUSINESS_HOURS_DAILY, COMPANY_LEGAL_NAME } from "@/lib/business-info";
 
 export function Footer({ company }: { company: CompanyInfo }) {
   const { t, lang } = useI18n();
@@ -16,13 +17,13 @@ export function Footer({ company }: { company: CompanyInfo }) {
   const menuTitle = pick(f?.menuTitle, lang, t("footer.menu"));
   const contactTitle = pick(f?.contactTitle, lang, t("footer.contact"));
   const hoursTitle = pick(f?.hoursTitle, lang, lang === "en" ? "Working Hours" : "Orari i Punës");
-  const hoursText = pick(f?.hours, lang, "");
+  const hoursText = pick(f?.hours, lang, pick(BUSINESS_HOURS_DAILY, lang));
   const hoursLines = hoursText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const rights = pick(f?.rights, lang, t("footer.rights"));
   const brand = f?.copyrightName || "KPT Consulting";
   const privacyLabel = pick(f?.privacyLabel, lang, "Politika e Privatësisë");
   const termsLabel = pick(f?.termsLabel, lang, "Kushtet e Përdorimit");
-  const hours = pick(company.workingHours, lang, "");
+  const hours = pick(company.workingHours, lang, pick(BUSINESS_HOURS, lang));
 
 
   return (
@@ -96,7 +97,7 @@ export function Footer({ company }: { company: CompanyInfo }) {
       </div>
       <div className="border-t border-border/60">
         <div className="container-page py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
-          <span>© {year} {brand}. {rights}</span>
+          <span>© {year} {company.legalName || COMPANY_LEGAL_NAME} {rights}</span>
           <div className="flex items-center gap-4">
             {f?.privacyUrl && <a href={f.privacyUrl} className="hover:text-primary transition">{privacyLabel}</a>}
             {f?.termsUrl && <a href={f.termsUrl} className="hover:text-primary transition">{termsLabel}</a>}

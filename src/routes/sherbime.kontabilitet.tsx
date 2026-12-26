@@ -4,6 +4,7 @@ import { absoluteUrl, breadcrumbJsonLd, localeHead } from "@/lib/seo";
 import { localizePath } from "@/lib/locale-url";
 import { ACCOUNTING_PAGE } from "@/lib/service-pages";
 import { companyQuery, pick } from "@/lib/site-content";
+import { BUSINESS_OPENING_HOURS, COMPANY_LEGAL_NAME } from "@/lib/business-info";
 
 const PATH = ACCOUNTING_PAGE.path;
 
@@ -38,11 +39,16 @@ export const Route = createFileRoute("/sherbime/kontabilitet")({
             description,
             url: locale.canonical,
             inLanguage: lang,
-            areaServed: { "@type": "Country", name: "Kosovo" },
+            areaServed: [
+              { "@type": "City", name: "Prishtinë" },
+              { "@type": "City", name: "Fushë Kosovë" },
+            ],
             provider: {
               "@type": "AccountingService",
               "@id": absoluteUrl("/#business"),
               name: "KPT Consulting",
+              legalName: COMPANY_LEGAL_NAME,
+              openingHoursSpecification: BUSINESS_OPENING_HOURS,
               url: absoluteUrl("/"),
             },
           }),
