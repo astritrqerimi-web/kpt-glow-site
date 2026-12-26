@@ -8,10 +8,10 @@ import { DeadlineCountdowns } from "@/components/site/DeadlineCountdowns";
 export const Route = createFileRoute("/afatet-e-deklarimit")({
   loader: ({ context }) => context.queryClient.ensureQueryData(deadlinesQuery()),
   head: () => ({ meta: [
-    { title: "Afatet e Deklarimit dhe Normat Tatimore — KPT Consulting" },
-    { name: "description", content: "Afatet e deklarimit dhe pagesës së tatimeve dhe kontributeve në Kosovë, si dhe normat tatimore në fuqi — nga KPT Consulting." },
-    { property: "og:title", content: "Afatet e Deklarimit dhe Normat Tatimore — KPT Consulting" },
-    { property: "og:description", content: "Afatet e deklarimit dhe normat tatimore në Kosovë, të përditësuara nga KPT Consulting." },
+    { title: "Afatet tatimore në Kosovë: TVSH, paga dhe deklarime — KPT Consulting" },
+    { name: "description", content: "Kur deklarohen tatimet në Kosovë? Afatet për TVSH, paga e kontribute pensionale, deklarime tremujore dhe vjetore, me kalendar dhe shpjegime sipas burimeve të ATK-së." },
+    { property: "og:title", content: "Afatet tatimore në Kosovë: TVSH, paga dhe deklarime — KPT Consulting" },
+    { property: "og:description", content: "Afatet për TVSH, paga e kontribute pensionale dhe deklarime tremujore e vjetore në Kosovë, me kalendar dhe shpjegime sipas burimeve të ATK-së." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ], links: [{ rel: "canonical", href: "https://www.kptconsulting.al/afatet-e-deklarimit" }] }),
@@ -36,17 +36,22 @@ function FilingDeadlinesPage() {
             {al ? "Tatime & Kontribute" : "Taxes & Contributions"}
           </span>
           <h1 className="mt-4 text-4xl leading-tight md:text-5xl tracking-normal">
-            {al ? deadlines.titleAl : deadlines.titleEn}
+            {al ? deadlines.titleAl : deadlines.titleEn}{!(al ? deadlines.titleAl : deadlines.titleEn).toLowerCase().includes(al ? "kosov" : "kosovo") && (al ? " në Kosovë" : " in Kosovo")}
           </h1>
           <p className="mt-4 max-w-2xl text-base text-muted-foreground">
             {al
-              ? "Afatet e deklarimit dhe pagesës së tatimeve dhe kontributeve në Kosovë."
-              : "Declaration and payment deadlines for taxes and contributions in Kosovo."}
+              ? "Kur duhet të deklaroni dhe paguani TVSH-në, tatimin në paga dhe kontributet pensionale? Gjeni afatet mujore, tremujore dhe vjetore në Kosovë, datën e ardhshme dhe shpjegime për periudhën që deklarohet."
+              : "When should you declare and pay VAT, wage tax and pension contributions? Find Kosovo’s monthly, quarterly and annual filing deadlines, the next due date and explanations of the reporting period."}
           </p>
         </div>
 
         <DeadlineCountdowns groups={data.countdowns} al={al} />
 
+        <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+          {al
+            ? "Afatet mujore i referohen muajit paraprak; afatet tremujore janë në muajin pas përfundimit të tremujorit. Rreshtat LB/LSH me afatin 20 vlejnë për deklaruesit e TVSH-së; për personat e tjerë, ATK përcakton deklarim tremujor deri më 15 të muajit pas tremujorit."
+            : "Monthly deadlines cover the previous month; quarterly deadlines fall in the month after the quarter ends. The LB/LSH rows with a deadline of the 20th apply to VAT declarants; for other persons, TAK specifies quarterly filing by the 15th of the month after the quarter."}
+        </p>
         <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-soft">
           <table className="w-full min-w-[640px] border-collapse">
             <thead>
@@ -72,6 +77,24 @@ function FilingDeadlinesPage() {
           </table>
         </div>
         <p className="mt-3 text-xs italic text-muted-foreground">{al ? deadlines.noteAl : deadlines.noteEn}</p>
+
+        <section aria-labelledby="deadline-questions" className="mt-10 space-y-5">
+          <h2 id="deadline-questions" className="text-2xl tracking-normal">{al ? "Pyetje për afatet tatimore në Kosovë" : "Questions about Kosovo tax deadlines"}</h2>
+          {[
+            { q: al ? "Kur deklarohen pagat dhe kontributet pensionale?" : "When are wages and pension contributions declared?", a: al ? "WM/CM deklarohen nga data 1 deri më 15 të muajit vijues për muajin paraprak. Edhe pasqyra mujore WR ka afatin 15 të muajit vijues." : "WM/CM are filed from the 1st to the 15th of the following month for the previous month. The monthly WR statement also has a deadline of the 15th of the following month." },
+            { q: al ? "Cili është afati i deklarimit të TVSH-së?" : "What is the VAT filing deadline?", a: al ? "Formulari TV deklarohet nga data 1 deri më 20 të muajit vijues për muajin paraprak. Për deklaruesit e TVSH-së, librat e blerjes dhe shitjes (LB/LSH) deklarohen deri më 20 të çdo muaji." : "The TV form is filed from the 1st to the 20th of the following month for the previous month. VAT declarants also file purchase and sales ledgers (LB/LSH) by the 20th of each month." },
+            { q: al ? "Kur përfundojnë afatet tremujore?" : "When are quarterly filings due?", a: al ? "IR, IS, IL, QS dhe QL deklarohen nga data 1 deri më 15 të muajit pas përfundimit të tremujorit: 15 prill, 15 korrik, 15 tetor dhe 15 janar të vitit pasues, para shtyrjeve për ditë jo pune." : "IR, IS, IL, QS and QL are filed from the 1st to the 15th of the month after the quarter ends: 15 April, 15 July, 15 October and 15 January of the following year, before non-working-day adjustments." },
+            { q: al ? "Kur deklarohen tatimet vjetore PD dhe CD?" : "When are annual PD and CD returns filed?", a: al ? "Deklaratat vjetore PD dhe CD dorëzohen nga 1 janari deri më 31 mars të vitit pasues për vitin paraprak. Për shembull, deklarimi për vitin 2026 bëhet nga 1 janari deri më 31 mars 2027, në mungesë të një shtyrjeje zyrtare." : "Annual PD and CD returns are filed from 1 January to 31 March of the following year for the previous year. For example, the 2026 return is filed from 1 January to 31 March 2027, unless an official extension applies." },
+            { q: al ? "Çfarë ndodh kur afati bie në ditë jo pune?" : "What happens when a deadline falls on a non-working day?", a: al ? "Sipas ATK-së, kur data ligjore nuk është ditë pune në Kosovë, afati kalon në ditën e parë të punës pas saj. Numëruesi këtu përshtat të shtunën dhe të dielën; nuk përfshin automatikisht festat zyrtare ose shtyrjet e posaçme. Kontrolloni kalendarin dhe njoftimet e ATK-së për datën përfundimtare." : "According to TAK, when the statutory date is not a working day in Kosovo, the deadline moves to the next working day. This countdown adjusts Saturdays and Sundays; it does not automatically include public holidays or special extensions. Check TAK’s calendar and announcements for the final date." },
+          ].map(({ q, a }) => <div key={q}>
+            <h3 className="text-base font-semibold tracking-normal">{q}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a}</p>
+          </div>)}
+          <div className="border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+            <p>{al ? "Afatet bazë u kontrolluan kundrejt burimeve të ATK-së më 26 dhjetor 2026. Kjo faqe është udhëzuese; detyrimet varen nga statusi juaj tatimor." : "Standard deadlines were checked against TAK sources on 26 December 2026. This page is a guide; obligations depend on your tax status."}</p>
+            <p className="mt-2">{al ? "Burimet zyrtare: " : "Official sources: "}<a className="font-medium text-primary underline underline-offset-4" href="https://www.atk-ks.org/portfolio/informata-te-pergjithshme-per-tatimet-ne-kosove/">{al ? "Tabela e afateve të ATK-së" : "TAK filing deadlines table"}</a>{" · "}<a className="font-medium text-primary underline underline-offset-4" href="https://crmm.atk-ks.org/sq/Public/InteractiveTaxGuide?ParentId=a27f7663-052f-4a61-2fca-08dba4862e41&StartingQuestionId=e4dea38e-c11a-4376-2fc7-08dba4862e41">{al ? "Udhëzuesi për formularët dhe periudhat" : "Guide to forms and reporting periods"}</a>{" · "}<a className="font-medium text-primary underline underline-offset-4" href="https://www.atk-ks.org/my-calendar/">{al ? "Kalendari i ATK-së" : "TAK calendar"}</a></p>
+          </div>
+        </section>
 
         <div className="mt-14 mb-8">
           <span className="inline-flex items-center gap-2 text-xs font-semibold text-primary">

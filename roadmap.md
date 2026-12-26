@@ -4,3 +4,6 @@
 - [x] Verify salary explanations against official Kosovo tax sources without changing calculations.
 - [x] Clarify Kosovo in calculator search metadata and add bilingual, administrator-editable answers.
 - [x] Verify server-rendered metadata, bilingual answers, calculator behaviour and build checks.
+- [x] Verify standard filing dates and reporting periods against official TAK sources.
+- [x] Improve filing-deadline metadata and add bilingual explanations, sources and countdown limitations.
+- [x] Verify filing-deadline content in the browser, server HTML, tests and build checks.
