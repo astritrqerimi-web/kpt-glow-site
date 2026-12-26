@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { DeadlineCountdowns } from "@/components/site/DeadlineCountdowns";
 
 export const Route = createFileRoute("/afatet-e-deklarimit")({
+  staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(deadlinesQuery()),
   head: () => ({ meta: [
     { title: "Afatet tatimore në Kosovë: TVSH, paga dhe deklarime — KPT Consulting" },

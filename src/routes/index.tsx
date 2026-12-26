@@ -24,6 +24,7 @@ import { HERO_PRELOAD_HREF, HERO_AVIF_SRCSET, HERO_SIZES } from "@/lib/hero-imag
 
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "KPT Consulting — Kontabilitet, Tatime & Paga në Kosovë" },

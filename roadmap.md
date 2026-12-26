@@ -9,3 +9,5 @@
 - [x] Verify filing-deadline content in the browser, server HTML, tests and build checks.
 - [x] Create the requested static sitemap for all currently public pages and update crawler instructions.
 - [x] Verify sitemap XML, public URL coverage, crawler instructions and build checks.
+- [x] Replace the static sitemap with a fresh public feed that follows article publication and removal.
+- [x] Test inclusion rules, pagination, uncached sitemap delivery and the build.

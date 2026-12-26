@@ -30,6 +30,7 @@ import { useI18n } from "@/lib/i18n";
 import { cachedImageUrl } from "@/lib/image-url";
 
 export const Route = createFileRoute("/lajme/$slug")({
+  staticData: { sitemap: true },
   loader: async ({ params, context }) => {
     const article = await context.queryClient.ensureQueryData(
       articleBySlugQuery(params.slug),

@@ -6,6 +6,7 @@ import { BrandLogo } from "@/components/site/BrandLogo";
 import { Loader2 } from "lucide-react";
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   ssr: false,
   head: () => ({
     meta: [

@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { BrandLogo } from "@/components/site/BrandLogo";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   ssr: false,
   head: () => ({
     meta: [

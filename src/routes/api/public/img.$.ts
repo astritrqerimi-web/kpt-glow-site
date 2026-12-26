@@ -21,6 +21,7 @@ function storageBase(): string {
 }
 
 const routeOptions = {
+  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async ({ params }: { params: { _splat?: string } }) => {

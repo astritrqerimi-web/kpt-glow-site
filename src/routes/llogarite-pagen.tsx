@@ -12,6 +12,7 @@ import { ContributionControl } from "@/components/payroll/ContributionControl";
 import { PayrollPdfButton } from "@/components/payroll/PayrollPdfButton";
 
 export const Route = createFileRoute("/llogarite-pagen")({
+  staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(payrollQuery()),
   head: ({ loaderData }) => ({ meta: [
     { title: `${loaderData?.texts.seoTitle.al ?? PAYROLL_COPY.seoTitle.al} — KPT Consulting` },

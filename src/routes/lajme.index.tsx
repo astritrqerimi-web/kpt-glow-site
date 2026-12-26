@@ -38,6 +38,7 @@ function validateListSearch(search: Record<string, unknown>): ListSearch {
 
 
 export const Route = createFileRoute("/lajme/")({
+  staticData: { sitemap: true },
   validateSearch: validateListSearch,
 
   head: () => ({
