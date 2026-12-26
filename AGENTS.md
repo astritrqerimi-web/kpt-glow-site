@@ -19,3 +19,4 @@
 - Payroll calculations and PDF exports run in the browser without AI or paid per-use calls; PDF generation uses the same calculated result and embedded Unicode fonts, with brand colors derived from site tokens.
 - Filing countdown groups share the existing filing_deadlines content record and admin permissions; a tested civil-date engine handles recurrence separately from bilingual display, avoiding DST errors and schema changes.
 - Homepage header links use native router scroll reset for cross-route navigation and prevent same-route navigation before smooth scrolling, avoiding timing races and interrupted animations.
+- Serve the sitemap from public/sitemap.xml, listing only discoverable pages and currently published articles; regenerate it after publication changes instead of adding a competing server route, so the requested static file remains the single source of truth.

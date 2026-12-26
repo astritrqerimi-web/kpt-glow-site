@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /auth
 
-Sitemap: https://www.kptconsulting.al/sitemap.xml
+Sitemap: https://kptconsulting.al/sitemap.xml

@@ -7,3 +7,5 @@
 - [x] Verify standard filing dates and reporting periods against official TAK sources.
 - [x] Improve filing-deadline metadata and add bilingual explanations, sources and countdown limitations.
 - [x] Verify filing-deadline content in the browser, server HTML, tests and build checks.
+- [x] Create the requested static sitemap for all currently public pages and update crawler instructions.
+- [x] Verify sitemap XML, public URL coverage, crawler instructions and build checks.
