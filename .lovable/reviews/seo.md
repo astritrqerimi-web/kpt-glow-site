@@ -1,12 +1,13 @@
-2 gjetje janë në gjendje failing.
+2 findings are failing.
 
 | Finding | Level | State |
 | --- | --- | --- |
-| Homepage title and description conflict with each other | low | failing |
-| Homepage previews use competing summaries | low | failing |
-| Public pages have descriptive content | mid | passing |
-| No additional search action supported | low | passing |
-| Structured data matches the page content | low | passing |
+| Make contact success depend on email delivery | low | failing |
+| Article previews have conflicting page types | low | failing |
+| Page content and controls are clear | low | passing |
+| Page metadata is relevant and route-specific | low | passing |
+| Structured data is present on key content pages | low | passing |
+| Google Search Console is set up | low | passing |
 | Home page is reachable | low | passing |
 | AI assistants can see your site as markdown | low | passing |
 | Search engines see your fully-rendered pages | low | passing |
