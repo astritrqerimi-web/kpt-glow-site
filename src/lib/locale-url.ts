@@ -7,10 +7,24 @@ import type { Lang } from "@/lib/i18n";
  */
 const EN_PREFIX = "/en";
 
+/**
+ * Pages whose English address is translated rather than only prefixed:
+ * route path (Albanian) -> English path after `/en`.
+ */
+const EN_PATHS: Readonly<Record<string, string>> = {
+  "/sherbime/kontabilitet": "/services/accounting",
+};
+const SQ_PATHS: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(EN_PATHS).map(([sq, en]) => [en, sq]),
+);
+
 /** Splits a public pathname into its language and the route path it maps to. */
 export function splitLocalePath(pathname: string): { lang: Lang; path: string } {
   if (pathname === EN_PREFIX || pathname === `${EN_PREFIX}/`) return { lang: "en", path: "/" };
-  if (pathname.startsWith(`${EN_PREFIX}/`)) return { lang: "en", path: pathname.slice(EN_PREFIX.length) };
+  if (pathname.startsWith(`${EN_PREFIX}/`)) {
+    const rest = pathname.slice(EN_PREFIX.length);
+    return { lang: "en", path: SQ_PATHS[rest] ?? rest };
+  }
   return { lang: "sq", path: pathname };
 }
 
@@ -30,14 +44,15 @@ export function isLocalizablePath(path: string): boolean {
     path === "/lajme" ||
     path.startsWith("/lajme/") ||
     path === "/llogarite-pagen" ||
-    path === "/afatet-e-deklarimit"
+    path === "/afatet-e-deklarimit" ||
+    EN_PATHS[path] !== undefined
   );
 }
 
 /** Public address of a route path in the given language. */
 export function localizePath(path: string, lang: Lang): string {
   if (lang !== "en" || !isLocalizablePath(path)) return path;
-  return path === "/" ? EN_PREFIX : `${EN_PREFIX}${path}`;
+  return path === "/" ? EN_PREFIX : `${EN_PREFIX}${EN_PATHS[path] ?? path}`;
 }
 
 /**

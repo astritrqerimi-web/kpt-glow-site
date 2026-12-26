@@ -39,3 +39,20 @@ test("each language is its own canonical and names the other as alternate", () =
   ]);
   strictEqual(localeHead("en", "/").canonical, "https://www.kptconsulting.al/en");
 });
+
+test("the accounting service page has a translated English address", () => {
+  strictEqual(localizePath("/sherbime/kontabilitet", "en"), "/en/services/accounting");
+  strictEqual(localizePath("/sherbime/kontabilitet", "sq"), "/sherbime/kontabilitet");
+  deepStrictEqual(splitLocalePath("/en/services/accounting"), { lang: "en", path: "/sherbime/kontabilitet" });
+  deepStrictEqual(splitLocalePath("/sherbime/kontabilitet"), { lang: "sq", path: "/sherbime/kontabilitet" });
+  const sq = localeHead("sq", "/sherbime/kontabilitet");
+  const en = localeHead("en", "/sherbime/kontabilitet");
+  strictEqual(sq.canonical, "https://www.kptconsulting.al/sherbime/kontabilitet");
+  strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/accounting");
+  deepStrictEqual(en.links.slice(1), sq.links.slice(1));
+  deepStrictEqual(sq.links.slice(1), [
+    { rel: "alternate", hrefLang: "sq", href: "https://www.kptconsulting.al/sherbime/kontabilitet" },
+    { rel: "alternate", hrefLang: "en", href: "https://www.kptconsulting.al/en/services/accounting" },
+    { rel: "alternate", hrefLang: "x-default", href: "https://www.kptconsulting.al/sherbime/kontabilitet" },
+  ]);
+});

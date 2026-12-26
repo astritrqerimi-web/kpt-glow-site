@@ -1,0 +1,9 @@
+// Kept apart from the page copy so the homepage bundle carries only these links.
+
+/** Route paths of the service pages that exist. */
+export type ServicePagePath = "/sherbime/kontabilitet";
+
+/** Homepage service cards (by service id) that have a dedicated page. */
+export const SERVICE_PAGE_BY_ID: Readonly<Record<string, ServicePagePath>> = {
+  "5c718b1a-ca30-4546-8d31-d2b8f478c09c": "/sherbime/kontabilitet",
+};

@@ -18,6 +18,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as LajmeIndexRouteImport } from './routes/lajme.index'
 import { Route as LajmeSlugRouteImport } from './routes/lajme.$slug'
+import { Route as SherbimeKontabilitetRouteImport } from './routes/sherbime.kontabilitet'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -67,6 +68,11 @@ const LajmeSlugRoute = LajmeSlugRouteImport.update({
   path: '/lajme/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SherbimeKontabilitetRoute = SherbimeKontabilitetRouteImport.update({
+  id: '/sherbime/kontabilitet',
+  path: '/sherbime/kontabilitet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicImgSplatRoute = ApiPublicImgSplatRouteImport.update({
   id: '/api/public/img/$',
   path: '/api/public/img/$',
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
+  '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/lajme/': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -111,6 +118,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
+  '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/lajme': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
+  '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/lajme/': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/admin'
     | '/lajme/$slug'
+    | '/sherbime/kontabilitet'
     | '/lajme/'
     | '/api/public/img/$'
     | '/lovable/email/auth/preview'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/admin'
     | '/lajme/$slug'
+    | '/sherbime/kontabilitet'
     | '/lajme'
     | '/api/public/img/$'
     | '/lovable/email/auth/preview'
@@ -172,6 +183,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/lajme/$slug'
+    | '/sherbime/kontabilitet'
     | '/lajme/'
     | '/api/public/img/$'
     | '/lovable/email/auth/preview'
@@ -187,6 +199,7 @@ export interface RootRouteChildren {
   LlogaritePagenRoute: typeof LlogaritePagenRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   LajmeSlugRoute: typeof LajmeSlugRoute
+  SherbimeKontabilitetRoute: typeof SherbimeKontabilitetRoute
   LajmeIndexRoute: typeof LajmeIndexRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -259,6 +272,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LajmeSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sherbime/kontabilitet': {
+      id: '/sherbime/kontabilitet'
+      path: '/sherbime/kontabilitet'
+      fullPath: '/sherbime/kontabilitet'
+      preLoaderRoute: typeof SherbimeKontabilitetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/img/$': {
       id: '/api/public/img/$'
       path: '/api/public/img/$'
@@ -309,6 +329,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlogaritePagenRoute: LlogaritePagenRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   LajmeSlugRoute: LajmeSlugRoute,
+  SherbimeKontabilitetRoute: SherbimeKontabilitetRoute,
   LajmeIndexRoute: LajmeIndexRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

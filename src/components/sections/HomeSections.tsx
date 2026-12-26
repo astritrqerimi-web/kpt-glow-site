@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { SERVICE_PAGE_BY_ID, type ServicePagePath } from "@/lib/service-page-links";
 
 import { scrollToSection } from "@/lib/scroll-to-section";
 import {
@@ -249,6 +250,19 @@ export function AboutSection() {
 
 
 /* ---------------- SHËRBIMET ---------------- */
+const SERVICE_CARD_CLASS =
+  "group relative flex flex-col items-center text-center overflow-hidden rounded-3xl border border-border/60 bg-background/70 backdrop-blur p-7 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-hover hover:border-primary/30";
+
+/** Same card either way; services with a dedicated page link to it. */
+function ServiceCard({ to, delay, children }: { to: ServicePagePath | undefined; delay: number; children: ReactNode }) {
+  const style = { animationDelay: `${delay}ms` };
+  return to ? (
+    <Link to={to} className={SERVICE_CARD_CLASS} style={style}>{children}</Link>
+  ) : (
+    <div className={SERVICE_CARD_CLASS} style={style}>{children}</div>
+  );
+}
+
 export function ServicesSection() {
   const { data: services } = useSuspenseQuery(servicesQuery());
   const { data: sec } = useSuspenseQuery(servicesSectionQuery());
@@ -271,11 +285,7 @@ export function ServicesSection() {
           const title = tr?.title ?? s.title;
           const description = tr?.description ?? s.description;
           return (
-            <div
-              key={s.id}
-              className="group relative flex flex-col items-center text-center overflow-hidden rounded-3xl border border-border/60 bg-background/70 backdrop-blur p-7 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-hover hover:border-primary/30"
-              style={{ animationDelay: `${i * 40}ms` }}
-            >
+            <ServiceCard key={s.id} to={SERVICE_PAGE_BY_ID[s.id]} delay={i * 40}>
               <div
                 className="absolute inset-x-0 -top-px h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 style={{ background: "var(--gradient-brand)" }}
@@ -288,7 +298,7 @@ export function ServicesSection() {
               </div>
               <h3 className="mt-5 text-lg font-semibold text-foreground">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
-            </div>
+            </ServiceCard>
           );
         })}
       </div>

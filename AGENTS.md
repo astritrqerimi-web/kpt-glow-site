@@ -22,3 +22,5 @@
 - Serve /sitemap.xml dynamically from router sitemap decisions and session-free, paginated public article reads, without stale caching or a competing static file, so publication changes appear on the next request and private routes stay excluded.
 - English pages are the same route files served under `/en` via the router's `rewrite` option (`src/lib/locale-url.ts`); language comes from the address, never from storage during rendering, so server HTML, canonical and hreflang always match the URL.
 - Match stored media by its storage key, never by full backend URL, because the published build rewrites the backend host inside the bundle.
+- Pages whose English address is translated (not just `/en`-prefixed) are declared once in the path map in `src/lib/locale-url.ts`; routes, canonical, hreflang, sitemap and the language switch all derive from it, so never hard-code an English path elsewhere.
+- Service page copy lives in `src/lib/service-pages.ts` and renders through the shared `ServicePage` component; homepage card links come from the separate `service-page-links.ts` so page copy stays out of the homepage bundle.
