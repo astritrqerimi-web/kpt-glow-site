@@ -35,3 +35,6 @@
 
 - [x] Add the Tax and Financial Consulting service page in Albanian and English from the owner-confirmed services and payment distinctions.
 - [x] Verify both addresses, internal links, homepage card link, paid-service wording, sitemap, mobile layouts, tests and build.
+
+- [x] Add the Financial Software and Digitalisation service page in Albanian and English from the five owner-confirmed services.
+- [x] Verify both addresses, internal links, homepage card, consultation buttons, sitemap, mobile layouts, tests and build.

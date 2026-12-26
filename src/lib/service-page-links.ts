@@ -7,7 +7,8 @@ export type ServicePagePath =
   | "/sherbime/menaxhimi-i-pagave"
   | "/sherbime/regjistrim-biznesi"
   | "/sherbime/pasqyra-financiare"
-  | "/sherbime/konsulence-tatimore-financiare";
+  | "/sherbime/konsulence-tatimore-financiare"
+  | "/sherbime/program-financiar-digjitalizim";
 
 /** Homepage service cards (by service id) that have a dedicated page. */
 export const SERVICE_PAGE_BY_ID: Readonly<Record<string, ServicePagePath>> = {
@@ -17,4 +18,5 @@ export const SERVICE_PAGE_BY_ID: Readonly<Record<string, ServicePagePath>> = {
   "23a43269-f122-4574-bc4a-ac43c563fe07": "/sherbime/regjistrim-biznesi",
   "f537375d-1d9a-44f2-98a7-ec419abcd7ba": "/sherbime/pasqyra-financiare",
   "d026d0df-eafd-492b-8011-0b4ce924e80c": "/sherbime/konsulence-tatimore-financiare",
+  "807ac63e-1b0d-4994-a902-54228ac190f6": "/sherbime/program-financiar-digjitalizim",
 };

@@ -23,6 +23,7 @@ import { Route as SherbimeKonsulenceTatimoreFinanciareRouteImport } from './rout
 import { Route as SherbimeKontabilitetRouteImport } from './routes/sherbime.kontabilitet'
 import { Route as SherbimeMenaxhimiIPagaveRouteImport } from './routes/sherbime.menaxhimi-i-pagave'
 import { Route as SherbimePasqyraFinanciareRouteImport } from './routes/sherbime.pasqyra-financiare'
+import { Route as SherbimeProgramFinanciarDigjitalizimRouteImport } from './routes/sherbime.program-financiar-digjitalizim'
 import { Route as SherbimeRegjistrimBiznesiRouteImport } from './routes/sherbime.regjistrim-biznesi'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -102,6 +103,12 @@ const SherbimePasqyraFinanciareRoute =
     path: '/sherbime/pasqyra-financiare',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SherbimeProgramFinanciarDigjitalizimRoute =
+  SherbimeProgramFinanciarDigjitalizimRouteImport.update({
+    id: '/sherbime/program-financiar-digjitalizim',
+    path: '/sherbime/program-financiar-digjitalizim',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SherbimeRegjistrimBiznesiRoute =
   SherbimeRegjistrimBiznesiRouteImport.update({
     id: '/sherbime/regjistrim-biznesi',
@@ -143,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/sherbime/pasqyra-financiare': typeof SherbimePasqyraFinanciareRoute
+  '/sherbime/program-financiar-digjitalizim': typeof SherbimeProgramFinanciarDigjitalizimRoute
   '/sherbime/regjistrim-biznesi': typeof SherbimeRegjistrimBiznesiRoute
   '/lajme/': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -163,6 +171,7 @@ export interface FileRoutesByTo {
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/sherbime/pasqyra-financiare': typeof SherbimePasqyraFinanciareRoute
+  '/sherbime/program-financiar-digjitalizim': typeof SherbimeProgramFinanciarDigjitalizimRoute
   '/sherbime/regjistrim-biznesi': typeof SherbimeRegjistrimBiznesiRoute
   '/lajme': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -185,6 +194,7 @@ export interface FileRoutesById {
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/sherbime/pasqyra-financiare': typeof SherbimePasqyraFinanciareRoute
+  '/sherbime/program-financiar-digjitalizim': typeof SherbimeProgramFinanciarDigjitalizimRoute
   '/sherbime/regjistrim-biznesi': typeof SherbimeRegjistrimBiznesiRoute
   '/lajme/': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
     | '/sherbime/pasqyra-financiare'
+    | '/sherbime/program-financiar-digjitalizim'
     | '/sherbime/regjistrim-biznesi'
     | '/lajme/'
     | '/api/public/img/$'
@@ -227,6 +238,7 @@ export interface FileRouteTypes {
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
     | '/sherbime/pasqyra-financiare'
+    | '/sherbime/program-financiar-digjitalizim'
     | '/sherbime/regjistrim-biznesi'
     | '/lajme'
     | '/api/public/img/$'
@@ -248,6 +260,7 @@ export interface FileRouteTypes {
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
     | '/sherbime/pasqyra-financiare'
+    | '/sherbime/program-financiar-digjitalizim'
     | '/sherbime/regjistrim-biznesi'
     | '/lajme/'
     | '/api/public/img/$'
@@ -269,6 +282,7 @@ export interface RootRouteChildren {
   SherbimeKontabilitetRoute: typeof SherbimeKontabilitetRoute
   SherbimeMenaxhimiIPagaveRoute: typeof SherbimeMenaxhimiIPagaveRoute
   SherbimePasqyraFinanciareRoute: typeof SherbimePasqyraFinanciareRoute
+  SherbimeProgramFinanciarDigjitalizimRoute: typeof SherbimeProgramFinanciarDigjitalizimRoute
   SherbimeRegjistrimBiznesiRoute: typeof SherbimeRegjistrimBiznesiRoute
   LajmeIndexRoute: typeof LajmeIndexRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
@@ -377,6 +391,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SherbimePasqyraFinanciareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sherbime/program-financiar-digjitalizim': {
+      id: '/sherbime/program-financiar-digjitalizim'
+      path: '/sherbime/program-financiar-digjitalizim'
+      fullPath: '/sherbime/program-financiar-digjitalizim'
+      preLoaderRoute: typeof SherbimeProgramFinanciarDigjitalizimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sherbime/regjistrim-biznesi': {
       id: '/sherbime/regjistrim-biznesi'
       path: '/sherbime/regjistrim-biznesi'
@@ -440,6 +461,8 @@ const rootRouteChildren: RootRouteChildren = {
   SherbimeKontabilitetRoute: SherbimeKontabilitetRoute,
   SherbimeMenaxhimiIPagaveRoute: SherbimeMenaxhimiIPagaveRoute,
   SherbimePasqyraFinanciareRoute: SherbimePasqyraFinanciareRoute,
+  SherbimeProgramFinanciarDigjitalizimRoute:
+    SherbimeProgramFinanciarDigjitalizimRoute,
   SherbimeRegjistrimBiznesiRoute: SherbimeRegjistrimBiznesiRoute,
   LajmeIndexRoute: LajmeIndexRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,

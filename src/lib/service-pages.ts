@@ -1436,6 +1436,201 @@ export const TAX_FINANCIAL_CONSULTING_PAGE: ServicePageContent = {
   },
 };
 
+/**
+ * Financial software services confirmed by the owner on 2026-12-26. No brands,
+ * licensing terms, prices, support hours or outcome guarantees are stated.
+ */
+export const FINANCIAL_SOFTWARE_PAGE: ServicePageContent = {
+  path: "/sherbime/program-financiar-digjitalizim",
+  seoTitle: {
+    al: "Program Financiar dhe Digjitalizim në Kosovë — KPT Consulting",
+    en: "Financial Software & Digitalisation in Kosovo — KPT Consulting",
+  },
+  seoDescription: {
+    al: "Instalim dhe konfigurim programesh financiare, digjitalizim kontabiliteti, migrim të dhënash, trajnim stafi dhe mbështetje në Prishtinë e Fushë Kosovë.",
+    en: "Financial software installation and configuration, accounting digitalisation, data migration, staff training and support in Pristina and Fushë Kosovë.",
+  },
+  breadcrumb: { al: "Program financiar dhe digjitalizim", en: "Financial software and digitalisation" },
+  serviceType: { al: "Implementim programesh financiare dhe digjitalizim", en: "Financial software implementation and digitalisation" },
+  eyebrow: { al: "Shërbimet · Program dhe digjitalizim", en: "Services · Software and digitalisation" },
+  h1: {
+    al: "Program financiar dhe digjitalizim i kontabilitetit në Kosovë",
+    en: "Financial software implementation and business digitalisation in Kosovo",
+  },
+  intro: [
+    {
+      al: "KPT Consulting L.L.C. instalon dhe konfiguron programe financiare, ndihmon kalimin nga kontabiliteti manual në atë digjital dhe migron të dhënat nga programet kontabël ekzistuese në sisteme të reja.",
+      en: "KPT Consulting L.L.C. installs and configures financial software, assists with moving from manual to digital accounting, and migrates data from existing accounting software to new systems.",
+    },
+    {
+      al: "Ofrojmë trajnim për punonjësit e klientit dhe mbështetje teknike e funksionale pas implementimit. Konsulta e parë është falas. Shërbejmë kryesisht në Prishtinë dhe Fushë Kosovë; klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti.",
+      en: "We provide training for client employees and technical and functional support after implementation. The first consultation is free. We primarily serve Pristina and Fushë Kosovë; clients elsewhere in Kosovo are served on a case-by-case basis.",
+    },
+  ],
+  cta: ACCOUNTING_PAGE.cta,
+  includedTitle: { al: "Shërbimet e programit financiar dhe digjitalizimit", en: "Financial software and digitalisation services" },
+  included: [
+    {
+      title: { al: "Instalim dhe konfigurim", en: "Installation and configuration" },
+      text: {
+        al: "Instalimi dhe konfigurimi i programit financiar sipas nevojave të përcaktuara për biznesin tuaj.",
+        en: "Installation and configuration of financial software according to the identified needs of your business.",
+      },
+    },
+    {
+      title: { al: "Kalimi në kontabilitet digjital", en: "Transition to digital accounting" },
+      text: {
+        al: "Ndihmë për kalimin nga evidencat manuale në kontabilitet digjital dhe organizimin e proceseve në program financiar.",
+        en: "Assistance with moving from manual records to digital accounting and organising processes in financial software.",
+      },
+    },
+    {
+      title: { al: "Trajnimi i punonjësve", en: "Employee training" },
+      text: {
+        al: "Trajnim i punonjësve të klientit për përdorimin e programit financiar në punët që u takojnë.",
+        en: "Training for client employees on using financial software for their assigned work.",
+      },
+    },
+    {
+      title: { al: "Mbështetje pas implementimit", en: "Post-implementation support" },
+      text: {
+        al: "Mbështetje teknike dhe funksionale pas implementimit për çështjet që lidhen me përdorimin e sistemit.",
+        en: "Technical and functional support after implementation for matters related to using the system.",
+      },
+    },
+    {
+      title: { al: "Migrimi i të dhënave", en: "Data migration" },
+      text: {
+        al: "Migrim i të dhënave nga programi kontabël ekzistues në sistemin e ri, sipas të dhënave dhe sistemeve të përfshira.",
+        en: "Migration of data from your existing accounting software to the new system, based on the data and systems involved.",
+      },
+    },
+  ],
+  relatedTitle: { al: "Shërbime që lidhen me digjitalizimin", en: "Services related to digitalisation" },
+  relatedIntro: {
+    al: "Programi financiar mbështet punën e përditshme, ndërsa shërbimet e tjera të KPT Consulting ndjekin nevojat kontabël dhe financiare:",
+    en: "Financial software supports day-to-day work, while KPT Consulting’s other services address accounting and financial needs:",
+  },
+  related: [
+    {
+      title: { al: "Kontabiliteti dhe mbajtja e librave", en: "Accounting and bookkeeping" },
+      text: {
+        al: "Mbajtja e librave kontabël, evidencave financiare dhe raporteve mujore për biznesin.",
+        en: "Bookkeeping, financial records and monthly business reports.",
+      },
+      link: {
+        to: "/sherbime/kontabilitet",
+        label: { al: "Shiko shërbimin e kontabilitetit", en: "See the accounting service" },
+      },
+    },
+    {
+      title: { al: "Menaxhimi i pagave", en: "Payroll management" },
+      text: {
+        al: "Përgatitja e pagave, llogaritjet, deklarimet në ATK dhe ndihma me regjistrimin e punonjësve në EDI.",
+        en: "Payroll preparation, calculations, ATK declarations and assistance with employee registration in EDI.",
+      },
+      link: {
+        to: "/sherbime/menaxhimi-i-pagave",
+        label: { al: "Shiko shërbimin e menaxhimit të pagave", en: "See the payroll management service" },
+      },
+    },
+    {
+      title: { al: "Konsulenca tatimore dhe financiare", en: "Tax and financial consulting" },
+      text: {
+        al: "Planifikim tatimor dhe financiar, buxhetim vjetor, fluks i parasë, analizë financiare dhe konsulencë.",
+        en: "Tax and financial planning, annual budgeting, cash flow, financial analysis and consulting.",
+      },
+      link: {
+        to: "/sherbime/konsulence-tatimore-financiare",
+        label: { al: "Shiko shërbimin e konsulencës", en: "See the consulting service" },
+      },
+    },
+  ],
+  audienceTitle: ACCOUNTING_PAGE.audienceTitle,
+  audience: ACCOUNTING_PAGE.audience,
+  processTitle: ACCOUNTING_PAGE.processTitle,
+  process: [
+    ...ACCOUNTING_PAGE.process.slice(0, 2),
+    {
+      title: { al: "Implementimi dhe mbështetja", en: "Implementation and support" },
+      text: {
+        al: "Vazhdojmë me instalimin, konfigurimin, migrimin dhe trajnim sipas marrëveshjes, pastaj ofrojmë mbështetje teknike e funksionale pas implementimit.",
+        en: "We proceed with the agreed installation, configuration, migration and training, then provide technical and functional support after implementation.",
+      },
+    },
+  ],
+  faqTitle: {
+    al: "Pyetje të shpeshta për programet financiare dhe digjitalizimin",
+    en: "Frequently asked questions about financial software and digitalisation",
+  },
+  faq: [
+    {
+      title: { al: "Çfarë programesh financiare përdor KPT Consulting?", en: "What financial software does KPT Consulting use?" },
+      text: {
+        al: "KPT Consulting përdor programe të ndryshme kontabël të ofruara nga partnerët e saj. Programi dhe konfigurimi për rastin tuaj shqyrtohen sipas nevojave dhe sistemit ekzistues, pa paracaktuar një markë të vetme.",
+        en: "KPT Consulting uses various accounting programs supplied by its partners. The software and configuration for your case are reviewed according to your needs and existing system, without assuming a single brand.",
+      },
+    },
+    {
+      title: { al: "Si ndihmon digjitalizimi i kontabilitetit biznesin?", en: "How does accounting digitalisation help a business?" },
+      text: {
+        al: "Digjitalizimi organikon evidencat dhe proceset kontabël në një sistem digjital. Kalimi nga regjistrimet manuale mund të ndihmojë në qasjen dhe ndjekjen e të dhënave; përfitimet praktike varen nga proceset dhe përdorimi i biznesit tuaj.",
+        en: "Digitalisation organises accounting records and processes in a digital system. Moving from manual records can help with accessing and tracking data; the practical benefits depend on your business’s processes and usage.",
+      },
+    },
+    {
+      title: { al: "A ndihmoni me implementimin e programeve financiare?", en: "Do you help implement financial software?" },
+      text: {
+        al: "Po. Ofrojmë instalim dhe konfigurim, ndihmë me kalimin nga kontabiliteti manual, migrim të dhënash, trajnim të punonjësve dhe mbështetje teknike e funksionale pas implementimit.",
+        en: "Yes. We provide installation and configuration, assistance with moving from manual accounting, data migration, employee training, and technical and functional support after implementation.",
+      },
+    },
+    {
+      title: { al: "A mund të kaloj nga evidencat manuale në një program financiar?", en: "Can I move from manual records to financial software?" },
+      text: {
+        al: "Po. Ndihmojmë me kalimin nga kontabiliteti manual në atë digjital. Në konsultën e parë shqyrtojmë evidencat dhe proceset ekzistuese për të përcaktuar hapat e nevojshëm për rastin tuaj.",
+        en: "Yes. We assist with moving from manual to digital accounting. At the first consultation, we review your existing records and processes to identify the steps needed for your case.",
+      },
+    },
+    {
+      title: { al: "A mund të përdor programin tim ekzistues?", en: "Can I keep using my existing software?" },
+      text: {
+        al: "Kjo varet nga programi, të dhënat dhe qëllimi i ndryshimit. Ofrojmë migrim nga programi kontabël ekzistues në sisteme të reja; gjatë shqyrtimit përcaktojmë çfarë të dhënash dhe sistemi përfshihet, pa garantuar përputhje me çdo program.",
+        en: "That depends on the software, data and intended change. We provide migration from existing accounting software to new systems; during the review, we identify the data and systems involved without guaranteeing compatibility with every program.",
+      },
+    },
+    {
+      title: { al: "A ofroni trajnim për stafin?", en: "Do you provide staff training?" },
+      text: {
+        al: "Po. Trajnojmë punonjësit e klientit për përdorimin e programit financiar. Përmbajtja e trajtimit përcaktohet sipas sistemit dhe punëve që stafi do të kryejë.",
+        en: "Yes. We train client employees to use financial software. The training content is based on the system and the work employees will perform.",
+      },
+    },
+    {
+      title: { al: "A ofroni mbështetje pas implementimit?", en: "Do you provide support after implementation?" },
+      text: {
+        al: "Po. Ofrojmë mbështetje teknike dhe funksionale pas implementimit. Nevojat e mbështetjes për rastin tuaj shqyrtohen sipas sistemit dhe çështjeve që lindin gjatë përdorimit.",
+        en: "Yes. We provide technical and functional support after implementation. Support needs for your case are reviewed according to the system and issues arising during use.",
+      },
+    },
+    {
+      title: { al: "A është konsultimi i parë falas?", en: "Is the first consultation free?" },
+      text: {
+        al: "Po, konsulta e parë është falas. Në të shqyrtojmë programin, evidencat dhe nevojat tuaja për implementim, migrim, trajnim ose mbështetje, pastaj biem dakord për shërbimet.",
+        en: "Yes, the first consultation is free. We review your software, records and needs for implementation, migration, training or support, then agree on the services.",
+      },
+    },
+  ],
+  aboutTitle: ACCOUNTING_PAGE.aboutTitle,
+  about: ACCOUNTING_PAGE.about,
+  contactTitle: ACCOUNTING_PAGE.contactTitle,
+  closingTitle: { al: "Planifikoni digjitalizimin e kontabilitetit?", en: "Planning to digitalise your accounting?" },
+  closingText: {
+    al: "Na tregoni për evidencat, programin dhe nevojat e biznesit tuaj dhe caktoni konsultën e parë falas me KPT Consulting në Fushë Kosovë.",
+    en: "Tell us about your records, software and business needs, and book a free initial consultation with KPT Consulting in Fushë Kosovë.",
+  },
+};
+
 /** English visitors get the English versions of the official sources. */
 export const SOURCE_HREF_EN: Readonly<Record<string, string>> = {
   [ATK_GENERAL]: ATK_GENERAL_EN,

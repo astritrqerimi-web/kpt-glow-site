@@ -118,3 +118,15 @@ test("the tax and financial consulting page has a translated English address", (
   strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/tax-financial-consulting");
   deepStrictEqual(en.links.slice(1), sq.links.slice(1));
 });
+
+test("the financial software page has a translated English address", () => {
+  const path = "/sherbime/program-financiar-digjitalizim";
+  strictEqual(localizePath(path, "en"), "/en/services/financial-software-digitalisation");
+  strictEqual(localizePath(path, "sq"), path);
+  deepStrictEqual(splitLocalePath("/en/services/financial-software-digitalisation"), { lang: "en", path });
+  const sq = localeHead("sq", path);
+  const en = localeHead("en", path);
+  strictEqual(sq.canonical, "https://www.kptconsulting.al/sherbime/program-financiar-digjitalizim");
+  strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/financial-software-digitalisation");
+  deepStrictEqual(en.links.slice(1), sq.links.slice(1));
+});
