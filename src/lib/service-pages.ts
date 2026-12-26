@@ -214,7 +214,7 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
     {
       title: { al: "Kush e udhëheq KPT Consulting?", en: "Who leads KPT Consulting?" },
       text: {
-        al: "KPT Consulting udhëhiqet nga MSc. oec. Astrit Qerimi, Kontabilist i Certifikuar dhe Këshilltar Tatimor i Certifikuar, dhe MSc. oec. Diana Aliu-Qerimi, e diplomuar në Fakultetin e Ekonomisë, me përvojë në kontabilitet, financa dhe këshillim tatimor.",
+        al: "KPT Consulting udhëhiqet nga MSc. oec. Astrit Qerimi, Kontabilist i certifikuar dhe Këshilltar Tatimor i certifikuar, dhe MSc. oec. Diana Aliu-Qerimi, e diplomuar në Fakultetin e Ekonomisë, me përvojë në kontabilitet, financa dhe këshillim tatimor.",
         en: "KPT Consulting is led by MSc. oec. Astrit Qerimi, Certified Accountant and Certified Tax Advisor, and MSc. oec. Diana Aliu-Qerimi, a graduate of the Faculty of Economics with experience in accounting, finance and tax advisory.",
       },
     },
@@ -229,7 +229,7 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
   aboutTitle: { al: "Rreth KPT Consulting", en: "About KPT Consulting" },
   about: [
     {
-      al: "KPT Consulting udhëhiqet nga MSc. oec. Astrit Qerimi, Kontabilist i Certifikuar dhe Këshilltar Tatimor i Certifikuar, me përvojë në ofrimin e zgjidhjeve financiare dhe tatimore për biznese.",
+      al: "KPT Consulting udhëhiqet nga MSc. oec. Astrit Qerimi, Kontabilist i certifikuar dhe Këshilltar Tatimor i certifikuar, me përvojë në ofrimin e zgjidhjeve financiare dhe tatimore për biznese.",
       en: "KPT Consulting is led by MSc. oec. Astrit Qerimi, Certified Accountant and Certified Tax Advisor, with experience in delivering financial and tax solutions for businesses.",
     },
     {
