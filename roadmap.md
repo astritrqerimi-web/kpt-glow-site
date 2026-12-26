@@ -29,3 +29,6 @@
 
 - [x] Add the Business Registration service page in Albanian and English from the owner-confirmed services.
 - [x] Verify both addresses, official ARBK and ATK sources, internal links, sitemap, homepage card link, tests and build.
+
+- [x] Add the Annual Financial Statements service page in Albanian and English from the owner-confirmed services.
+- [x] Verify both addresses, official Kosovo sources, paid-analysis distinction, internal links, sitemap, homepage card link, tests and build.

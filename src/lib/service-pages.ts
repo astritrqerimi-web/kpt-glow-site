@@ -122,8 +122,12 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
     {
       title: { al: "Pasqyrat financiare vjetore", en: "Annual financial statements" },
       text: {
-        al: "Hartimi i pasqyrave financiare vjetore në përputhje me standardet ndërkombëtare të raportimit financiar.",
-        en: "Preparation of annual financial statements in accordance with international financial reporting standards.",
+        al: "Përgatitje e pasqyrave vjetore, dorëzim në ATK, korrigjim dhe ndihmë me raportimin sipas kërkesave të KKRF-së.",
+        en: "Annual statement preparation, ATK submission, corrections and reporting assistance under applicable KKRF requirements.",
+      },
+      link: {
+        to: "/sherbime/pasqyra-financiare",
+        label: { al: "Shiko shërbimin e pasqyrave financiare", en: "See the financial statements service" },
       },
     },
     {
@@ -378,8 +382,12 @@ export const TAX_VAT_PAGE: ServicePageContent = {
     {
       title: { al: "Pasqyrat financiare vjetore", en: "Annual financial statements" },
       text: {
-        al: "Hartimi i pasqyrave financiare vjetore në përputhje me standardet ndërkombëtare të raportimit financiar.",
-        en: "Preparation of annual financial statements in accordance with international financial reporting standards.",
+        al: "Përgatitje e pasqyrave vjetore, dorëzim në ATK, korrigjim dhe ndihmë me raportimin sipas kërkesave të KKRF-së.",
+        en: "Annual statement preparation, ATK submission, corrections and reporting assistance under applicable KKRF requirements.",
+      },
+      link: {
+        to: "/sherbime/pasqyra-financiare",
+        label: { al: "Shiko shërbimin e pasqyrave financiare", en: "See the financial statements service" },
       },
     },
   ],
@@ -946,10 +954,260 @@ export const BUSINESS_REGISTRATION_PAGE: ServicePageContent = {
   },
 };
 
+const FINANCIAL_REPORTING_LAW = "https://gzk.rks-gov.net/ActDetail.aspx?ActID=16268";
+const FINANCIAL_REPORTING_LAW_EN = "https://gzk.rks-gov.net/ActDetail.aspx?ActID=16268&langid=2";
+const FINANCIAL_REPORTING_AMENDMENT = "https://gzk.rks-gov.net/ActDetail.aspx?ActID=119828";
+const FINANCIAL_REPORTING_INSTRUCTION =
+  "https://mf.rks-gov.net/desk/content/media/5f32bc4b-3ec3-4885-bc91-04c983eab9e5.pdf";
+const ATK_FINANCIAL_STATEMENTS =
+  "https://www.atk-ks.org/njoftim-per-tatimpagues-deklaroni-pasqyrat-financiare-permes-sistemit-elektronik-edi-2/";
+const ATK_FINANCIAL_STATEMENTS_EN =
+  "https://www.atk-ks.org/en/notice-to-taxpayers-declare-financial-statements-through-the-electronic-system-edi/";
+
+/**
+ * Annual financial statement services confirmed by the owner on 2026-12-26.
+ * Financial analysis is paid; the initial consultation remains free. Legal
+ * wording was checked against official Kosovo sources on the same date.
+ */
+export const FINANCIAL_STATEMENTS_PAGE: ServicePageContent = {
+  path: "/sherbime/pasqyra-financiare",
+  seoTitle: {
+    al: "Pasqyra Financiare në Prishtinë dhe Kosovë — KPT Consulting",
+    en: "Financial Statements in Pristina, Kosovo — KPT Consulting",
+  },
+  seoDescription: {
+    al: "Përgatitje e pasqyrave financiare vjetore, dorëzim në ATK, raportim KKRF, korrigjime dhe analizë financiare me pagesë në Prishtinë e Fushë Kosovë.",
+    en: "Annual financial statement preparation, ATK submission, KKRF reporting assistance, corrections and paid financial analysis in Pristina and Fushë Kosovë.",
+  },
+  breadcrumb: { al: "Pasqyra financiare", en: "Financial statements" },
+  serviceType: { al: "Përgatitje dhe raportim i pasqyrave financiare", en: "Financial statement preparation and reporting" },
+  eyebrow: { al: "Shërbimet · Pasqyra financiare", en: "Services · Financial statements" },
+  h1: {
+    al: "Përgatitja e pasqyrave financiare vjetore në Kosovë",
+    en: "Annual financial statement preparation in Kosovo",
+  },
+  intro: [
+    {
+      al: "KPT Consulting L.L.C. përgatit pasqyrat financiare vjetore, i dorëzon ato në ATK në emër të klientëve dhe ndihmon me raportimin financiar sipas kërkesave të zbatueshme të KKRF-së. Kur identifikohen gabime, ndihmojmë me korrigjimin e pasqyrave financiare.",
+      en: "KPT Consulting L.L.C. prepares annual financial statements, submits them to ATK on behalf of clients and assists with financial reporting under applicable KKRF requirements. When errors are identified, we assist with correcting financial statements.",
+    },
+    {
+      al: "Ofrojmë gjithashtu analizë financiare të fitimit, shpenzimeve dhe gjendjes së përgjithshme financiare si shërbim me pagesë. Konsulta e parë mbetet falas. Zyra jonë është në Fushë Kosovë dhe shërbejmë kryesisht klientë në Prishtinë e Fushë Kosovë; klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti.",
+      en: "We also provide financial analysis of profit, expenses and the business’s overall financial position as a paid service. The initial consultation remains free. Our office is in Fushë Kosovë, and we primarily serve clients in Pristina and Fushë Kosovë; clients elsewhere in Kosovo are served on a case-by-case basis.",
+    },
+  ],
+  cta: ACCOUNTING_PAGE.cta,
+  includedTitle: { al: "Çfarë përfshin shërbimi i pasqyrave financiare", en: "What the financial statements service includes" },
+  included: [
+    {
+      title: { al: "Përgatitja e pasqyrave vjetore", en: "Annual financial statement preparation" },
+      text: {
+        al: "Përgatitja e pasqyrave financiare vjetore sipas të dhënave dhe kërkesave raportuese të biznesit tuaj.",
+        en: "Preparation of annual financial statements using your business’s data and applicable reporting requirements.",
+      },
+    },
+    {
+      title: { al: "Dorëzimi në ATK", en: "Submission to ATK" },
+      text: {
+        al: "Dorëzimi i pasqyrave financiare në ATK në emër të klientëve, sipas procedurës përkatëse.",
+        en: "Submission of financial statements to ATK on behalf of clients using the applicable procedure.",
+      },
+    },
+    {
+      title: { al: "Raportimi sipas KKRF-së", en: "KKRF financial reporting assistance" },
+      text: {
+        al: "Ndihmë me raportimin financiar sipas kërkesave të zbatueshme të Këshillit të Kosovës për Raportim Financiar.",
+        en: "Assistance with financial reporting under applicable Kosovo Council for Financial Reporting requirements.",
+      },
+    },
+    {
+      title: { al: "Korrigjimi i pasqyrave", en: "Financial statement corrections" },
+      text: {
+        al: "Korrigjim i pasqyrave financiare kur identifikohen gabime, pas shqyrtimit të rrethanave dhe procedurës përkatëse.",
+        en: "Correction of financial statements when errors are identified, following review of the circumstances and applicable procedure.",
+      },
+    },
+    {
+      title: { al: "Analiza financiare — shërbim me pagesë", en: "Financial analysis — paid service" },
+      text: {
+        al: "Analizë e fitimit, shpenzimeve dhe gjendjes së përgjithshme financiare. Ky shërbim ofrohet me pagesë dhe nuk është konsulta falas.",
+        en: "Analysis of profit, expenses and the overall financial position. This is a paid service and is not the free consultation.",
+      },
+    },
+  ],
+  relatedTitle: { al: "Shërbime që lidhen me raportimin financiar", en: "Services related to financial reporting" },
+  relatedIntro: {
+    al: "Pasqyrat financiare mbështeten në evidencat, detyrimet tatimore dhe fazën e biznesit tuaj:",
+    en: "Financial statements build on your records, tax obligations and the stage of your business:",
+  },
+  related: [
+    {
+      title: { al: "Kontabiliteti dhe mbajtja e librave", en: "Accounting and bookkeeping" },
+      text: {
+        al: "Evidencat financiare dhe librat kontabël formojnë bazën për përgatitjen e pasqyrave vjetore.",
+        en: "Financial records and accounting books provide the basis for preparing annual statements.",
+      },
+      link: {
+        to: "/sherbime/kontabilitet",
+        label: { al: "Shiko shërbimin e kontabilitetit", en: "See the accounting service" },
+      },
+    },
+    {
+      title: { al: "Deklarimet tatimore dhe TVSH", en: "Tax filings and VAT" },
+      text: {
+        al: "Ndihmë me deklarimet tatimore, regjistrimin për TVSH dhe çështjet me ATK.",
+        en: "Assistance with tax filings, VAT registration and matters with ATK.",
+      },
+      link: {
+        to: "/sherbime/deklarime-tatimore-tvsh",
+        label: { al: "Shiko shërbimin e deklarimeve tatimore dhe TVSH-së", en: "See the tax filing and VAT service" },
+      },
+    },
+    {
+      title: { al: "Regjistrimi i biznesit", en: "Business registration" },
+      text: {
+        al: "Ndihmë me krijimin e biznesit dhe hapat fillestarë para fillimit të raportimit financiar.",
+        en: "Assistance with establishing a business and the initial steps before financial reporting begins.",
+      },
+      link: {
+        to: "/sherbime/regjistrim-biznesi",
+        label: { al: "Shiko shërbimin e regjistrimit të biznesit", en: "See the business registration service" },
+      },
+    },
+  ],
+  audienceTitle: ACCOUNTING_PAGE.audienceTitle,
+  audience: [
+    {
+      al: "Biznese individuale dhe Sh.P.K. që përgatisin pasqyra financiare vjetore.",
+      en: "Individual businesses and LLCs preparing annual financial statements.",
+    },
+    {
+      al: "Biznese që kërkojnë ndihmë me dorëzimin e pasqyrave në ATK.",
+      en: "Businesses seeking assistance with submitting statements to ATK.",
+    },
+    {
+      al: "Biznese që kanë nevojë për korrigjim ose ndihmë me raportimin sipas KKRF-së.",
+      en: "Businesses needing corrections or assistance with KKRF reporting.",
+    },
+    {
+      al: "Pronarë që kërkojnë analizë me pagesë të fitimit, shpenzimeve dhe gjendjes financiare.",
+      en: "Owners seeking paid analysis of profit, expenses and financial position.",
+    },
+  ],
+  processTitle: ACCOUNTING_PAGE.processTitle,
+  process: [
+    ...ACCOUNTING_PAGE.process.slice(0, 2),
+    {
+      title: { al: "Përgatitja dhe dorëzimi", en: "Preparation and submission" },
+      text: {
+        al: "Përcaktojmë të dhënat e nevojshme, përgatisim pasqyrat dhe vazhdojmë me dorëzimin ose analizën me pagesë sipas marrëveshjes.",
+        en: "We agree on the required data, prepare the statements and continue with submission or paid analysis as agreed.",
+      },
+    },
+  ],
+  faqTitle: {
+    al: "Pyetje të shpeshta për pasqyrat financiare në Kosovë",
+    en: "Frequently asked questions about financial statements in Kosovo",
+  },
+  faq: [
+    {
+      title: { al: "Çfarë janë pasqyrat financiare?", en: "What are financial statements?" },
+      text: {
+        al: "Pasqyrat financiare paraqesin pozicionin financiar, performancën dhe rrjedhjen e parave të biznesit për periudhën raportuese. Përgatitja e tyre është e ndarë nga analiza financiare: e para harton raportet, ndërsa analiza me pagesë ndihmon për të interpreuar fitimin, shpenzimet dhe gjendjen financiare.",
+        en: "Financial statements present the business’s financial position, performance and cash flows for the reporting period. Their preparation is separate from financial analysis: preparation produces the reports, while paid analysis helps interpret profit, expenses and financial position.",
+      },
+    },
+    {
+      title: { al: "Çfarë përfshihet në pasqyrat financiare vjetore?", en: "What is included in annual financial statements?" },
+      text: {
+        al: "Ligji Nr. 06/L-032 përfshin pasqyrën e pozitës financiare, pasqyrën e të ardhurave përmbledhëse, pasqyrën e rrjedhës së parasë, pasqyrën e ndryshimeve në ekuitet dhe shënimet sqaruese. Formati dhe kërkesat e thjeshtuara mund të ndryshojnë sipas klasifikimit të ndërmarrjes; përcaktojmë komponentet e aplikueshme për biznesin tuaj.",
+        en: "Law No. 06/L-032 includes the statement of financial position, statement of comprehensive income, cash flow statement, statement of changes in equity and explanatory notes. Format and simplified requirements may vary by entity classification; we determine the components applicable to your business.",
+      },
+    },
+    {
+      title: { al: "Cilat dokumente duhen për përgatitjen e tyre?", en: "What documents are needed to prepare them?" },
+      text: {
+        al: "Dokumentet dhe të dhënat varen nga evidencat, aktiviteti dhe kërkesat raportuese të biznesit. Listën e saktë e përcaktojmë gjatë konsultës së parë pas shqyrtimit të rastit, pa paracaktuar një listë të njëjtë për çdo klient.",
+        en: "The documents and data depend on the business’s records, activity and reporting requirements. We agree on the exact list during the initial consultation after reviewing the case, rather than assuming one list applies to every client.",
+      },
+    },
+    {
+      title: { al: "A ndihmoni me raportimin dhe deklarimin në ATK?", en: "Do you help with reporting and filing to ATK?" },
+      text: {
+        al: "Po. Përgatitim pasqyrat financiare dhe i dorëzojmë ato në ATK në emër të klientëve. ATK ofron deklarimin elektronik përmes EDI-së; para dorëzimit shqyrtojmë kërkesat aktuale për kategorinë dhe rrethanat e biznesit tuaj.",
+        en: "Yes. We prepare financial statements and submit them to ATK on behalf of clients. ATK provides electronic filing through EDI; before submission, we review the current requirements for your business’s category and circumstances.",
+      },
+    },
+    {
+      title: { al: "A mund të ndihmoni me korrigjimin e pasqyrave financiare?", en: "Can you help correct financial statements?" },
+      text: {
+        al: "Po. Kur identifikohen gabime, shqyrtojmë të dhënat dhe ndihmojmë me korrigjimin e pasqyrave financiare. Hapat e korrigjimit varen nga gabimi, kanali i dorëzimit dhe rregullat që aplikohen për rastin.",
+        en: "Yes. When errors are identified, we review the data and assist with correcting financial statements. The correction steps depend on the error, submission channel and rules applicable to the case.",
+      },
+    },
+    {
+      title: { al: "A ofroni shërbime për biznese individuale dhe Sh.P.K.?", en: "Do you provide services for individual businesses and LLCs?" },
+      text: {
+        al: "Po. Ndihmojmë bizneset individuale dhe Sh.P.K. me përgatitjen, dorëzimin dhe korrigjimin e pasqyrave financiare, si dhe me raportimin sipas kërkesave të zbatueshme të KKRF-së.",
+        en: "Yes. We assist individual businesses and LLCs with preparing, submitting and correcting financial statements, as well as reporting under applicable KKRF requirements.",
+      },
+    },
+    {
+      title: { al: "Çfarë përfshin analiza financiare dhe a është falas?", en: "What does financial analysis include, and is it free?" },
+      text: {
+        al: "Analiza financiare shqyrton fitimin, shpenzimet dhe gjendjen e përgjithshme financiare të biznesit. Është shërbim me pagesë dhe nuk përfshihet falas në konsultën fillestare ose në përgatitjen e pasqyrave. Çmimi dhe fushëveprimi përcaktohen në ofertë.",
+        en: "Financial analysis reviews the business’s profit, expenses and overall financial position. It is a paid service and is not included free in the initial consultation or statement preparation. Its price and scope are set out in the quotation.",
+      },
+    },
+    {
+      title: { al: "Si mund të rezervoj konsultimin e parë falas?", en: "How can I book the first free consultation?" },
+      text: {
+        al: "Konsulta e parë është falas. Caktoni termin përmes formularit të kontaktit, na telefononi ose na shkruani në WhatsApp. Pas konsultës, përgatisim marrëveshjen dhe ofertën për shërbimet e kërkuara; analiza financiare mbetet shërbim me pagesë.",
+        en: "The first consultation is free. Book an appointment through the contact form, call us or message us on WhatsApp. After the consultation, we prepare an agreement and quotation for the requested services; financial analysis remains a paid service.",
+      },
+    },
+  ],
+  sourceNote: {
+    text: {
+      al: "Përmbajtja e pasqyrave dhe dorëzimi elektronik u kontrolluan kundrejt ligjit, amendamentit të vitit 2026, udhëzimit raportues dhe udhëzimit të ATK-së më 26 dhjetor 2026. Klasifikimi, standardet dhe format e aplikueshme, afatet dhe kërkesat për rishikim ose auditim kërkojnë shqyrtim profesional sipas rastit; kjo faqe nuk zëvendëson këshillën profesionale.",
+      en: "Statement content and electronic submission were checked against the law, its 2026 amendment, the reporting instruction and ATK guidance on 26 December 2026. Classification, applicable standards and formats, deadlines and review or audit requirements require case-specific professional review; this page does not replace professional advice.",
+    },
+    label: { al: "Burimet zyrtare: ", en: "Official sources: " },
+    links: [
+      {
+        label: { al: "Ligji Nr. 06/L-032 për Kontabilitet, Raportim Financiar dhe Auditim", en: "Law No. 06/L-032 on Accounting, Financial Reporting and Auditing" },
+        href: FINANCIAL_REPORTING_LAW,
+      },
+      {
+        label: { al: "Ligji Nr. 10/L-025 — amendamenti i vitit 2026", en: "Law No. 10/L-025 — 2026 amendment" },
+        href: FINANCIAL_REPORTING_AMENDMENT,
+      },
+      {
+        label: { al: "Udhëzimi Administrativ MF Nr. 07/2019", en: "Administrative Instruction MF No. 07/2019" },
+        href: FINANCIAL_REPORTING_INSTRUCTION,
+      },
+      {
+        label: { al: "ATK — Deklarimi i pasqyrave financiare përmes EDI-së", en: "ATK — Financial statement filing through EDI" },
+        href: ATK_FINANCIAL_STATEMENTS,
+      },
+    ],
+  },
+  aboutTitle: ACCOUNTING_PAGE.aboutTitle,
+  about: ACCOUNTING_PAGE.about,
+  contactTitle: ACCOUNTING_PAGE.contactTitle,
+  closingTitle: { al: "Flisni me një kontabilist për pasqyra financiare", en: "Talk to an accountant about financial statements" },
+  closingText: {
+    al: "Na tregoni për biznesin dhe kërkesat raportuese të vitit dhe caktoni një konsultë falas me ekipin e KPT Consulting në Fushë Kosovë.",
+    en: "Tell us about your business and annual reporting requirements and book a free consultation with the KPT Consulting team in Fushë Kosovë.",
+  },
+};
+
 /** English visitors get the English versions of the official sources. */
 export const SOURCE_HREF_EN: Readonly<Record<string, string>> = {
   [ATK_GENERAL]: ATK_GENERAL_EN,
   [ATK_PAYROLL_NOTICE]: ATK_PAYROLL_NOTICE_EN,
   [ATK_BUSINESS_REG]: ATK_BUSINESS_REG_EN,
+  [FINANCIAL_REPORTING_LAW]: FINANCIAL_REPORTING_LAW_EN,
+  [ATK_FINANCIAL_STATEMENTS]: ATK_FINANCIAL_STATEMENTS_EN,
   [VAT_LAW]: VAT_LAW_EN,
 };

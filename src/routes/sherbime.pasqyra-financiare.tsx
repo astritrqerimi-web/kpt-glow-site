@@ -1,0 +1,12 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { ServicePage } from "@/components/site/ServicePage";
+import { servicePageHead } from "@/lib/service-head";
+import { FINANCIAL_STATEMENTS_PAGE } from "@/lib/service-pages";
+import { companyQuery } from "@/lib/site-content";
+
+export const Route = createFileRoute("/sherbime/pasqyra-financiare")({
+  staticData: { sitemap: true },
+  loader: ({ context }) => context.queryClient.ensureQueryData(companyQuery()),
+  head: ({ match }) => servicePageHead(FINANCIAL_STATEMENTS_PAGE, match.context.lang),
+  component: () => <ServicePage content={FINANCIAL_STATEMENTS_PAGE} />,
+});

@@ -93,3 +93,16 @@ test("the business registration page has a translated English address", () => {
   strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/business-registration");
   deepStrictEqual(en.links.slice(1), sq.links.slice(1));
 });
+
+
+test("the financial statements page has a translated English address", () => {
+  const path = "/sherbime/pasqyra-financiare";
+  strictEqual(localizePath(path, "en"), "/en/services/financial-statements");
+  strictEqual(localizePath(path, "sq"), path);
+  deepStrictEqual(splitLocalePath("/en/services/financial-statements"), { lang: "en", path });
+  const sq = localeHead("sq", path);
+  const en = localeHead("en", path);
+  strictEqual(sq.canonical, "https://www.kptconsulting.al/sherbime/pasqyra-financiare");
+  strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/financial-statements");
+  deepStrictEqual(en.links.slice(1), sq.links.slice(1));
+});
