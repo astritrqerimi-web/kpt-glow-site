@@ -1,9 +1,8 @@
-/* Only the font faces actually rendered are shipped: the UI stack resolves to
-   system fonts ("Inter" was never matched by the @fontsource "Inter Variable"
-   family, so those 8 unused @font-face rules only bloated the critical CSS).
-   Manrope 600 is the brand wordmark — latin + latin-ext for Albanian glyphs. */
-@import "@fontsource/manrope/latin-600.css";
-@import "@fontsource/manrope/latin-ext-600.css";
+/* The UI stack resolves to system fonts. Manrope 600 is the brand wordmark;
+   the complete subset declarations include unicode-range, so the browser
+   downloads Latin for the wordmark and Latin-ext only when extended glyphs
+   actually use Manrope (for example, edited rich text). Albanian ë/ç are Latin. */
+@import "@fontsource/manrope/600.css";
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
