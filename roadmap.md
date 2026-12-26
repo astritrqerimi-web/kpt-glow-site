@@ -32,3 +32,6 @@
 
 - [x] Add the Annual Financial Statements service page in Albanian and English from the owner-confirmed services.
 - [x] Verify both addresses, official Kosovo sources, paid-analysis distinction, internal links, sitemap, homepage card link, tests and build.
+
+- [x] Add the Tax and Financial Consulting service page in Albanian and English from the owner-confirmed services and payment distinctions.
+- [x] Verify both addresses, internal links, homepage card link, paid-service wording, sitemap, mobile layouts, tests and build.

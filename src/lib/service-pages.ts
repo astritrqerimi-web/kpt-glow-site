@@ -1202,6 +1202,240 @@ export const FINANCIAL_STATEMENTS_PAGE: ServicePageContent = {
   },
 };
 
+/**
+ * Tax and financial consulting services confirmed by the owner on 2026-12-26.
+ * Only the services explicitly identified by the owner are labelled paid; no
+ * price is given for planning, budgeting or cash-flow planning.
+ */
+export const TAX_FINANCIAL_CONSULTING_PAGE: ServicePageContent = {
+  path: "/sherbime/konsulence-tatimore-financiare",
+  seoTitle: {
+    al: "Konsulencë Tatimore dhe Financiare në Kosovë — KPT Consulting",
+    en: "Tax & Financial Consulting in Kosovo — KPT Consulting",
+  },
+  seoDescription: {
+    al: "Konsulencë tatimore, planifikim financiar, buxhetim vjetor, fluks i parasë dhe analizë financiare me pagesë në Prishtinë e Fushë Kosovë. Konsulta e parë falas.",
+    en: "Tax advisory, financial planning, annual budgeting, cash flow planning and paid financial analysis in Pristina and Fushë Kosovë. The first consultation is free.",
+  },
+  breadcrumb: { al: "Konsulencë tatimore dhe financiare", en: "Tax and financial consulting" },
+  serviceType: { al: "Konsulencë tatimore dhe financiare për biznese", en: "Tax and financial consulting for businesses" },
+  eyebrow: { al: "Shërbimet · Konsulencë", en: "Services · Consulting" },
+  h1: {
+    al: "Konsulencë tatimore dhe financiare për biznese në Kosovë",
+    en: "Tax and financial consulting for businesses in Kosovo",
+  },
+  intro: [
+    {
+      al: "KPT Consulting L.L.C. ofron këshillim tatimor, planifikim tatimor, planifikim financiar dhe buxhetim vjetor, planifikim të fluksit të parasë dhe konsulencë financiare. Ndihmojmë gjithashtu me korrigjimin e deklarimeve tatimore dhe çështjet tatimore me ATK.",
+      en: "KPT Consulting L.L.C. provides tax advisory and planning, financial planning and annual budgeting, cash flow planning and financial consulting. We also assist with correcting tax declarations and resolving tax-related issues with ATK.",
+    },
+    {
+      al: "Këshillimi për reduktimin e kostos dhe përfitueshmërinë, parashikimet financiare për investime e zgjerim, konsulenca e vazhdueshme financiare dhe analiza financiare janë shërbime me pagesë. Konsulta e parë është falas. Shërbejmë kryesisht në Prishtinë dhe Fushë Kosovë; klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti.",
+      en: "Cost-reduction and profitability advisory, financial forecasts for investment and expansion, ongoing financial consulting and financial analysis are paid services. The first consultation is free. We primarily serve Pristina and Fushë Kosovë; clients elsewhere in Kosovo are served on a case-by-case basis.",
+    },
+  ],
+  cta: ACCOUNTING_PAGE.cta,
+  includedTitle: { al: "Shërbimet e konsulencës tatimore dhe financiare", en: "Tax and financial consulting services" },
+  included: [
+    {
+      title: { al: "Këshillim dhe planifikim tatimor", en: "Tax advisory and planning" },
+      text: {
+        al: "Këshillim për detyrimet tatimore dhe planifikim sipas rrethanave të biznesit, i ndarë nga përgatitja rutinë e deklarimeve tatimore.",
+        en: "Advice on tax obligations and planning based on the business’s circumstances, separate from routine tax-return preparation.",
+      },
+    },
+    {
+      title: { al: "Planifikim financiar dhe buxhetim vjetor", en: "Financial planning and annual budgeting" },
+      text: {
+        al: "Përgatitje e planit financiar dhe buxhetit vjetor për të organizuar të hyrat, shpenzimet dhe prioritetet e biznesit gjatë vitit.",
+        en: "Preparation of a financial plan and annual budget to organise revenue, expenses and business priorities throughout the year.",
+      },
+    },
+    {
+      title: { al: "Kosto dhe përfitueshmëri — shërbim me pagesë", en: "Cost and profitability advisory — paid service" },
+      text: {
+        al: "Shqyrtim i kostove, të hyrave dhe përfitueshmërisë për këshillim mbi reduktimin e kostos dhe vendimet financiare. Ky shërbim është me pagesë dhe nuk garanton rezultat të caktuar.",
+        en: "Review of costs, revenue and profitability to advise on cost reduction and financial decisions. This is a paid service and does not guarantee a particular result.",
+      },
+    },
+    {
+      title: { al: "Parashikime financiare — shërbim me pagesë", en: "Financial forecasting — paid service" },
+      text: {
+        al: "Parashikime financiare për investime dhe zgjerim të biznesit, për të shqyrtuar skenarë dhe nevojat financiare. Ky shërbim është me pagesë dhe nuk garanton performancë të ardhshme.",
+        en: "Financial forecasts for investments and business expansion to review scenarios and financing needs. This is a paid service and does not guarantee future performance.",
+      },
+    },
+    {
+      title: { al: "Planifikimi i fluksit të parasë", en: "Cash flow planning" },
+      text: {
+        al: "Planifikim i hyrjeve dhe daljeve të parasë për të ndjekur likuiditetin, periudhat e pagesave dhe nevojat e parashikuara të biznesit.",
+        en: "Planning cash inflows and outflows to monitor liquidity, payment periods and the business’s anticipated needs.",
+      },
+    },
+    {
+      title: { al: "Konsulencë e vazhdueshme — shërbim me pagesë", en: "Ongoing financial consulting — paid service" },
+      text: {
+        al: "Konsulencë financiare mujore ose sipas kërkesës për çështjet që lindin gjatë aktivitetit të biznesit. Ky shërbim ofrohet me pagesë.",
+        en: "Financial consulting monthly or on request for matters arising during business operations. This is a paid service.",
+      },
+    },
+    {
+      title: { al: "Analiza financiare — shërbim me pagesë", en: "Financial analysis — paid service" },
+      text: {
+        al: "Analizë e të hyrave, shpenzimeve, fitimit dhe gjendjes së përgjithshme financiare të biznesit. Analiza financiare është shërbim me pagesë.",
+        en: "Analysis of the business’s revenue, expenses, profit and overall financial position. Financial analysis is a paid service.",
+      },
+    },
+  ],
+  relatedTitle: { al: "Shërbime që lidhen me konsulencën", en: "Services related to consulting" },
+  relatedIntro: {
+    al: "Konsulenca mbështetet në evidencat dhe raportet e biznesit, ndërsa deklarimet rutinë janë shërbim i veçantë:",
+    en: "Consulting builds on the business’s records and reports, while routine filings are a separate service:",
+  },
+  related: [
+    {
+      title: { al: "Kontabiliteti dhe mbajtja e librave", en: "Accounting and bookkeeping" },
+      text: {
+        al: "Evidencat financiare dhe raportet mujore për të hyrat, shpenzimet, fitimin dhe detyrimet tatimore.",
+        en: "Financial records and monthly reports covering revenue, expenses, profit and tax liabilities.",
+      },
+      link: {
+        to: "/sherbime/kontabilitet",
+        label: { al: "Shiko shërbimin e kontabilitetit", en: "See the accounting service" },
+      },
+    },
+    {
+      title: { al: "Deklarimet tatimore dhe TVSH", en: "Tax filings and VAT" },
+      text: {
+        al: "Përgatitja dhe dorëzimi i deklarimeve, regjistrimi për TVSH dhe ndihma me korrigjimet dhe çështjet në ATK.",
+        en: "Preparation and submission of declarations, VAT registration and assistance with corrections and ATK matters.",
+      },
+      link: {
+        to: "/sherbime/deklarime-tatimore-tvsh",
+        label: { al: "Shiko shërbimin e deklarimeve tatimore dhe TVSH-së", en: "See the tax filing and VAT service" },
+      },
+    },
+    {
+      title: { al: "Pasqyrat financiare vjetore", en: "Annual financial statements" },
+      text: {
+        al: "Përgatitja dhe dorëzimi i pasqyrave vjetore, korrigjimet dhe raportimi sipas kërkesave të zbatueshme të KKRF-së.",
+        en: "Preparation and submission of annual statements, corrections and reporting under applicable KKRF requirements.",
+      },
+      link: {
+        to: "/sherbime/pasqyra-financiare",
+        label: { al: "Shiko shërbimin e pasqyrave financiare", en: "See the financial statements service" },
+      },
+    },
+  ],
+  audienceTitle: ACCOUNTING_PAGE.audienceTitle,
+  audience: ACCOUNTING_PAGE.audience,
+  processTitle: ACCOUNTING_PAGE.processTitle,
+  process: [
+    ...ACCOUNTING_PAGE.process.slice(0, 2),
+    {
+      title: { al: "Përcaktimi i nevojave dhe fillimi", en: "Needs assessment and getting started" },
+      text: {
+        al: "Përcaktojmë të dhënat dhe dokumentet e nevojshme për rastin tuaj dhe fillojmë shërbimin sipas marrëveshjes.",
+        en: "We identify the data and documents needed for your case and begin the service as agreed.",
+      },
+    },
+  ],
+  faqTitle: {
+    al: "Pyetje të shpeshta për konsulencën tatimore dhe financiare",
+    en: "Frequently asked questions about tax and financial consulting",
+  },
+  faq: [
+    {
+      title: { al: "Çfarë përfshihet në konsulencën tatimore?", en: "What does tax consulting include?" },
+      text: {
+        al: "Përfshin këshillim për detyrimet tatimore, planifikim tatimor dhe ndihmë me korrigjimin e deklarimeve ose çështjet tatimore me ATK. Përgatitja dhe dorëzimi rutinë i deklarimeve janë pjesë e shërbimit të deklarimeve tatimore dhe TVSH-së.",
+        en: "It includes advice on tax obligations, tax planning and assistance with correcting declarations or resolving tax issues with ATK. Routine preparation and submission of declarations is part of the separate tax filing and VAT service.",
+      },
+      link: {
+        to: "/sherbime/deklarime-tatimore-tvsh",
+        label: { al: "Shiko shërbimin e deklarimeve", en: "See the tax filing service" },
+      },
+    },
+    {
+      title: { al: "Si mund të ndihmojë KPT Consulting me planifikimin tatimor?", en: "How can KPT Consulting help with tax planning?" },
+      text: {
+        al: "Shqyrtojmë rrethanat dhe detyrimet tatimore të biznesit për të ofruar këshillim dhe planifikim sipas rregullave që aplikohen për rastin. Këshilla dhe hapat konkretë përcaktohen pas shqyrtimit të biznesit tuaj.",
+        en: "We review the business’s circumstances and tax obligations to provide advice and planning under the rules applicable to the case. Specific advice and steps are determined after reviewing your business.",
+      },
+    },
+    {
+      title: { al: "A ndihmoni kur biznesi ka probleme me deklarimet tatimore?", en: "Do you help when a business has problems with tax declarations?" },
+      text: {
+        al: "Po. Ndihmojmë me korrigjimin e deklarimeve tatimore dhe zgjidhjen e çështjeve tatimore me ATK. Procedura varet nga deklarata, gabimi dhe rrethanat e rastit.",
+        en: "Yes. We assist with correcting tax declarations and resolving tax-related issues with ATK. The procedure depends on the declaration, the error and the circumstances of the case.",
+      },
+    },
+    {
+      title: { al: "Çfarë përfshijnë planifikimi financiar dhe buxhetimi vjetor?", en: "What do financial planning and annual budgeting include?" },
+      text: {
+        al: "Planifikimi financiar organikon qëllimet dhe burimet financiare, ndërsa buxheti vjetor paraqet të hyrat dhe shpenzimet e planifikuara për vitin. Këto ndihmojnë për të ndjekur shpenzimet dhe prioritetet, pa garantuar një rezultat të caktuar.",
+        en: "Financial planning organises financial goals and resources, while the annual budget sets out planned revenue and expenses for the year. These help monitor spending and priorities without guaranteeing a particular outcome.",
+      },
+    },
+    {
+      title: { al: "Si funksionon këshillimi për kosto dhe përfitueshmëri?", en: "How does cost and profitability advisory work?" },
+      text: {
+        al: "Shqyrtojmë kostot, të hyrat, shpenzimet dhe fitimin për të identifikuar çështje dhe mundësi për vendime më të informuara. Ky është shërbim me pagesë; çdo ndryshim varet nga vendimet dhe rrethanat e biznesit.",
+        en: "We review costs, revenue, expenses and profit to identify issues and opportunities for better-informed decisions. This is a paid service; any change depends on the business’s decisions and circumstances.",
+      },
+    },
+    {
+      title: { al: "Çfarë janë parashikimet financiare dhe planifikimi i fluksit të parasë?", en: "What are financial forecasts and cash flow planning?" },
+      text: {
+        al: "Parashikimet financiare paraqesin skenarë për investime ose zgjerim dhe janë shërbim me pagesë. Planifikimi i fluksit të parasë organikon hyrjet dhe daljet e parave për të ndjekur likuiditetin dhe pagesat e planifikuara. Parashikimet nuk janë garanci për performancën e ardhshme.",
+        en: "Financial forecasts present scenarios for investment or expansion and are a paid service. Cash flow planning organises cash inflows and outflows to monitor liquidity and planned payments. Forecasts do not guarantee future performance.",
+      },
+    },
+    {
+      title: { al: "A janë analiza financiare dhe konsulenca e vazhdueshme shërbime me pagesë?", en: "Are financial analysis and ongoing consulting paid services?" },
+      text: {
+        al: "Po. Analiza financiare e të hyrave, shpenzimeve, fitimit dhe gjendjes financiare është me pagesë. Edhe konsulenca financiare mujore ose sipas kërkesës është shërbim me pagesë; konsulta e parë mbetet falas.",
+        en: "Yes. Financial analysis of revenue, expenses, profit and financial position is paid. Financial consulting monthly or on request is also a paid service; the first consultation remains free.",
+      },
+    },
+    {
+      title: { al: "Cilat dokumente duhen për konsultim?", en: "What documents are needed for consulting?" },
+      text: {
+        al: "Dokumentet varen nga shërbimi dhe rrethanat e biznesit. Për çështje tatimore, zakonisht merren faturat e shitjes dhe blerjes, ekstraktet bankare, kuponët fiskalë, dokumentet e importit dhe eksportit si dhe evidencat e pagave. Për konsulencë financiare, të dhënat e nevojshme përcaktohen pas shqyrtimit të rastit.",
+        en: "The documents depend on the service and the business’s circumstances. For tax matters, typical documents include sales and purchase invoices, bank statements, fiscal receipts, import and export documents, and payroll records. For financial consulting, the required data is identified after reviewing the case.",
+      },
+    },
+    {
+      title: { al: "A është konsultimi i parë falas?", en: "Is the first consultation free?" },
+      text: {
+        al: "Po, konsulta e parë është falas. Kjo nuk përfshin analizën financiare, këshillimin për kosto dhe përfitueshmëri, parashikimet financiare apo konsulencën e vazhdueshme, të cilat janë me pagesë. Çmimet për planifikimin financiar, buxhetimin vjetor dhe planifikimin e fluksit të parasë nuk janë përcaktuar.",
+        en: "Yes, the first consultation is free. It does not include financial analysis, cost and profitability advisory, financial forecasts or ongoing consulting, which are paid services. Pricing for financial planning, annual budgeting and cash flow planning has not been specified.",
+      },
+    },
+  ],
+  sourceNote: {
+    text: {
+      al: "Udhëzimi i përgjithshëm i ATK-së u kontrollua më 26 dhjetor 2026. Detyrimet dhe procedurat tatimore varen nga biznesi dhe rrethanat e rastit; kërkesat konkrete ligjore ose tatimore kërkojnë shqyrtim profesional.",
+      en: "ATK’s general guidance was reviewed on 26 December 2026. Tax obligations and procedures depend on the business and the circumstances of the case; specific legal or tax requirements need professional review.",
+    },
+    label: { al: "Burimi zyrtar: ", en: "Official source: " },
+    links: [
+      {
+        label: { al: "ATK — Informata të përgjithshme për tatimet në Kosovë", en: "ATK — General tax information for Kosovo" },
+        href: ATK_GENERAL,
+      },
+    ],
+  },
+  aboutTitle: ACCOUNTING_PAGE.aboutTitle,
+  about: ACCOUNTING_PAGE.about,
+  contactTitle: ACCOUNTING_PAGE.contactTitle,
+  closingTitle: { al: "Flisni me një këshilltar tatimor dhe financiar", en: "Talk to a tax and financial advisor" },
+  closingText: {
+    al: "Na tregoni për biznesin dhe çështjen që doni të shqyrtoni dhe caktoni konsultën e parë falas me ekipin e KPT Consulting në Fushë Kosovë.",
+    en: "Tell us about your business and the matter you want to review, and book a free initial consultation with the KPT Consulting team in Fushë Kosovë.",
+  },
+};
+
 /** English visitors get the English versions of the official sources. */
 export const SOURCE_HREF_EN: Readonly<Record<string, string>> = {
   [ATK_GENERAL]: ATK_GENERAL_EN,

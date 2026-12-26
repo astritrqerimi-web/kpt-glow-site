@@ -19,6 +19,7 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as LajmeIndexRouteImport } from './routes/lajme.index'
 import { Route as LajmeSlugRouteImport } from './routes/lajme.$slug'
 import { Route as SherbimeDeklarimeTatimoreTvshRouteImport } from './routes/sherbime.deklarime-tatimore-tvsh'
+import { Route as SherbimeKonsulenceTatimoreFinanciareRouteImport } from './routes/sherbime.konsulence-tatimore-financiare'
 import { Route as SherbimeKontabilitetRouteImport } from './routes/sherbime.kontabilitet'
 import { Route as SherbimeMenaxhimiIPagaveRouteImport } from './routes/sherbime.menaxhimi-i-pagave'
 import { Route as SherbimePasqyraFinanciareRouteImport } from './routes/sherbime.pasqyra-financiare'
@@ -78,6 +79,12 @@ const SherbimeDeklarimeTatimoreTvshRoute =
     path: '/sherbime/deklarime-tatimore-tvsh',
     getParentRoute: () => rootRouteImport,
   } as any)
+const SherbimeKonsulenceTatimoreFinanciareRoute =
+  SherbimeKonsulenceTatimoreFinanciareRouteImport.update({
+    id: '/sherbime/konsulence-tatimore-financiare',
+    path: '/sherbime/konsulence-tatimore-financiare',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SherbimeKontabilitetRoute = SherbimeKontabilitetRouteImport.update({
   id: '/sherbime/kontabilitet',
   path: '/sherbime/kontabilitet',
@@ -132,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
+  '/sherbime/konsulence-tatimore-financiare': typeof SherbimeKonsulenceTatimoreFinanciareRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/sherbime/pasqyra-financiare': typeof SherbimePasqyraFinanciareRoute
@@ -151,6 +159,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
+  '/sherbime/konsulence-tatimore-financiare': typeof SherbimeKonsulenceTatimoreFinanciareRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/sherbime/pasqyra-financiare': typeof SherbimePasqyraFinanciareRoute
@@ -172,6 +181,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
+  '/sherbime/konsulence-tatimore-financiare': typeof SherbimeKonsulenceTatimoreFinanciareRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
   '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/sherbime/pasqyra-financiare': typeof SherbimePasqyraFinanciareRoute
@@ -193,6 +203,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
+    | '/sherbime/konsulence-tatimore-financiare'
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
     | '/sherbime/pasqyra-financiare'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
+    | '/sherbime/konsulence-tatimore-financiare'
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
     | '/sherbime/pasqyra-financiare'
@@ -232,6 +244,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
+    | '/sherbime/konsulence-tatimore-financiare'
     | '/sherbime/kontabilitet'
     | '/sherbime/menaxhimi-i-pagave'
     | '/sherbime/pasqyra-financiare'
@@ -252,6 +265,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   LajmeSlugRoute: typeof LajmeSlugRoute
   SherbimeDeklarimeTatimoreTvshRoute: typeof SherbimeDeklarimeTatimoreTvshRoute
+  SherbimeKonsulenceTatimoreFinanciareRoute: typeof SherbimeKonsulenceTatimoreFinanciareRoute
   SherbimeKontabilitetRoute: typeof SherbimeKontabilitetRoute
   SherbimeMenaxhimiIPagaveRoute: typeof SherbimeMenaxhimiIPagaveRoute
   SherbimePasqyraFinanciareRoute: typeof SherbimePasqyraFinanciareRoute
@@ -335,6 +349,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SherbimeDeklarimeTatimoreTvshRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sherbime/konsulence-tatimore-financiare': {
+      id: '/sherbime/konsulence-tatimore-financiare'
+      path: '/sherbime/konsulence-tatimore-financiare'
+      fullPath: '/sherbime/konsulence-tatimore-financiare'
+      preLoaderRoute: typeof SherbimeKonsulenceTatimoreFinanciareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sherbime/kontabilitet': {
       id: '/sherbime/kontabilitet'
       path: '/sherbime/kontabilitet'
@@ -414,6 +435,8 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   LajmeSlugRoute: LajmeSlugRoute,
   SherbimeDeklarimeTatimoreTvshRoute: SherbimeDeklarimeTatimoreTvshRoute,
+  SherbimeKonsulenceTatimoreFinanciareRoute:
+    SherbimeKonsulenceTatimoreFinanciareRoute,
   SherbimeKontabilitetRoute: SherbimeKontabilitetRoute,
   SherbimeMenaxhimiIPagaveRoute: SherbimeMenaxhimiIPagaveRoute,
   SherbimePasqyraFinanciareRoute: SherbimePasqyraFinanciareRoute,

@@ -106,3 +106,15 @@ test("the financial statements page has a translated English address", () => {
   strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/financial-statements");
   deepStrictEqual(en.links.slice(1), sq.links.slice(1));
 });
+
+test("the tax and financial consulting page has a translated English address", () => {
+  const path = "/sherbime/konsulence-tatimore-financiare";
+  strictEqual(localizePath(path, "en"), "/en/services/tax-financial-consulting");
+  strictEqual(localizePath(path, "sq"), path);
+  deepStrictEqual(splitLocalePath("/en/services/tax-financial-consulting"), { lang: "en", path });
+  const sq = localeHead("sq", path);
+  const en = localeHead("en", path);
+  strictEqual(sq.canonical, "https://www.kptconsulting.al/sherbime/konsulence-tatimore-financiare");
+  strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/tax-financial-consulting");
+  deepStrictEqual(en.links.slice(1), sq.links.slice(1));
+});
