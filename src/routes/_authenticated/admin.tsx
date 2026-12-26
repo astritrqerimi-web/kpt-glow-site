@@ -374,13 +374,15 @@ function ReplyModal({ message, onClose, onSent }: { message: any; onClose: () =>
   const [subject, setSubject] = useState(`Re: ${message.subject || "Mesazhi juaj"}`);
   const [body, setBody] = useState("");
   const [sending, setSending] = useState(false);
+  const [recipientConfirmed, setRecipientConfirmed] = useState(false);
 
   const send = async () => {
     if (!body.trim()) { toast.error("Shkruani përgjigjen."); return; }
+    if (!recipientConfirmed) { toast.error("Konfirmoni adresën e marrësit para dërgimit."); return; }
     setSending(true);
     try {
       const { data, error } = await supabase.functions.invoke("send-smtp", {
-        body: { mode: "reply", message_id: message.id, subject, message: body },
+        body: { mode: "reply", message_id: message.id, confirmed_recipient: message.email, subject, message: body },
       });
 
       let detail: string | null = (data as any)?.error ?? null;
@@ -422,6 +424,10 @@ function ReplyModal({ message, onClose, onSent }: { message: any; onClose: () =>
           <label className="block">
             <span className="mb-1.5 block text-xs font-medium">Mesazhi</span>
             <textarea rows={8} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Shkruani përgjigjen tuaj këtu..." className="w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+          </label>
+          <label className="flex items-start gap-2 text-xs text-muted-foreground">
+            <input type="checkbox" checked={recipientConfirmed} onChange={(e) => setRecipientConfirmed(e.target.checked)} className="mt-0.5 h-4 w-4 accent-primary" />
+            <span>Konfirmoj dërgimin te <strong className="break-all text-foreground">{message.email}</strong>. Adresa është shkruar nga vizitori dhe nuk është verifikuar.</span>
           </label>
           <div className="rounded-xl bg-muted/50 p-3 text-xs text-muted-foreground">
             <div className="font-medium text-foreground mb-1">Mesazhi origjinal:</div>

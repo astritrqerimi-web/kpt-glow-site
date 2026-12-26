@@ -25,6 +25,7 @@ const cors = {
 interface Payload {
   mode: "contact" | "reply";
   message_id?: string;   // reply mode: binds the recipient to a saved contact message
+  confirmed_recipient?: string; // reply mode: the address the admin saw and confirmed
   subject: string;
   message: string;       // plain text; will be wrapped in a minimal HTML template
   replyTo?: string;      // optional Reply-To header
@@ -300,6 +301,12 @@ Deno.serve(async (req) => {
       if (!contact) return json({ error: "Mesazhi nuk u gjet." }, 404);
       const recipient = extractEmail(contact.email);
       if (!recipient) return json({ error: "Marrësi i ruajtur nuk ka email të vlefshëm." }, 400);
+      // The address was typed by a visitor. Send only when it is exactly the
+      // address the admin saw and confirmed in the reply window.
+      const confirmed = extractEmail(body.confirmed_recipient);
+      if (!confirmed || confirmed.toLowerCase() !== recipient.toLowerCase()) {
+        return json({ error: "Konfirmoni adresën e marrësit para dërgimit." }, 409);
+      }
       toAddr = recipient;
       htmlBody = `<div style="white-space:pre-wrap">${esc(body.message)}</div>`;
     } else {
