@@ -14,7 +14,6 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AfatetEDeklarimitRouteImport } from './routes/afatet-e-deklarimit'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as LlogaritePagenRouteImport } from './routes/llogarite-pagen'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as LajmeIndexRouteImport } from './routes/lajme.index'
 import { Route as LajmeSlugRouteImport } from './routes/lajme.$slug'
@@ -45,11 +44,6 @@ const AuthRoute = AuthRouteImport.update({
 const LlogaritePagenRoute = LlogaritePagenRouteImport.update({
   id: '/llogarite-pagen',
   path: '/llogarite-pagen',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -94,7 +88,6 @@ export interface FileRoutesByFullPath {
   '/afatet-e-deklarimit': typeof AfatetEDeklarimitRoute
   '/auth': typeof AuthRoute
   '/llogarite-pagen': typeof LlogaritePagenRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/lajme/': typeof LajmeIndexRoute
@@ -108,7 +101,6 @@ export interface FileRoutesByTo {
   '/afatet-e-deklarimit': typeof AfatetEDeklarimitRoute
   '/auth': typeof AuthRoute
   '/llogarite-pagen': typeof LlogaritePagenRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/lajme': typeof LajmeIndexRoute
@@ -124,7 +116,6 @@ export interface FileRoutesById {
   '/afatet-e-deklarimit': typeof AfatetEDeklarimitRoute
   '/auth': typeof AuthRoute
   '/llogarite-pagen': typeof LlogaritePagenRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/lajme/$slug': typeof LajmeSlugRoute
   '/lajme/': typeof LajmeIndexRoute
@@ -140,7 +131,6 @@ export interface FileRouteTypes {
     | '/afatet-e-deklarimit'
     | '/auth'
     | '/llogarite-pagen'
-    | '/sitemap.xml'
     | '/admin'
     | '/lajme/$slug'
     | '/lajme/'
@@ -154,7 +144,6 @@ export interface FileRouteTypes {
     | '/afatet-e-deklarimit'
     | '/auth'
     | '/llogarite-pagen'
-    | '/sitemap.xml'
     | '/admin'
     | '/lajme/$slug'
     | '/lajme'
@@ -169,7 +158,6 @@ export interface FileRouteTypes {
     | '/afatet-e-deklarimit'
     | '/auth'
     | '/llogarite-pagen'
-    | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/lajme/$slug'
     | '/lajme/'
@@ -185,7 +173,6 @@ export interface RootRouteChildren {
   AfatetEDeklarimitRoute: typeof AfatetEDeklarimitRoute
   AuthRoute: typeof AuthRoute
   LlogaritePagenRoute: typeof LlogaritePagenRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   LajmeSlugRoute: typeof LajmeSlugRoute
   LajmeIndexRoute: typeof LajmeIndexRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
@@ -229,13 +216,6 @@ declare module '@tanstack/react-router' {
       path: '/llogarite-pagen'
       fullPath: '/llogarite-pagen'
       preLoaderRoute: typeof LlogaritePagenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -307,7 +287,6 @@ const rootRouteChildren: RootRouteChildren = {
   AfatetEDeklarimitRoute: AfatetEDeklarimitRoute,
   AuthRoute: AuthRoute,
   LlogaritePagenRoute: LlogaritePagenRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   LajmeSlugRoute: LajmeSlugRoute,
   LajmeIndexRoute: LajmeIndexRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
