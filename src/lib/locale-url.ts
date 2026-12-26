@@ -14,6 +14,7 @@ const EN_PREFIX = "/en";
 const EN_PATHS: Readonly<Record<string, string>> = {
   "/sherbime/kontabilitet": "/services/accounting",
   "/sherbime/deklarime-tatimore-tvsh": "/services/tax-filings-vat",
+  "/sherbime/menaxhimi-i-pagave": "/services/payroll-management",
 };
 const SQ_PATHS: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(EN_PATHS).map(([sq, en]) => [en, sq]),

@@ -117,7 +117,7 @@ export const ACCOUNTING_PAGE: ServicePageContent = {
         al: "Administrim i pagave, kontributeve dhe detyrimeve që lidhen me punonjësit tuaj.",
         en: "Administration of salaries, contributions and the obligations related to your employees.",
       },
-      link: { to: "/llogarite-pagen", label: { al: "Hap kalkulatorin e pagës", en: "Open the salary calculator" } },
+      link: { to: "/sherbime/menaxhimi-i-pagave", label: { al: "Shiko shërbimin e menaxhimit të pagave", en: "See the payroll management service" } },
     },
     {
       title: { al: "Pasqyrat financiare vjetore", en: "Annual financial statements" },
@@ -258,6 +258,8 @@ const ATK_GENERAL = "https://www.atk-ks.org/portfolio/informata-te-pergjithshme-
 const ATK_GENERAL_EN = "https://www.atk-ks.org/en/portfolio/informata-te-pergjithshme-per-tatimet-ne-kosove/";
 const VAT_LAW = "https://gzk.rks-gov.net/ActDocumentDetail.aspx?ActID=11015";
 const VAT_LAW_EN = "https://gzk.rks-gov.net/ActDocumentDetail.aspx?ActID=11015&langid=2";
+const ATK_PAYROLL_NOTICE = "https://www.atk-ks.org/njoftim-per-tatimpagues-ndryshohen-shkallet-e-tatimit-per-te-ardhurat-personale/";
+const ATK_PAYROLL_NOTICE_EN = "https://www.atk-ks.org/en/notice-to-taxpayers-personal-income-tax-rates-are-changed/";
 
 /**
  * Services confirmed by the owner on 2026-12-26. VAT Law Articles 4, 6–8, 26
@@ -367,7 +369,7 @@ export const TAX_VAT_PAGE: ServicePageContent = {
         al: "Administrim i pagave, kontributeve dhe detyrimeve që lidhen me punonjësit tuaj.",
         en: "Administration of salaries, contributions and the obligations related to your employees.",
       },
-      link: { to: "/llogarite-pagen", label: { al: "Hap kalkulatorin e pagës", en: "Open the salary calculator" } },
+      link: { to: "/sherbime/menaxhimi-i-pagave", label: { al: "Shiko shërbimin e menaxhimit të pagave", en: "See the payroll management service" } },
     },
     {
       title: { al: "Pasqyrat financiare vjetore", en: "Annual financial statements" },
@@ -494,8 +496,222 @@ export const TAX_VAT_PAGE: ServicePageContent = {
   },
 };
 
+/**
+ * Payroll services confirmed by the owner on 2026-12-26. Salary-tax bands,
+ * standard pension contributions and WM/CM deadlines were checked against
+ * current ATK guidance and its Law No. 08/L-142 notice on the same date.
+ */
+export const PAYROLL_PAGE: ServicePageContent = {
+  path: "/sherbime/menaxhimi-i-pagave",
+  seoTitle: {
+    al: "Menaxhimi i Pagave në Prishtinë — KPT Consulting",
+    en: "Payroll Management in Pristina, Kosovo — KPT Consulting",
+  },
+  seoDescription: {
+    al: "Menaxhim pagash në Prishtinë dhe Fushë Kosovë: llogaritje e pagave bruto e neto, tatime, kontribute pensionale, deklarime në ATK dhe ndihmë me EDI. Konsulta e parë është falas.",
+    en: "Payroll services in Pristina and Fushë Kosovë: gross and net salary calculations, salary tax, pension contributions, ATK filings and EDI assistance. The first consultation is free.",
+  },
+  breadcrumb: { al: "Menaxhimi i pagave", en: "Payroll management" },
+  serviceType: { al: "Menaxhim pagash dhe kontribute pensionale", en: "Payroll management and pension contributions" },
+  eyebrow: { al: "Shërbimet · Paga", en: "Services · Payroll" },
+  h1: {
+    al: "Menaxhim i pagave për biznese në Kosovë",
+    en: "Payroll management for businesses in Kosovo",
+  },
+  intro: [
+    {
+      al: "KPT Consulting L.L.C. ofron shërbime të menaxhimit të pagave në Kosovë. Përgatisim pagat mujore, llogarisim tatimin në paga dhe kontributet pensionale, deklarojmë pagat në ATK në emër të klientëve dhe ndihmojmë me regjistrimin e punonjësve në EDI.",
+      en: "KPT Consulting L.L.C. provides payroll management services in Kosovo. We prepare monthly payroll, calculate salary tax and pension contributions, file payroll declarations with ATK on behalf of clients, and assist with employee registration in EDI.",
+    },
+    {
+      al: "Llogaritja mund të përfshijë edhe bonuset, orët shtesë dhe kompensimet, kur aplikohen. Zyra jonë është në Fushë Kosovë dhe shërbejmë kryesisht klientë në Prishtinë e Fushë Kosovë; klientët në pjesë të tjera të Kosovës i shërbejmë rast pas rasti. Konsulta e parë është falas.",
+      en: "Calculations can also include bonuses, overtime and compensation where applicable. Our office is in Fushë Kosovë, and we primarily serve clients in Pristina and Fushë Kosovë; clients elsewhere in Kosovo are served on a case-by-case basis. The first consultation is free.",
+    },
+  ],
+  cta: ACCOUNTING_PAGE.cta,
+  includedTitle: { al: "Çfarë përfshin menaxhimi i pagave", en: "What payroll management includes" },
+  included: [
+    {
+      title: { al: "Përgatitja mujore e pagave", en: "Monthly payroll preparation" },
+      text: {
+        al: "Përgatisim listën mujore të pagave dhe llogarisim pagën bruto e neto për punonjësit.",
+        en: "We prepare the monthly payroll list and calculate gross and net salaries for employees.",
+      },
+    },
+    {
+      title: { al: "Tatimi në paga dhe kontributet pensionale", en: "Salary tax and pension contributions" },
+      text: {
+        al: "Llogarisim tatimin në paga dhe kontributet pensionale të punëmarrësit e punëdhënësit.",
+        en: "We calculate salary tax and employee and employer pension contributions.",
+      },
+    },
+    {
+      title: { al: "Deklarimi i pagave në ATK", en: "Payroll declarations to ATK" },
+      text: {
+        al: "Përgatisim dhe dorëzojmë deklarimet e pagave në ATK në emër të klientëve.",
+        en: "We prepare and submit payroll declarations to ATK on behalf of clients.",
+      },
+    },
+    {
+      title: { al: "Regjistrimi i punonjësve në EDI", en: "Employee registration in EDI" },
+      text: {
+        al: "Ju ndihmojmë me regjistrimin e punonjësve në sistemin elektronik EDI.",
+        en: "We assist with registering employees in the EDI electronic system.",
+      },
+    },
+    {
+      title: { al: "Bonuset, orët shtesë dhe kompensimet", en: "Bonuses, overtime and compensation" },
+      text: {
+        al: "I përfshijmë bonuset, orët shtesë dhe kompensimet në llogaritjen e pagave, kur aplikohen.",
+        en: "We include bonuses, overtime and compensation in payroll calculations where applicable.",
+      },
+    },
+  ],
+  relatedTitle: { al: "Mjete dhe shërbime që lidhen me pagat", en: "Payroll tools and related services" },
+  relatedIntro: {
+    al: "Përdorni kalkulatorin për një përllogaritje orientuese ose shikoni shërbimet që plotësojnë administrimin e pagave:",
+    en: "Use the calculator for an indicative calculation or explore the services that complement payroll administration:",
+  },
+  related: [
+    {
+      title: { al: "Kalkulatori i pagës bruto e neto", en: "Gross and net salary calculator" },
+      text: {
+        al: "Llogaritni pagën bruto në neto ose neto në bruto dhe shikoni tatimin, kontributet pensionale dhe koston për punëdhënësin.",
+        en: "Calculate gross-to-net or net-to-gross salary and see salary tax, pension contributions and the employer cost.",
+      },
+      link: { to: "/llogarite-pagen", label: { al: "Hap kalkulatorin e pagës", en: "Open the salary calculator" } },
+    },
+    {
+      title: { al: "Kontabilitet dhe mbajtje e librave", en: "Accounting and bookkeeping" },
+      text: {
+        al: "Mbajtje e librave kontabël dhe evidencave financiare, me raporte mujore për të hyrat, shpenzimet, fitimin dhe detyrimet tatimore.",
+        en: "Bookkeeping and financial records, with monthly reports covering revenue, expenses, profit and tax liabilities.",
+      },
+      link: {
+        to: "/sherbime/kontabilitet",
+        label: { al: "Shiko shërbimin e kontabilitetit", en: "See the accounting service" },
+      },
+    },
+    {
+      title: { al: "Deklarime tatimore dhe TVSH", en: "Tax filings and VAT" },
+      text: {
+        al: "Përgatitje dhe dorëzim i deklaratave tatimore në ATK, regjistrim për TVSH, korrigjim deklaratash dhe këshillim tatimor.",
+        en: "Preparation and submission of tax declarations to ATK, VAT registration, corrections and tax advisory.",
+      },
+      link: {
+        to: "/sherbime/deklarime-tatimore-tvsh",
+        label: { al: "Shiko shërbimin e deklarimeve tatimore dhe TVSH-së", en: "See the tax filing and VAT service" },
+      },
+    },
+    {
+      title: { al: "Afatet e deklarimit në ATK", en: "ATK filing deadlines" },
+      text: {
+        al: "Shikoni afatet mujore për pagat dhe kontributet pensionale, së bashku me afatet e tjera të deklarimit.",
+        en: "See the monthly payroll and pension contribution deadlines alongside other filing deadlines.",
+      },
+      link: { to: "/afatet-e-deklarimit", label: { al: "Shiko afatet e deklarimit", en: "See the filing deadlines" } },
+    },
+  ],
+  audienceTitle: ACCOUNTING_PAGE.audienceTitle,
+  audience: ACCOUNTING_PAGE.audience,
+  processTitle: ACCOUNTING_PAGE.processTitle,
+  process: [
+    ...ACCOUNTING_PAGE.process.slice(0, 2),
+    {
+      title: { al: "Mbledhja e të dhënave dhe fillimi i bashkëpunimit", en: "Data collection and start of collaboration" },
+      text: {
+        al: "Përcaktojmë të dhënat dhe dokumentet e nevojshme për pagat e biznesit tuaj dhe fillojmë bashkëpunimin.",
+        en: "We agree on the payroll data and documents needed for your business and start working together.",
+      },
+    },
+  ],
+  faqTitle: {
+    al: "Pyetje të shpeshta për menaxhimin e pagave në Kosovë",
+    en: "Frequently asked questions about payroll management in Kosovo",
+  },
+  faq: [
+    {
+      title: { al: "Çfarë përfshihet në menaxhimin e pagave?", en: "What does payroll management include?" },
+      text: {
+        al: "Përfshin përgatitjen mujore të pagave, llogaritjen e tatimit në paga dhe kontributeve pensionale, deklarimet e pagave në ATK në emër të klientëve, ndihmë për regjistrimin e punonjësve në EDI dhe llogaritjen e bonuseve, orëve shtesë e kompensimeve, kur aplikohen.",
+        en: "It includes monthly payroll preparation, salary tax and pension contribution calculations, payroll declarations to ATK on behalf of clients, assistance with employee registration in EDI, and calculations including bonuses, overtime and compensation where applicable.",
+      },
+    },
+    {
+      title: { al: "Si llogaritet paga bruto dhe neto?", en: "How are gross and net salary calculated?" },
+      text: {
+        al: "Paga bruto është shuma para zbritjeve. Paga e tatueshme llogaritet pas zbritjes së kontributit pensional të punëmarrësit, ndërsa paga neto është shuma që mbetet pas tatimit në paga. Sipas ATK-së, për punëdhënësin primar shkallët mujore janë 0% për pjesën e pagës së tatueshme deri në 250 euro, 8% për pjesën mbi 250 deri në 450 euro dhe 10% për pjesën mbi 450 euro. Për punëdhënësin sekondar, tatimi është 10% e pagës së tatueshme. Kontributi i punëdhënësit është kosto shtesë dhe nuk zbritet nga paga neto.",
+        en: "Gross salary is the amount before deductions. Taxable salary is calculated after deducting the employee pension contribution, and net salary is the amount remaining after salary tax. Under ATK guidance, the monthly bands for a primary employer are 0% on the taxable salary portion up to €250, 8% on the portion above €250 up to €450, and 10% on the portion above €450. For a secondary employer, tax is 10% of taxable salary. The employer contribution is an additional cost and is not deducted from net salary.",
+      },
+      link: { to: "/llogarite-pagen", label: { al: "Llogarit pagën me kalkulatorin", en: "Calculate your salary with the calculator" } },
+    },
+    {
+      title: { al: "Si trajtohen kontributet pensionale?", en: "How are pension contributions handled?" },
+      text: {
+        al: "I llogarisim së bashku me pagën mujore. Sipas udhëzimeve të ATK-së, kontributi standard është 5% e pagës bruto nga punëmarrësi dhe 5% e pagës bruto nga punëdhënësi. Kontributi i punëmarrësit zbritet nga paga bruto para llogaritjes së tatimit, ndërsa kontributi i punëdhënësit është kosto shtesë. Rastet me kontribute shtesë ose rrethana të veçanta kërkojnë verifikim profesional.",
+        en: "We calculate them together with monthly payroll. Under ATK guidance, the standard contribution is 5% of gross salary from the employee and 5% of gross salary from the employer. The employee contribution is deducted from gross salary before tax is calculated, while the employer contribution is an additional cost. Cases involving additional contributions or special circumstances require professional review.",
+      },
+    },
+    {
+      title: { al: "A ndihmoni me deklarimin e pagave në ATK?", en: "Do you help with payroll declarations to ATK?" },
+      text: {
+        al: "Po. Përgatisim dhe dorëzojmë deklarimet e pagave në ATK në emër të klientëve. ATK parasheh pasqyrën mujore WM/CM për tatimin në paga dhe kontributet pensionale nga data 1 deri më 15 të muajit vijues për muajin paraprak. Edhe transferimi i tatimit dhe kontributeve bëhet deri më 15 të muajit vijues.",
+        en: "Yes. We prepare and submit payroll declarations to ATK on behalf of clients. ATK schedules the monthly WM/CM statement for salary tax and pension contributions from the 1st to the 15th of the following month for the previous month. The tax and contributions must also be transferred by the 15th of the following month.",
+      },
+      link: { to: "/afatet-e-deklarimit", label: { al: "Shiko afatet mujore të deklarimit", en: "See the monthly filing deadlines" } },
+    },
+    {
+      title: { al: "Çfarë dokumentesh duhen për përgatitjen e pagave?", en: "What documents are needed to prepare payroll?" },
+      text: {
+        al: "Dokumentet dhe të dhënat e nevojshme varen nga biznesi, punonjësit dhe elementët që përfshihen në pagë. Listën për rastin tuaj e përcaktojmë gjatë konsultës së parë, pa paracaktuar një listë të njëjtë për çdo klient.",
+        en: "The documents and data needed depend on the business, its employees and the elements included in pay. We agree the list for your case during the first consultation rather than assuming the same list applies to every client.",
+      },
+    },
+    {
+      title: { al: "A mund t’ia delegoj KPT Consulting administrimin e pagave?", en: "Can I delegate payroll administration to KPT Consulting?" },
+      text: {
+        al: "Po. Mund ta delegoni përgatitjen mujore të pagave, llogaritjet dhe deklarimet në ATK te KPT Consulting. Pas konsultës së parë biem dakord për shërbimet dhe mënyrën e bashkëpunimit.",
+        en: "Yes. You can delegate monthly payroll preparation, calculations and ATK declarations to KPT Consulting. After the first consultation, we agree on the services and how we will work together.",
+      },
+    },
+    {
+      title: { al: "A ofroni konsultim fillestar falas?", en: "Do you offer a free initial consultation?" },
+      text: {
+        al: "Po, konsulta e parë është falas. Caktoni termin përmes formularit të kontaktit, na telefononi ose na shkruani në WhatsApp.",
+        en: "Yes, the first consultation is free. Book an appointment through the contact form, call us or message us on WhatsApp.",
+      },
+    },
+  ],
+  sourceNote: {
+    text: {
+      al: "Normat e tatimit në paga, kontributet pensionale dhe afatet u kontrolluan kundrejt udhëzimeve aktuale të ATK-së dhe njoftimit për Ligjin Nr. 08/L-142 më 26 dhjetor 2026. Trajtimi i rasteve të veçanta kërkon verifikim profesional; kjo faqe nuk zëvendëson këshillën profesionale.",
+      en: "Salary tax rates, pension contributions and deadlines were checked against current ATK guidance and its Law No. 08/L-142 notice on 26 December 2026. Special cases require professional review; this page does not replace professional advice.",
+    },
+    label: { al: "Burimet zyrtare: ", en: "Official sources: " },
+    links: [
+      {
+        label: { al: "ATK — Informata të përgjithshme për tatimet në Kosovë", en: "ATK — General information on taxes in Kosovo" },
+        href: ATK_GENERAL,
+      },
+      {
+        label: { al: "ATK — Ndryshimi i shkallëve të tatimit në të ardhurat personale", en: "ATK — Personal income tax rate changes" },
+        href: ATK_PAYROLL_NOTICE,
+      },
+    ],
+  },
+  aboutTitle: ACCOUNTING_PAGE.aboutTitle,
+  about: ACCOUNTING_PAGE.about,
+  contactTitle: ACCOUNTING_PAGE.contactTitle,
+  closingTitle: { al: "Flisni me një kontabilist për paga në Fushë Kosovë", en: "Talk to a payroll accountant in Fushë Kosovë" },
+  closingText: {
+    al: "Na tregoni për biznesin dhe punonjësit tuaj dhe caktoni një konsultë falas me ekipin e KPT Consulting.",
+    en: "Tell us about your business and employees and book a free consultation with the KPT Consulting team.",
+  },
+};
+
 /** English visitors get the English versions of the official sources. */
 export const SOURCE_HREF_EN: Readonly<Record<string, string>> = {
   [ATK_GENERAL]: ATK_GENERAL_EN,
+  [ATK_PAYROLL_NOTICE]: ATK_PAYROLL_NOTICE_EN,
   [VAT_LAW]: VAT_LAW_EN,
 };

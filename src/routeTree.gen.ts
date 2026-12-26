@@ -20,6 +20,7 @@ import { Route as LajmeIndexRouteImport } from './routes/lajme.index'
 import { Route as LajmeSlugRouteImport } from './routes/lajme.$slug'
 import { Route as SherbimeDeklarimeTatimoreTvshRouteImport } from './routes/sherbime.deklarime-tatimore-tvsh'
 import { Route as SherbimeKontabilitetRouteImport } from './routes/sherbime.kontabilitet'
+import { Route as SherbimeMenaxhimiIPagaveRouteImport } from './routes/sherbime.menaxhimi-i-pagave'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -80,6 +81,12 @@ const SherbimeKontabilitetRoute = SherbimeKontabilitetRouteImport.update({
   path: '/sherbime/kontabilitet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SherbimeMenaxhimiIPagaveRoute =
+  SherbimeMenaxhimiIPagaveRouteImport.update({
+    id: '/sherbime/menaxhimi-i-pagave',
+    path: '/sherbime/menaxhimi-i-pagave',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicImgSplatRoute = ApiPublicImgSplatRouteImport.update({
   id: '/api/public/img/$',
   path: '/api/public/img/$',
@@ -112,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
+  '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/lajme/': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -128,6 +136,7 @@ export interface FileRoutesByTo {
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
+  '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/lajme': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -146,6 +155,7 @@ export interface FileRoutesById {
   '/lajme/$slug': typeof LajmeSlugRoute
   '/sherbime/deklarime-tatimore-tvsh': typeof SherbimeDeklarimeTatimoreTvshRoute
   '/sherbime/kontabilitet': typeof SherbimeKontabilitetRoute
+  '/sherbime/menaxhimi-i-pagave': typeof SherbimeMenaxhimiIPagaveRoute
   '/lajme/': typeof LajmeIndexRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -164,6 +174,7 @@ export interface FileRouteTypes {
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
     | '/sherbime/kontabilitet'
+    | '/sherbime/menaxhimi-i-pagave'
     | '/lajme/'
     | '/api/public/img/$'
     | '/lovable/email/auth/preview'
@@ -180,6 +191,7 @@ export interface FileRouteTypes {
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
     | '/sherbime/kontabilitet'
+    | '/sherbime/menaxhimi-i-pagave'
     | '/lajme'
     | '/api/public/img/$'
     | '/lovable/email/auth/preview'
@@ -197,6 +209,7 @@ export interface FileRouteTypes {
     | '/lajme/$slug'
     | '/sherbime/deklarime-tatimore-tvsh'
     | '/sherbime/kontabilitet'
+    | '/sherbime/menaxhimi-i-pagave'
     | '/lajme/'
     | '/api/public/img/$'
     | '/lovable/email/auth/preview'
@@ -214,6 +227,7 @@ export interface RootRouteChildren {
   LajmeSlugRoute: typeof LajmeSlugRoute
   SherbimeDeklarimeTatimoreTvshRoute: typeof SherbimeDeklarimeTatimoreTvshRoute
   SherbimeKontabilitetRoute: typeof SherbimeKontabilitetRoute
+  SherbimeMenaxhimiIPagaveRoute: typeof SherbimeMenaxhimiIPagaveRoute
   LajmeIndexRoute: typeof LajmeIndexRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -300,6 +314,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SherbimeKontabilitetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sherbime/menaxhimi-i-pagave': {
+      id: '/sherbime/menaxhimi-i-pagave'
+      path: '/sherbime/menaxhimi-i-pagave'
+      fullPath: '/sherbime/menaxhimi-i-pagave'
+      preLoaderRoute: typeof SherbimeMenaxhimiIPagaveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/img/$': {
       id: '/api/public/img/$'
       path: '/api/public/img/$'
@@ -352,6 +373,7 @@ const rootRouteChildren: RootRouteChildren = {
   LajmeSlugRoute: LajmeSlugRoute,
   SherbimeDeklarimeTatimoreTvshRoute: SherbimeDeklarimeTatimoreTvshRoute,
   SherbimeKontabilitetRoute: SherbimeKontabilitetRoute,
+  SherbimeMenaxhimiIPagaveRoute: SherbimeMenaxhimiIPagaveRoute,
   LajmeIndexRoute: LajmeIndexRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,

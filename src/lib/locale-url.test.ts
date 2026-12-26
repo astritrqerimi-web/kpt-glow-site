@@ -68,3 +68,15 @@ test("the tax filings and VAT page has a translated English address", () => {
   strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/tax-filings-vat");
   deepStrictEqual(en.links.slice(1), sq.links.slice(1));
 });
+
+test("the payroll management page has a translated English address", () => {
+  const path = "/sherbime/menaxhimi-i-pagave";
+  strictEqual(localizePath(path, "en"), "/en/services/payroll-management");
+  strictEqual(localizePath(path, "sq"), path);
+  deepStrictEqual(splitLocalePath("/en/services/payroll-management"), { lang: "en", path });
+  const sq = localeHead("sq", path);
+  const en = localeHead("en", path);
+  strictEqual(sq.canonical, "https://www.kptconsulting.al/sherbime/menaxhimi-i-pagave");
+  strictEqual(en.canonical, "https://www.kptconsulting.al/en/services/payroll-management");
+  deepStrictEqual(en.links.slice(1), sq.links.slice(1));
+});
